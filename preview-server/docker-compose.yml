@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  preview:
+    build: .
+    ports:
+      - "3100:3100"   # API
+      - "4321:4321"   # Astro dev server
+    volumes:
+      - repo-data:/app/repo
+    environment:
+      - PREVIEW_SECRET=${PREVIEW_SECRET}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - GITHUB_OWNER=${GITHUB_OWNER}
+      - GITHUB_REPO=${GITHUB_REPO}
+      - REPO_PATH=/app/repo
+      - API_PORT=3100
+      - ASTRO_PORT=4321
+    restart: unless-stopped
+
+volumes:
+  repo-data:

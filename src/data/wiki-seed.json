@@ -1,0 +1,22 @@
+[
+  {
+    "id": "sec-welcome",
+    "projectId": null,
+    "title": "Welcome",
+    "content": "# Welcome to your wiki\n\nThis is your team's knowledge base. Pages are stored in the database and edited collaboratively, and they render as a docs-style tree in the sidebar.\n\nUse the **New page** button to add a page, or edit this one to make it your own. Nest pages by setting a parent. Link between pages with `[[page-id]]` syntax.\n\nDelete this starter content whenever you're ready.",
+    "parentId": null,
+    "sortOrder": 0,
+    "createdBy": "system",
+    "updatedBy": "system"
+  },
+  {
+    "id": "sec-getting-started",
+    "projectId": null,
+    "title": "Getting Started",
+    "content": "# Getting started\n\nA few ideas for what to put here:\n\n- **Who we are** — a short description of your organization or team.\n- **How we work** — meeting cadence, where decisions get made, who to ask about what.\n- **Onboarding** — the first things a new teammate should read or do.\n\nThis wiki is a good home for the durable knowledge that would otherwise live in scattered docs and chat threads.",
+    "parentId": null,
+    "sortOrder": 1,
+    "createdBy": "system",
+    "updatedBy": "system"
+  }
+]

@@ -1,0 +1,1098 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Galaxia Design System
+ * Palette: warm neo-brutalist — teal primary, gold accent, cream neutrals
+ */
+
+:root {
+  /* ── Surfaces (matched to the public site's cream palette) ─ */
+  --background: #faf7f2;  /* site --cream-light */
+  --foreground: #1a1a1c;
+  --surface: #fdfcfa;     /* site --cream-white */
+  --surface-alt: #f5f0e8; /* site --cream */
+  --surface-hover: #ece5d9;
+
+  /* ── Neutral (warm gray) ──────────────────────────────── */
+  --neutral-50: #f7f5f2;
+  --neutral-100: #eeeae4;
+  --neutral-200: #ddd8cf;
+  --neutral-300: #c0bab0;
+  --neutral-400: #9a9488;
+  --neutral-500: #7a7468;
+  --neutral-600: #5e5850;
+  --neutral-700: #46423b;
+  --neutral-800: #302d28;
+  --neutral-900: #1a1a1c;
+
+  /* ── Teal (primary / interactive / data) ─────────────── */
+  --blue-50: #e0f2f5;
+  --blue-100: #b3e0e8;
+  --blue-200: #80ccd9;
+  --blue-300: #4db7c9;
+  --blue-400: #1aa3ba;
+  --blue-500: #0b5e73;
+  --blue-600: #094d5e;
+  --blue-700: #083d4a;
+  --blue-800: #062d37;
+  --blue-900: #041d24;
+
+  /* ── Gold (accent) ────────────────────────────────────── */
+  --amber-50: #fdf8ef;
+  --amber-100: #f5e6c4;
+  --amber-200: #edda9e;
+  --amber-300: #e1c670;
+  --amber-400: #D4A853;
+  --amber-500: #c49940;
+  --amber-600: #b08a3a;
+  --amber-700: #8c6e2e;
+  --amber-800: #685222;
+  --amber-900: #443616;
+
+  /* ── Pastel Accent Palette ────────────────────────────── */
+  --pastel-pink: hsl(330, 55%, 82%);
+  --pastel-purple: hsl(270, 55%, 82%);
+  --pastel-blue: hsl(220, 65%, 82%);
+  --pastel-cyan: hsl(195, 55%, 80%);
+  --pastel-teal: hsl(175, 50%, 75%);
+  --pastel-green: hsl(140, 50%, 75%);
+  --pastel-yellow: hsl(45, 65%, 82%);
+  --pastel-orange: hsl(24, 60%, 84%);
+  --pastel-red: hsl(0, 55%, 85%);
+
+  /* Readable text on each pastel fill. Deep in light mode; the pastels darken
+     in dark mode, so these flip light there. */
+  --pastel-pink-fg: hsl(330, 55%, 30%);
+  --pastel-purple-fg: hsl(270, 55%, 30%);
+  --pastel-blue-fg: hsl(220, 65%, 30%);
+  --pastel-cyan-fg: hsl(195, 55%, 25%);
+  --pastel-teal-fg: hsl(175, 50%, 20%);
+  --pastel-green-fg: hsl(140, 50%, 22%);
+  --pastel-yellow-fg: hsl(35, 70%, 28%);
+  --pastel-orange-fg: hsl(20, 60%, 30%);
+  --pastel-red-fg: hsl(0, 55%, 35%);
+
+  /* ── Semantic ─────────────────────────────────────────── */
+  --success: #2f8a42;
+  --success-light: #e8f5ea;
+  --danger: #c93030;
+  --danger-light: #fce8e8;
+  --warning: var(--amber-500);
+  --warning-light: var(--amber-50);
+
+  /* ── Muted / borders ──────────────────────────────────── */
+  /*
+   * Three weights, used deliberately:
+   *   --border-strong  cards, buttons, modals, widgets (the brand signature)
+   *   --border         panel edges, sidebar and top-bar rules
+   *   --border-light   table rows and list separators — stays a hairline so
+   *                    dense views don't turn into a grid of heavy rules
+   */
+  --muted: #6e6a62;
+  --muted-light: #9e9a92;
+  --border-strong: #1a1a1c;
+  --border: #bdb6a8;
+  --border-light: #eae6df;
+  --ring: var(--accent, var(--amber-400));
+
+  /* ── Accent solid (primary buttons) ───────────────────── */
+  /* Kept separate from the --blue-* ramp, which inverts in dark mode.
+     --accent is set inline by the layout from Admin → Appearance; unset, these
+     fall back to the built-in teal. */
+  --accent-solid: var(--accent, #0b5e73);
+  --accent-solid-hover: color-mix(in srgb, var(--accent, #0b5e73) 84%, #000);
+  --accent-solid-fg: #ffffff;
+
+  /* ── Shadows (hard-edge neobrutalist) ─────────────────── */
+  --shadow-color: #1a1a1a;
+
+  /* ── Heading font ─────────────────────────────────────── */
+  /* Default; the root layout overrides this inline per Admin → Appearance. */
+  --font-heading: var(--font-space-grotesk), sans-serif;
+
+  /* ── Chart colors ─────────────────────────────────────── */
+  --chart-1: var(--blue-500);
+  --chart-2: var(--neutral-500);
+  --chart-3: var(--amber-400);
+  --chart-4: #7c6fb0;
+  --chart-5: #c77d8a;
+
+  /* ── Chart tooltip (used by Recharts) ─────────────────── */
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #d6d1c8;
+  --chart-axis-text: #6e6a62;
+}
+
+/* ── Dark palette ───────────────────────────────────────── */
+.dark {
+  /*
+   * Teal-tinted rather than neutral near-black, so dark mode still reads as the
+   * brand. Surfaces sit lighter than the background so the hard-edge shadow
+   * below has something to fall against.
+   */
+  --background: #131a1d;
+  --foreground: #ece7dd;
+  --surface: #1d272b;
+  --surface-alt: #243034;
+  --surface-hover: #2d3a3f;
+
+  --neutral-50: #161618;
+  --neutral-100: #202023;
+  --neutral-200: #2b2b2f;
+  --neutral-300: #42424a;
+  --neutral-400: #62626c;
+  --neutral-500: #8a8a96;
+  --neutral-600: #acacb6;
+  --neutral-700: #c4c1ba;
+  --neutral-800: #dbd8d1;
+  --neutral-900: #ece9e2;
+
+  --blue-50: #081c22;
+  --blue-100: #0c2d37;
+  --blue-200: #12444f;
+  --blue-300: #0b5e73;
+  --blue-400: #3da0b8;
+  --blue-500: #66b8cc;
+  --blue-600: #8ecede;
+  --blue-700: #b3e0e8;
+  --blue-800: #d9f0f3;
+  --blue-900: #ecf8fa;
+
+  --amber-50: #1e1a0f;
+  --amber-100: #382e18;
+  --amber-200: #644d22;
+  --amber-300: #9a7028;
+  --amber-400: #D4A853;
+  --amber-500: #e0bc6e;
+  --amber-600: #edda9e;
+  --amber-700: #f5e6c4;
+  --amber-800: #faecd3;
+  --amber-900: #fdf8ef;
+
+  --pastel-pink: hsl(330, 30%, 35%);
+  --pastel-purple: hsl(270, 30%, 35%);
+  --pastel-blue: hsl(220, 35%, 35%);
+  --pastel-cyan: hsl(195, 30%, 30%);
+  --pastel-teal: hsl(175, 30%, 28%);
+  --pastel-green: hsl(140, 30%, 28%);
+  --pastel-yellow: hsl(45, 35%, 32%);
+  --pastel-orange: hsl(24, 30%, 32%);
+  --pastel-red: hsl(0, 30%, 35%);
+
+  --pastel-pink-fg: hsl(330, 60%, 88%);
+  --pastel-purple-fg: hsl(270, 60%, 88%);
+  --pastel-blue-fg: hsl(220, 65%, 88%);
+  --pastel-cyan-fg: hsl(195, 60%, 86%);
+  --pastel-teal-fg: hsl(175, 55%, 84%);
+  --pastel-green-fg: hsl(140, 55%, 85%);
+  --pastel-yellow-fg: hsl(45, 65%, 86%);
+  --pastel-orange-fg: hsl(24, 60%, 87%);
+  --pastel-red-fg: hsl(0, 60%, 88%);
+
+  --success: #5aba6c;
+  --success-light: #14261a;
+  --danger: #ef6060;
+  --danger-light: #2c1414;
+
+  --muted: #a4a19a;
+  --muted-light: #6c6a64;
+  /* Inverted from light mode: "strong" is a warm light outline against dark. */
+  --border-strong: #c4bdae;
+  --border: #38454a;
+  --border-light: #273134;
+  --ring: var(--accent, var(--amber-400));
+
+  /* A solid black offset reads against the lighter surfaces above; the old
+     rgba(0,0,0,0.4) was invisible on a dark background. */
+  --shadow-color: #000000;
+
+  /* Brighter teal with dark text — the light-mode pairing (dark teal on white)
+     loses too much contrast once the ramp inverts. */
+  --accent-solid: var(--accent, #5bb3c7);
+  --accent-solid-hover: color-mix(in srgb, var(--accent, #5bb3c7) 82%, #fff);
+  --accent-solid-fg: #08252d;
+
+  --chart-tooltip-bg: #1d272b;
+  --chart-tooltip-border: #38454a;
+  --chart-axis-text: #a4a19a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-hover: var(--surface-hover);
+
+  /* ── shadcn semantic tokens ──────────────────────────── */
+  /* --accent-solid rather than --blue-500: the blue ramp inverts in dark mode,
+     which would leave white text on a light teal fill. */
+  --color-primary: var(--accent-solid);
+  --color-primary-foreground: var(--accent-solid-fg);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--foreground);
+  --color-secondary: var(--neutral-100);
+  --color-secondary-foreground: var(--neutral-800);
+  --color-accent: var(--neutral-100);
+  --color-accent-foreground: var(--neutral-800);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: #ffffff;
+  --color-input: var(--border);
+  --color-muted-foreground: var(--muted);
+
+  /* ── Neutral scale ───────────────────────────────────── */
+  --color-neutral-50: var(--neutral-50);
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-300: var(--neutral-300);
+  --color-neutral-400: var(--neutral-400);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-600: var(--neutral-600);
+  --color-neutral-700: var(--neutral-700);
+  --color-neutral-800: var(--neutral-800);
+  --color-neutral-900: var(--neutral-900);
+
+  /* ── Teal (primary) ──────────────────────────────────── */
+  --color-hblue-50: var(--blue-50);
+  --color-hblue-100: var(--blue-100);
+  --color-hblue-200: var(--blue-200);
+  --color-hblue-300: var(--blue-300);
+  --color-hblue-400: var(--blue-400);
+  --color-hblue-500: var(--blue-500);
+  --color-hblue-600: var(--blue-600);
+  --color-hblue-700: var(--blue-700);
+  --color-hblue-800: var(--blue-800);
+  --color-hblue-900: var(--blue-900);
+
+  /* ── Gold (accent) ───────────────────────────────────── */
+  --color-amber-50: var(--amber-50);
+  --color-amber-100: var(--amber-100);
+  --color-amber-200: var(--amber-200);
+  --color-amber-300: var(--amber-300);
+  --color-amber-400: var(--amber-400);
+  --color-amber-500: var(--amber-500);
+  --color-amber-600: var(--amber-600);
+  --color-amber-700: var(--amber-700);
+  --color-amber-800: var(--amber-800);
+  --color-amber-900: var(--amber-900);
+
+  /* ── Pastel palette ──────────────────────────────────── */
+  --color-pastel-pink: var(--pastel-pink);
+  --color-pastel-purple: var(--pastel-purple);
+  --color-pastel-blue: var(--pastel-blue);
+  --color-pastel-cyan: var(--pastel-cyan);
+  --color-pastel-teal: var(--pastel-teal);
+  --color-pastel-green: var(--pastel-green);
+  --color-pastel-yellow: var(--pastel-yellow);
+  --color-pastel-orange: var(--pastel-orange);
+  --color-pastel-red: var(--pastel-red);
+
+  --color-pastel-pink-fg: var(--pastel-pink-fg);
+  --color-pastel-purple-fg: var(--pastel-purple-fg);
+  --color-pastel-blue-fg: var(--pastel-blue-fg);
+  --color-pastel-cyan-fg: var(--pastel-cyan-fg);
+  --color-pastel-teal-fg: var(--pastel-teal-fg);
+  --color-pastel-green-fg: var(--pastel-green-fg);
+  --color-pastel-yellow-fg: var(--pastel-yellow-fg);
+  --color-pastel-orange-fg: var(--pastel-orange-fg);
+  --color-pastel-red-fg: var(--pastel-red-fg);
+
+  /* ── Semantic status ─────────────────────────────────── */
+  --color-success: var(--success);
+  --color-success-light: var(--success-light);
+  --color-danger: var(--danger);
+  --color-danger-light: var(--danger-light);
+  --color-warning: var(--warning);
+  --color-warning-light: var(--warning-light);
+
+  --color-muted: var(--muted);
+  --color-muted-light: var(--muted-light);
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+
+  /* ── Chart ───────────────────────────────────────────── */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* ── Hard-edge brand shadows ─────────────────────────── */
+  --shadow-xs: 1px 1px 0 0 var(--shadow-color, #1a1a1a);
+  --shadow-sm: 2px 2px 0 0 var(--shadow-color, #1a1a1a);
+  --shadow: 3px 3px 0 0 var(--shadow-color, #1a1a1a);
+  --shadow-md: 4px 4px 0 0 var(--shadow-color, #1a1a1a);
+  --shadow-lg: 5px 5px 0 0 var(--shadow-color, #1a1a1a);
+  --shadow-xl: 6px 6px 0 0 var(--shadow-color, #1a1a1a);
+
+  /* ── Fonts ───────────────────────────────────────────── */
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-heading);
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── Grain texture overlay ──────────────────────────────── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ── Brand surface treatment ────────────────────────────── */
+/*
+ * The site's signature, ported from packages/components/src/Card.astro and
+ * Button.astro: a 2px near-black border with a hard offset shadow, and a press
+ * effect where the element translates into its own shadow until the shadow is
+ * gone.
+ *
+ * Applied deliberately — cards, buttons, modals, dashboard widgets. List rows
+ * and table rules stay on --border-light so dense views remain readable.
+ *
+ * Shadows are written out rather than referencing the Tailwind scale: those
+ * live in `@theme inline`, which inlines values into utilities instead of
+ * emitting custom properties, so there is no --shadow-md to var() at runtime.
+ *
+ * These rules are unlayered, so they outrank Tailwind's utilities layer: a
+ * `rounded-full` alongside `.hud-btn` will NOT take effect. Reach for the
+ * modifiers below (e.g. .hud-btn--round) rather than utility overrides.
+ */
+.hud-card {
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  border-radius: 0.75rem;
+  box-shadow: 4px 4px 0 0 var(--shadow-color);
+}
+
+.hud-card--interactive {
+  cursor: pointer;
+  transition:
+    transform 0.15s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.15s cubic-bezier(0.2, 0, 0, 1);
+}
+.hud-card--interactive:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 var(--shadow-color);
+}
+.hud-card--interactive:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 2px solid var(--border-strong);
+  border-radius: 0.5rem;
+  font-weight: 500;
+  box-shadow: 2px 2px 0 0 var(--shadow-color);
+  transition:
+    background 0.15s,
+    color 0.15s,
+    transform 0.15s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.15s cubic-bezier(0.2, 0, 0, 1);
+}
+.hud-btn:hover:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 var(--shadow-color);
+}
+.hud-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+.hud-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Primary actions carry the site's pill + lowercase heading-font signature.
+   Secondary and icon buttons deliberately keep rounded-rect + sentence case,
+   so toolbars stay compact and scannable. */
+.hud-btn--primary {
+  border-radius: 9999px;
+  font-family: var(--font-heading);
+  text-transform: lowercase;
+  background: var(--accent-solid);
+  color: var(--accent-solid-fg);
+}
+.hud-btn--primary:hover:not(:disabled) {
+  background: var(--accent-solid-hover);
+  color: var(--accent-solid-fg);
+}
+
+/* Gold, the brand's secondary accent — same pill treatment as primary, for
+   actions that need to read as distinct from the main one (e.g. test mode). */
+.hud-btn--accent {
+  border-radius: 9999px;
+  font-family: var(--font-heading);
+  text-transform: lowercase;
+  background: var(--amber-400);
+  color: #1a1a1c;
+}
+.hud-btn--accent:hover:not(:disabled) {
+  background: var(--amber-500);
+  color: #1a1a1c;
+}
+
+/* Circular — for icon-only buttons sitting beside a pill primary. */
+.hud-btn--round {
+  border-radius: 9999px;
+}
+
+.hud-btn--secondary {
+  background: var(--surface-alt);
+  color: var(--foreground);
+}
+.hud-btn--secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.hud-btn--danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+.hud-btn--danger:hover:not(:disabled) {
+  filter: brightness(0.93);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-card--interactive,
+  .hud-btn {
+    transition: none;
+  }
+  .hud-card--interactive:hover,
+  .hud-card--interactive:active,
+  .hud-btn:hover:not(:disabled),
+  .hud-btn:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/*
+ * Resizable table columns ease to their new width, which makes double-click
+ * auto-fit read as a movement rather than a jump. During a drag the column has
+ * to track the cursor exactly — easing toward each new width there reads as
+ * lag, which is the opposite of the point.
+ */
+table[data-resizing] th {
+  transition: none !important;
+}
+
+/* ── Date/time input picker icon ──────────────────────── */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover,
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* ── Gold text selection ────────────────────────────────── */
+::selection {
+  background: var(--amber-100);
+  color: var(--foreground);
+}
+
+/* ── Headings: heading font, lowercase ─────────────────── */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  text-transform: lowercase;
+  letter-spacing: -0.25px;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-light);
+}
+
+/* Hide scrollbar (keeps wheel/trackpad scroll) so list rows can go full-bleed. */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* ── Prose overrides ────────────────────────────────────── */
+/*
+ * Every Tailwind Typography variable has to be mapped to a theme token, not
+ * just the obvious few. Any one left unset keeps Typography's own default,
+ * which is a fixed light-mode gray (#111827 and friends) with no dark variant,
+ * so it renders dark-on-dark and reads as invisible.
+ *
+ * Only body, headings, bold, links and code were mapped before, which is why
+ * blockquotes, list markers and table borders went dark in dark mode while the
+ * paragraphs around them were fine. Add a token here whenever a new element
+ * shows up wrong rather than patching it at the call site.
+ */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-links: var(--blue-500);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-kbd: var(--foreground);
+  --tw-prose-kbd-shadows: var(--shadow-color);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-pre-bg: var(--surface-alt);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border-light);
+
+  /* Typography also ships an `invert` set used by `prose-invert`. Point those
+     at the same tokens so a stray prose-invert can't reintroduce fixed colors. */
+  --tw-prose-invert-body: var(--foreground);
+  --tw-prose-invert-headings: var(--foreground);
+  --tw-prose-invert-lead: var(--muted);
+  --tw-prose-invert-bold: var(--foreground);
+  --tw-prose-invert-links: var(--blue-500);
+  --tw-prose-invert-counters: var(--muted);
+  --tw-prose-invert-bullets: var(--muted);
+  --tw-prose-invert-hr: var(--border);
+  --tw-prose-invert-quotes: var(--foreground);
+  --tw-prose-invert-quote-borders: var(--border);
+  --tw-prose-invert-captions: var(--muted);
+  --tw-prose-invert-code: var(--foreground);
+  --tw-prose-invert-pre-code: var(--foreground);
+  --tw-prose-invert-pre-bg: var(--surface-alt);
+  --tw-prose-invert-th-borders: var(--border);
+  --tw-prose-invert-td-borders: var(--border-light);
+}
+
+/*
+ * Prose that sits on a filled accent surface — the chat's own message bubble is
+ * the case — takes its color from the bubble, not from the theme. `prose-invert`
+ * cannot do this: the block above points the invert variables back at the theme
+ * tokens on purpose, which is near-black text on teal in light mode. Pair this
+ * with a text color on the container and everything inside follows it.
+ */
+.hud-prose-on-accent {
+  --tw-prose-body: currentColor;
+  --tw-prose-headings: currentColor;
+  --tw-prose-lead: currentColor;
+  --tw-prose-bold: currentColor;
+  --tw-prose-links: currentColor;
+  --tw-prose-counters: currentColor;
+  --tw-prose-bullets: currentColor;
+  --tw-prose-hr: color-mix(in srgb, currentColor 35%, transparent);
+  --tw-prose-quotes: currentColor;
+  --tw-prose-quote-borders: color-mix(in srgb, currentColor 35%, transparent);
+  --tw-prose-captions: currentColor;
+  --tw-prose-code: currentColor;
+  --tw-prose-kbd: currentColor;
+  --tw-prose-pre-code: currentColor;
+  --tw-prose-pre-bg: color-mix(in srgb, currentColor 15%, transparent);
+  --tw-prose-th-borders: color-mix(in srgb, currentColor 35%, transparent);
+  --tw-prose-td-borders: color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.hud-prose-on-accent :where(a):not(:where([class~="not-prose"] *)) {
+  text-decoration-line: underline;
+}
+
+/*
+ * Inline code and pre blocks: Typography colors the text but leaves the chip
+ * background to the app, so without this they sit on the page background and
+ * lose their edges in both themes.
+ */
+.prose :where(code):not(:where([class~="not-prose"] *))::before,
+.prose :where(code):not(:where([class~="not-prose"] *))::after {
+  content: "";
+}
+
+.prose :where(code):not(:where(pre *, [class~="not-prose"] *)) {
+  background: var(--surface-alt);
+  border: 1px solid var(--border-light);
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.3rem;
+  font-weight: 500;
+}
+
+/* Same specificity as the rule above, so it has to come after it to win. */
+.hud-prose-on-accent :where(code):not(:where(pre *, [class~="not-prose"] *)) {
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+/*
+ * Converted .docx previews arrive as bare semantic HTML from mammoth, so they
+ * inherit prose styling except for the color Word carried inline. Force the
+ * theme color through so a document authored in black text stays readable on a
+ * dark surface.
+ */
+.prose-docx :where(p, li, td, th, h1, h2, h3, h4, h5, h6, span) {
+  color: var(--foreground) !important;
+}
+
+/* ── Wiki content — styled to match the site ───────────── */
+.wiki-content {
+  font-family: var(--font-literata), "Georgia", serif;
+  color: var(--foreground);
+  font-size: 1.035rem;
+  line-height: 1.8;
+}
+
+.wiki-content h1,
+.wiki-content h2,
+.wiki-content h3 {
+  font-family: var(--font-heading), sans-serif;
+  text-transform: lowercase;
+  letter-spacing: -0.25px;
+  color: var(--foreground);
+}
+
+.wiki-content h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 1.25rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.wiki-content h2 {
+  font-size: 1.665rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 2.5rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-light);
+  scroll-margin-top: 1.5rem;
+}
+
+/* Tighten the gap when an h2 immediately follows the page title */
+.wiki-content h1 + h2 {
+  margin-top: 1.25rem;
+}
+
+.wiki-content h3 {
+  font-size: 1.17rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 1.75rem 0 0.5rem;
+  scroll-margin-top: 1.5rem;
+}
+
+/* Lead paragraph — first paragraph after the page title */
+.wiki-content h1 + p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.wiki-content h4,
+.wiki-content h5,
+.wiki-content h6 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 1.5rem 0 0.5rem;
+  color: var(--foreground);
+}
+
+.wiki-content p {
+  margin-bottom: 1rem;
+}
+
+.wiki-content ul,
+.wiki-content ol {
+  margin: 0 0 1rem 1.5rem;
+}
+
+.wiki-content li {
+  margin-bottom: 0.3rem;
+  font-size: 0.99rem;
+  line-height: 1.7;
+}
+
+.wiki-content hr {
+  border: none;
+  border-top: 2px solid var(--border-light);
+  margin: 2rem 0;
+}
+
+.wiki-content a {
+  color: var(--blue-500);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.wiki-content a:hover {
+  color: var(--blue-700, #074a5c);
+  text-decoration: underline;
+}
+
+.wiki-content strong {
+  font-weight: 600;
+}
+
+.wiki-content code {
+  font-size: 0.85rem;
+  font-family: var(--font-geist-mono), monospace;
+  background: var(--surface-alt);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-light);
+}
+
+.wiki-content pre {
+  background: var(--neutral-900, #1a1a1c);
+  color: var(--neutral-100);
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  border: 2px solid var(--neutral-700, #444);
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.wiki-content pre code {
+  background: none;
+  padding: 0;
+  border: none;
+  color: inherit;
+}
+
+.wiki-content blockquote {
+  position: relative;
+  margin: 2rem 0;
+  padding: 1.5rem 2rem;
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  border-left: 6px solid var(--amber-400, #d4a853);
+  border-radius: 8px;
+  font-style: normal;
+}
+
+.wiki-content blockquote p {
+  margin-bottom: 0.5rem;
+}
+
+.wiki-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.wiki-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  margin: 1.5rem 0;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.wiki-content th,
+.wiki-content td {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.wiki-content th {
+  background: var(--surface-alt);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.wiki-content tr:hover td {
+  background: var(--surface-alt);
+}
+
+.wiki-content img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+/* ── Rich Editor (Tiptap) ─────────────────────────────── */
+.rich-editor-content {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--foreground);
+  height: 100%;
+  cursor: text;
+}
+
+.rich-editor-content:focus {
+  outline: none;
+}
+
+.rich-editor-content.tiptap,
+.tiptap .rich-editor-content {
+  padding: 24px 32px;
+  min-height: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.rich-editor-content .tiptap > * + * {
+  margin-top: 0.5em;
+}
+
+/* Headings */
+.rich-editor-content h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+.rich-editor-content h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  margin: 1.5rem 0 0.5rem;
+  line-height: 1.3;
+}
+
+.rich-editor-content h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.4rem;
+  line-height: 1.4;
+}
+
+/* Preserve heading case in the editor */
+.rich-editor-content h1,
+.rich-editor-content h2,
+.rich-editor-content h3 {
+  text-transform: none;
+  font-family: var(--font-sans);
+}
+
+/* Paragraphs */
+.rich-editor-content p {
+  margin: 0.3rem 0;
+}
+
+/* Lists */
+.rich-editor-content ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 0.3rem 0;
+}
+
+.rich-editor-content ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin: 0.3rem 0;
+}
+
+.rich-editor-content li {
+  margin: 0.15rem 0;
+}
+
+.rich-editor-content li p {
+  margin: 0;
+}
+
+/* Task lists (checkboxes) */
+.rich-editor-content ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.rich-editor-content ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.rich-editor-content ul[data-type="taskList"] li > label {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.rich-editor-content ul[data-type="taskList"] li > label input[type="checkbox"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  background: var(--surface);
+}
+
+.rich-editor-content ul[data-type="taskList"] li > label input[type="checkbox"]:checked {
+  background: var(--blue-500);
+  border-color: var(--blue-500);
+}
+
+.rich-editor-content ul[data-type="taskList"] li > label input[type="checkbox"]:checked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: white;
+  font-weight: 700;
+}
+
+.rich-editor-content ul[data-type="taskList"] li[data-checked="true"] > div > p {
+  text-decoration: line-through;
+  color: var(--muted-light);
+}
+
+/* Blockquotes */
+.rich-editor-content blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 1rem;
+  margin: 0.75rem 0;
+  color: var(--muted);
+}
+
+/* Code */
+.rich-editor-content code {
+  font-size: 0.82rem;
+  background: var(--surface-alt);
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  color: var(--neutral-700);
+  font-family: var(--font-mono);
+}
+
+.rich-editor-content pre {
+  background: var(--neutral-800);
+  color: var(--neutral-100);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.rich-editor-content pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* Horizontal rule */
+.rich-editor-content hr {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 1.5rem 0;
+}
+
+/* Links */
+.rich-editor-content a {
+  color: var(--blue-500);
+  text-decoration: none;
+}
+
+.rich-editor-content a:hover {
+  text-decoration: underline;
+}
+
+/* Placeholder */
+.rich-editor-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--muted-light);
+  pointer-events: none;
+  height: 0;
+}
+
+/* Collaboration cursor */
+.collaboration-cursor__caret {
+  border-left: 2px solid;
+  border-color: inherit;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+  word-break: normal;
+}
+
+.collaboration-cursor__label {
+  font-size: 10px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: white;
+  position: absolute;
+  top: -20px;
+  left: -1px;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Tiptap v3 CollaborationCaret (border-color/background-color set inline per user) */
+.collaboration-carets__caret {
+  border-left: 2px solid;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+  word-break: normal;
+}
+
+.collaboration-carets__label {
+  font-size: 10px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: white;
+  position: absolute;
+  top: -20px;
+  left: -1px;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}

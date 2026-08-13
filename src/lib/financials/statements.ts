@@ -470,7 +470,7 @@ export function buildActivities(ctx: BuildContext): StatementDoc {
   });
 
   // beginning net assets: the prior year's actual close when we have it,
-  // otherwise derived. a derived figure is labelled as one.
+  // otherwise derived. a derived figure is labeled as one.
   const beginning = p ? p.netAssets : c.netAssets - change;
   rows.push({
     label: p ? "Net assets, beginning of year" : "Net assets, beginning of year (derived)",

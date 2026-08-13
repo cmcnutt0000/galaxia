@@ -1,11 +1,11 @@
 /**
- * Collaborator colours for presence dots, cursors and editor carets.
+ * Collaborator colors for presence dots, cursors and editor carets.
  *
- * Shared so one person is the same colour everywhere they appear. The mapping
+ * Shared so one person is the same color everywhere they appear. The mapping
  * is derived from the identifier by hash rather than from join order, so it is
  * stable across sessions and consistent between clients without coordination.
  *
- * These are the same six values used as project colours in lib/db.ts.
+ * These are the same six values used as project colors in lib/db.ts.
  */
 export const USER_COLORS = [
   "#3b6ff5",

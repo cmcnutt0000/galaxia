@@ -51,7 +51,7 @@ export interface TaskLink {
 
 /**
  * Kinds of TCLC calendar event. Drives the icon on the timeline's date stream,
- * nothing else — an event's kind carries no behaviour.
+ * nothing else — an event's kind carries no behavior.
  */
 export const CALENDAR_EVENT_KINDS = [
   "post",
@@ -127,7 +127,7 @@ export interface TclcActivity {
 
 /**
  * The textures a calendar stream can carry, so rows stay distinguishable in
- * grayscale or with a colour-vision deficiency (colour alone isn't enough).
+ * grayscale or with a color-vision deficiency (color alone isn't enough).
  */
 export const STREAM_TEXTURES = [
   "solid",
@@ -142,8 +142,8 @@ export type StreamTexture = (typeof STREAM_TEXTURES)[number];
 /**
  * A row on a project's Content Calendar — e.g. "Instagram", "Newsletter",
  * "Blog" for a Social Media project. Streams are per-project and user-defined,
- * generalizing the old fixed TCLC cohort rows. Each carries its own colour AND
- * texture so rows stay legible without relying on colour.
+ * generalizing the old fixed TCLC cohort rows. Each carries its own color AND
+ * texture so rows stay legible without relying on color.
  */
 export interface CalendarStream {
   id: string;
@@ -427,7 +427,7 @@ export interface PMMember {
   avatarUrl?: string;
   /** Which thumb they picked — an index into the offered variants. */
   avatarVariant?: number;
-  /** Bare hex for the thumb itself. "" = the seed's own colour. */
+  /** Bare hex for the thumb itself. "" = the seed's own color. */
   avatarShapeColor?: string;
   /** Bare hex for the disc behind it. "" = the style's default. */
   avatarColor?: string;

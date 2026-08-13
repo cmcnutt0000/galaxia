@@ -189,7 +189,7 @@ export default function IntegrationsSettings() {
                                 value={/^#[0-9a-fA-F]{6}$/.test(draft) ? draft : "#0b5e73"}
                                 onChange={(e) => setDrafts((d) => ({ ...d, [def.key]: e.target.value }))}
                                 className="h-9 w-12 cursor-pointer rounded border border-border bg-surface-alt p-0.5"
-                                title="Pick a colour"
+                                title="Pick a color"
                               />
                               <input
                                 type="text"

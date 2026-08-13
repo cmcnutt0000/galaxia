@@ -110,7 +110,7 @@ export async function buildDocuments(req: BuildRequest): Promise<BuildResult> {
   return {
     docs: wanted.map((spec) => spec.build(ctx)),
     org,
-    // always summarised, even when `docIds` narrows the print set — the header
+    // always summarized, even when `docIds` narrows the print set — the header
     // describes the year, not whichever documents happen to be selected.
     glance: summarize(ctx),
     facts: buildFacts(ctx),

@@ -148,7 +148,7 @@ export function monthBands(view: DateWindow): Band[] {
 }
 
 // ---------------------------------------------------------------------------
-// Stream identity (colour + texture)
+// Stream identity (color + texture)
 // ---------------------------------------------------------------------------
 
 export interface StreamStyle {
@@ -158,7 +158,7 @@ export interface StreamStyle {
 
 const FALLBACK_STYLE: StreamStyle = { color: "#64748b", texture: "solid" };
 
-/** A stream's colour + texture, with a neutral fallback for an unknown/absent one. */
+/** A stream's color + texture, with a neutral fallback for an unknown/absent one. */
 export function streamStyle(stream: Pick<CalendarStream, "color" | "texture"> | null | undefined): StreamStyle {
   if (!stream) return FALLBACK_STYLE;
   return { color: stream.color || FALLBACK_STYLE.color, texture: stream.texture || "solid" };

@@ -31,7 +31,7 @@ export const financialsTools: ToolDef[] = defineTools([
   {
     name: "financials_list_documents",
     description:
-      "List the financial statements and schedules the Financials tab can produce, with what each one is for and which audience it serves (audit, Form 990, board, grant reporting). Read-only. Use it when someone asks what financial documents are available, what to send an accountant or auditor, or what Galaxia can print for year-end. It returns the catalogue only — to actually generate a document, send the user to the Financials tab, where they pick the year and print or download it themselves.",
+      "List the financial statements and schedules the Financials tab can produce, with what each one is for and which audience it serves (audit, Form 990, board, grant reporting). Read-only. Use it when someone asks what financial documents are available, what to send an accountant or auditor, or what Galaxia can print for year-end. It returns the catalog only — to actually generate a document, send the user to the Financials tab, where they pick the year and print or download it themselves.",
     input_schema: { type: "object", properties: {}, required: [] },
     view: "financials",
     risk: "read",

@@ -125,7 +125,7 @@ export default function HUDLayout({ user, access }: HUDLayoutProps) {
   // which is what the header showed before avatars were choosable.
   const [me, setMe] = useState<AvatarSubject>({ email: user.email, name: user.name });
   const [avatarPickerOpen, setAvatarPickerOpen] = useState(false);
-  // Bumped after saving a new colour, to pull the row back down.
+  // Bumped after saving a new color, to pull the row back down.
   const [meVersion, setMeVersion] = useState(0);
 
   useEffect(() => {

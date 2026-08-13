@@ -322,7 +322,7 @@ export async function POST(req: Request) {
         const result = await store.deleteMember(data.id as string);
         return NextResponse.json({ deleted: result });
       }
-      // Always the signed-in user's own row — you can change your own colour
+      // Always the signed-in user's own row — you can change your own color
       // and nobody else's, whatever the request body says.
       case "set_member_avatar": {
         const member = await store.setMemberAvatar(authResult.email, {

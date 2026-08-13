@@ -282,7 +282,7 @@ export default function ContentCalendarView({
                 />
                 <div className="flex items-center gap-1">
                   {STREAM_PALETTE.map((c) => (
-                    <button key={c} onClick={() => patchStream(s.id, { color: c })} style={{ backgroundColor: c }} title="Colour" className={`h-4 w-4 rounded-full ${s.color === c ? "ring-2 ring-offset-1 ring-foreground/40" : ""}`} />
+                    <button key={c} onClick={() => patchStream(s.id, { color: c })} style={{ backgroundColor: c }} title="Color" className={`h-4 w-4 rounded-full ${s.color === c ? "ring-2 ring-offset-1 ring-foreground/40" : ""}`} />
                   ))}
                 </div>
                 <select value={s.texture} onChange={(e) => patchStream(s.id, { texture: e.target.value as StreamTexture })} className="rounded-md border border-border bg-surface px-2 py-1 text-xs text-foreground focus:outline-none">

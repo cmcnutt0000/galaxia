@@ -117,7 +117,7 @@ export default async function RootLayout({
   const org = await loadOrgConfig();
   const orgScript = `window.__GALAXIA_ORG=${JSON.stringify(org)};`;
 
-  // Resolve the heading font + optional accent colour from the org config.
+  // Resolve the heading font + optional accent color from the org config.
   const headingFontVar = HEADING_FONT_VARS[org.headingFont] ?? HEADING_FONT_VARS[""];
   const rootStyle: React.CSSProperties = { ["--font-heading" as string]: headingFontVar };
   if (org.accent) (rootStyle as Record<string, string>)["--accent"] = org.accent;

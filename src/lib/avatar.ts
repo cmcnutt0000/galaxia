@@ -4,8 +4,8 @@
  * Every face in Galaxia is a DiceBear "thumbs" SVG seeded by the person's
  * email, so nobody uploads a file and the same person is the same picture
  * everywhere. Three things are theirs to choose, stored on their `members` row
- * so the choice reaches everyone else's screen: which thumb, what colour the
- * thumb is, and what colour sits behind it.
+ * so the choice reaches everyone else's screen: which thumb, what color the
+ * thumb is, and what color sits behind it.
  *
  * "Which thumb" is a seed suffix rather than a set of feature switches. The
  * thumbs style has one body shape and draws the face from the seed, so varying
@@ -78,7 +78,7 @@ export function safeVariant(variant: number | null | undefined): number {
   return variant >= 0 && variant < AVATAR_VARIANTS ? variant : 0;
 }
 
-/** A palette thumb colour, or "" for the seed's own colour. */
+/** A palette thumb color, or "" for the seed's own color. */
 export function safeShapeColor(color: string | null | undefined): string {
   return color && SHAPE_SET.has(color) ? color : "";
 }
@@ -119,7 +119,7 @@ export function avatarUrl(base: string, choice: AvatarChoice, size = 24): string
 
 /**
  * Avatar URL for a member, honouring everything they picked. Someone who has
- * never opened the picker reads as the first colour of each palette rather
+ * never opened the picker reads as the first color of each palette rather
  * than whatever the seed happened to draw, so every member sits in the same
  * scheme and the picker opens on a real selection instead of a blank one.
  */
@@ -137,7 +137,7 @@ export function memberAvatar(subject: AvatarSubject, size = 24): string {
 
 /**
  * Avatar for a bare seed — an email or id with no member row behind it. Always
- * the default look, since there is no stored choice to honour.
+ * the default look, since there is no stored choice to honor.
  */
 export function seedAvatar(seed: string, size = 24): string {
   return avatarUrl(seed, {}, size);

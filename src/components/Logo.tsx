@@ -2,7 +2,7 @@
  * App logo. Renders the custom logo set in Admin → Appearance (an image URL or
  * data: URI) when present; otherwise a neutral orbital mark (a central body with
  * orbiting rings), inlined with `currentColor` so it inherits the surrounding
- * text colour and works on any surface or theme.
+ * text color and works on any surface or theme.
  */
 "use client";
 

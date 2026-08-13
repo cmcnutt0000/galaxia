@@ -83,11 +83,11 @@ export const SETTING_DEFS: SettingDef[] = [
   },
   {
     key: "ORG_ACCENT",
-    label: "Accent colour",
+    label: "Accent color",
     group: "Appearance",
     secret: false,
     inputType: "color",
-    help: "Primary action + focus colour. Pick one with enough contrast for white text. Clear to keep the built-in teal.",
+    help: "Primary action + focus color. Pick one with enough contrast for white text. Clear to keep the built-in teal.",
   },
   {
     key: "ORG_LOGO",

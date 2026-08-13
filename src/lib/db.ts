@@ -457,8 +457,8 @@ export async function migrate(): Promise<void> {
       args: [],
     },
     // Content Calendar streams: the per-project rows (e.g. Instagram, Newsletter,
-    // Blog) that generalize the old fixed TCLC cohorts. Each has its own colour
-    // and texture so rows stay legible without relying on colour.
+    // Blog) that generalize the old fixed TCLC cohorts. Each has its own color
+    // and texture so rows stay legible without relying on color.
     {
       sql: `CREATE TABLE IF NOT EXISTS calendar_streams (
         id TEXT PRIMARY KEY,
@@ -525,8 +525,8 @@ export async function migrate(): Promise<void> {
     // Column already exists — safe to ignore
   }
 
-  // Add the avatar choice to members (idempotent — which thumb, what colour
-  // the thumb is, and the colour behind it)
+  // Add the avatar choice to members (idempotent — which thumb, what color
+  // the thumb is, and the color behind it)
   for (const col of [
     "avatar_variant INTEGER NOT NULL DEFAULT 0",
     "avatar_shape_color TEXT NOT NULL DEFAULT ''",

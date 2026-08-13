@@ -14,7 +14,7 @@ export interface OrgConfig {
   name: string;
   /** Short subtitle under the name (login page, page description). */
   tagline: string;
-  /** Accent/primary colour as a hex string, or "" to keep the built-in teal. */
+  /** Accent/primary color as a hex string, or "" to keep the built-in teal. */
   accent: string;
   /** Heading font family name (one of HEADING_FONTS), or "" for the default. */
   headingFont: string;

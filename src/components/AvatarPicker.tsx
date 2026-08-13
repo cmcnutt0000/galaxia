@@ -16,11 +16,11 @@ import {
 } from "@/lib/avatar";
 
 /**
- * Pick your thumb, its colour, and the colour behind it.
+ * Pick your thumb, its color, and the color behind it.
  *
  * Every preview is drawn from the seed the rest of Galaxia already uses (your
  * email), so what you see here is exactly what everyone else sees. The thumb
- * grid re-renders in whatever colours are currently picked, so you are always
+ * grid re-renders in whatever colors are currently picked, so you are always
  * choosing between the real options rather than a neutral sample.
  */
 
@@ -207,7 +207,7 @@ export default function AvatarPicker({
           </div>
 
           <div>
-            <p className="mb-1.5 text-xs font-medium text-muted">Thumb colour</p>
+            <p className="mb-1.5 text-xs font-medium text-muted">Thumb color</p>
             <div className="flex flex-wrap gap-1.5">
               {AVATAR_SHAPE_COLORS.map((c) => (
                 <Swatch

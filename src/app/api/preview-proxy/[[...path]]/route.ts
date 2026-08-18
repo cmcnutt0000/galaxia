@@ -21,6 +21,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { env } from "@/lib/env";
+import { isTrustedDevOrigin } from "@/lib/origins";
 
 const PROXY_BASE = "/api/preview-proxy";
 
@@ -31,6 +32,8 @@ function getAllowedOrigin(request: Request): string {
   if (ALLOWED_ORIGINS.includes(origin)) return origin;
   // Allow this app's own Vercel preview deployments.
   if (origin.endsWith(".vercel.app")) return origin;
+  // In dev the app may run on any localhost port (3000, 3002, …).
+  if (isTrustedDevOrigin(origin)) return origin;
   return ALLOWED_ORIGINS[0] || origin;
 }
 

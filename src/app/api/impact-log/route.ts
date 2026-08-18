@@ -7,6 +7,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { getImpactLog } from "@/lib/impact-log";
+import { isTrustedDevOrigin } from "@/lib/origins";
 
 // A CORS response may only name a single origin (a comma-joined list is
 // invalid and browsers reject it), so echo the request's origin when it's
@@ -22,7 +23,8 @@ const ALLOWED_ORIGINS = new Set(
 
 function corsOrigin(req: NextRequest): string {
   const origin = req.headers.get("origin") || "";
-  return ALLOWED_ORIGINS.has(origin) ? origin : process.env.NEXTAUTH_URL || "";
+  if (ALLOWED_ORIGINS.has(origin) || isTrustedDevOrigin(origin)) return origin;
+  return process.env.NEXTAUTH_URL || "";
 }
 
 export async function GET(req: NextRequest) {

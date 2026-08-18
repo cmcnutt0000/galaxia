@@ -344,6 +344,63 @@ interface GridCell {
 }
 
 /**
+ * Add one tab per title via the batchUpdate (addSheet) API, skipping titles that
+ * already exist. Returns the titles actually created. Requires the service
+ * account to have edit access on the spreadsheet.
+ */
+export async function createSheetTabs(
+  spreadsheetId: string,
+  titles: string[]
+): Promise<string[]> {
+  const existing = new Set((await getSheetNames(spreadsheetId)).map((t) => t.toLowerCase()));
+  const toAdd = titles.filter((t) => !existing.has(t.trim().toLowerCase()));
+  if (!toAdd.length) return [];
+
+  const token = await getAccessToken();
+  const url = `${SHEETS_BASE}/${spreadsheetId}:batchUpdate`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      requests: toAdd.map((title) => ({ addSheet: { properties: { title } } })),
+    }),
+  });
+  if (!res.ok) {
+    const err = await res.text();
+    throw new Error(`Sheets addSheet error: ${err.slice(0, 300)}`);
+  }
+  return toAdd;
+}
+
+/**
+ * Write a rectangular block of rows starting at `range` (A1, e.g. `'Budget'!A1`).
+ * Defaults to RAW so text like an email is stored verbatim, never parsed as a
+ * formula. Pass `USER_ENTERED` for template data so "25000" becomes a number and
+ * "2026-01-15" a date, the way a person typing it would get.
+ */
+export async function writeSheetRows(
+  spreadsheetId: string,
+  range: string,
+  rows: string[][],
+  valueInputOption: "RAW" | "USER_ENTERED" = "RAW"
+): Promise<void> {
+  if (!rows.length) return;
+  const token = await getAccessToken();
+  const url = `${SHEETS_BASE}/${spreadsheetId}/values/${encodeURIComponent(
+    range
+  )}?valueInputOption=${valueInputOption}`;
+  const res = await fetch(url, {
+    method: "PUT",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ range, majorDimension: "ROWS", values: rows }),
+  });
+  if (!res.ok) {
+    const err = await res.text();
+    throw new Error(`Sheets write error (${range}): ${err.slice(0, 300)}`);
+  }
+}
+
+/**
  * Write several cells in one request. `valueInputOption=USER_ENTERED` so TRUE
  * checks a checkbox and date strings parse as dates. Each update is one cell.
  */

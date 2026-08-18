@@ -128,4 +128,7 @@ export const env = {
   get ALLOWED_DOMAIN() {
     return cfg("ALLOWED_DOMAIN");
   },
+  get GOOGLE_SHEETS_ACCESS_ID() {
+    return cfg("GOOGLE_SHEETS_ACCESS_ID");
+  },
 } as const;

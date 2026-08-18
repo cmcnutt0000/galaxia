@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect, useCallback } from "react";
+import { toast } from "sonner";
 import {
   Search,
   ChevronDown,
@@ -1428,7 +1429,7 @@ const BUDGET_TABS: { id: BudgetTab; label: string; icon: typeof LayoutDashboard 
   { id: "ai-tools", label: "AI Tools", icon: Bot },
 ];
 
-export default function BudgetView() {
+export default function BudgetView({ isAdmin = false }: { isAdmin?: boolean }) {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [bucketFilter, setBucketFilter] = useState<"all" | Bucket>("all");
@@ -1448,6 +1449,7 @@ export default function BudgetView() {
   } | null>(null);
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
+  const [generating, setGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const fetchData = useCallback(async (refresh = false) => {
@@ -1469,6 +1471,25 @@ export default function BudgetView() {
   }, []);
 
   useEffect(() => { fetchData(); }, [fetchData]);
+
+  const generateTemplate = useCallback(async () => {
+    setGenerating(true);
+    try {
+      const res = await fetch("/api/budget/template", { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || `Template failed (${res.status})`);
+      if (data.alreadyComplete) {
+        toast.success("The sheet already has a Ledger tab — nothing to add");
+      } else {
+        toast.success("Added a Ledger tab with the template layout — fill it in, then Sync");
+      }
+      fetchData(true);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Template failed");
+    } finally {
+      setGenerating(false);
+    }
+  }, [fetchData]);
 
   const isLive = !!liveData;
   const transactions = liveData?.transactions || [];
@@ -1519,6 +1540,17 @@ export default function BudgetView() {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          {isAdmin && !isLive && !loading && (
+            <button
+              onClick={generateTemplate}
+              disabled={generating}
+              className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs text-muted hover:bg-surface-alt hover:text-foreground disabled:opacity-50"
+              title="Create a Ledger tab with the template layout in the linked budget sheet"
+            >
+              {generating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+              Generate template
+            </button>
+          )}
           <button
             onClick={() => fetchData(true)}
             disabled={syncing}

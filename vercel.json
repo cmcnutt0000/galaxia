@@ -6,6 +6,10 @@
     {
       "path": "/api/backup",
       "schedule": "0 5 * * *"
+    },
+    {
+      "path": "/api/admin/access-sync",
+      "schedule": "0 6 * * *"
     }
   ]
 }

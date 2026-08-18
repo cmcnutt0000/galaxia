@@ -245,6 +245,13 @@ export const SETTING_DEFS: SettingDef[] = [
     placeholder: "example.org",
     help: "Restrict Google sign-in to one Workspace domain. Leave blank to allow any Google account.",
   },
+  {
+    key: "GOOGLE_SHEETS_ACCESS_ID",
+    label: "Access sheet ID",
+    group: "Access",
+    secret: false,
+    help: "The long id from a Google Sheet URL whose tabs are named after Galaxia's tabs (Budget, Contacts, Gantt, Wiki, …). Each tab lists the emails that get that tab. Share the sheet with the service account as Editor, then use Admin → Users to generate the template and sync. Admins are never changed by the sheet.",
+  },
 ];
 
 export const SETTING_KEYS: string[] = SETTING_DEFS.map((d) => d.key);

@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import { MANAGEABLE_VIEWS, ALL_MANAGEABLE_VIEW_IDS, type ViewMode } from "@/types/views";
 import { useMemberAvatars } from "@/hooks/useMemberAvatars";
 import IntegrationsSettings from "./IntegrationsSettings";
+import AccessSyncPanel from "./AccessSyncPanel";
 
 interface HudUser {
   email: string;
@@ -256,6 +257,9 @@ export default function AdminView({ selfEmail }: { selfEmail: string }) {
             adding, or they&apos;ll see an empty &quot;ask an admin&quot; screen.
           </p>
         </div>
+
+        {/* Sync from Google Sheet */}
+        <AccessSyncPanel onApplied={load} />
 
         {/* User list */}
         {users === null ? (

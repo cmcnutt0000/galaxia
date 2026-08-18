@@ -550,7 +550,7 @@ export default function HUDLayout({ user, access }: HUDLayoutProps) {
   if (viewMode === "newsletter") return viewShell(<NewsletterView user={{ name: user.name || "", email: user.email || "" }} />);
   if (viewMode === "workspace") return viewShell(<WorkspaceView user={{ name: user.name || "", email: user.email || "", image: user.image || undefined }} />);
   if (viewMode === "whiteboard") return viewShell(<WhiteboardView user={{ name: user.name || "", email: user.email || "" }} />);
-  if (viewMode === "budget") return viewShell(gated("budget", <BudgetView />));
+  if (viewMode === "budget") return viewShell(gated("budget", <BudgetView isAdmin={isAdmin} />));
   if (viewMode === "financials") return viewShell(gated("financials", <FinancialsView />));
   if (viewMode === "receipts") return viewShell(gated("receipts", <ReceiptsView />));
   if (viewMode === "admin") return viewShell(<AdminView selfEmail={user.email || ""} />);

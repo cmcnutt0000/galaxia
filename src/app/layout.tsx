@@ -4,9 +4,20 @@ import { Figtree, Literata } from "next/font/google";
 import { Geist_Mono } from "next/font/google";
 import {
   Space_Grotesk,
+  Archivo,
   Bricolage_Grotesque,
-  Sora,
+  DM_Sans,
+  Fraunces,
+  IBM_Plex_Sans,
   Instrument_Sans,
+  Inter,
+  Lora,
+  Manrope,
+  Outfit,
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+  Sora,
+  Work_Sans,
 } from "next/font/google";
 import PostHogProvider from "@/components/PostHogProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -51,22 +62,52 @@ const geistMono = Geist_Mono({
 });
 
 // Heading fonts — all OFL, loaded via next/font (self-hosted, no external CDN).
-// Space Grotesk is the default; the others are offered in Admin → Appearance.
+// Space Grotesk is the default (preloaded); the others are offered in Admin →
+// Appearance with preload off, so unused choices only cost a @font-face rule
+// and are fetched when actually selected. Keep in sync with HEADING_FONTS in
+// lib/org-config.ts.
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
-const sora = Sora({ variable: "--font-sora", subsets: ["latin"] });
-const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], preload: false });
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], preload: false });
+const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], preload: false });
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], preload: false });
+const ibmPlex = IBM_Plex_Sans({
+  variable: "--font-ibm-plex",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  preload: false,
+});
+const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"], preload: false });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], preload: false });
+const lora = Lora({ variable: "--font-lora", subsets: ["latin"], preload: false });
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], preload: false });
+const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"], preload: false });
+const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], preload: false });
+const plusJakarta = Plus_Jakarta_Sans({ variable: "--font-plus-jakarta", subsets: ["latin"], preload: false });
+const sora = Sora({ variable: "--font-sora", subsets: ["latin"], preload: false });
+const workSans = Work_Sans({ variable: "--font-work-sans", subsets: ["latin"], preload: false });
 
 /** Map the configured heading-font name to its loaded CSS variable. */
 const HEADING_FONT_VARS: Record<string, string> = {
   "": "var(--font-space-grotesk)",
+  Archivo: "var(--font-archivo)",
   "Bricolage Grotesque": "var(--font-bricolage)",
-  Sora: "var(--font-sora)",
+  "DM Sans": "var(--font-dm-sans)",
+  Fraunces: "var(--font-fraunces)",
+  "IBM Plex Sans": "var(--font-ibm-plex)",
   "Instrument Sans": "var(--font-instrument)",
+  Inter: "var(--font-inter)",
+  Lora: "var(--font-lora)",
+  Manrope: "var(--font-manrope)",
+  Outfit: "var(--font-outfit)",
+  "Playfair Display": "var(--font-playfair)",
+  "Plus Jakarta Sans": "var(--font-plus-jakarta)",
+  Sora: "var(--font-sora)",
+  "Work Sans": "var(--font-work-sans)",
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -127,9 +168,20 @@ export default async function RootLayout({
     literata.variable,
     geistMono.variable,
     spaceGrotesk.variable,
+    archivo.variable,
     bricolage.variable,
-    sora.variable,
+    dmSans.variable,
+    fraunces.variable,
+    ibmPlex.variable,
     instrument.variable,
+    inter.variable,
+    lora.variable,
+    manrope.variable,
+    outfit.variable,
+    playfair.variable,
+    plusJakarta.variable,
+    sora.variable,
+    workSans.variable,
   ].join(" ");
 
   return (

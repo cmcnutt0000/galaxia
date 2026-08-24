@@ -12,7 +12,6 @@ import {
   X,
   Pencil,
   Save,
-  Sparkles,
   RefreshCw,
   Tag,
   Users,
@@ -1026,7 +1025,7 @@ function NoteDetail({
                 disabled={summarizing}
                 className="flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted hover:bg-surface-alt hover:text-foreground"
               >
-                {summarizing ? <RefreshCw className="h-3 w-3 animate-spin" /> : <Sparkles className="h-3 w-3" />}
+                {summarizing ? <RefreshCw className="h-3 w-3 animate-spin" /> : <FileText className="h-3 w-3" />}
                 {summarizing ? "Summarizing..." : "Summarize"}
               </button>
             </>
@@ -1108,7 +1107,7 @@ function NoteDetail({
               {note.summary && (
                 <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50/50 px-4 py-3">
                   <div className="mb-1 flex items-center gap-1 text-[10px] font-semibold text-amber-600">
-                    <Sparkles className="h-3 w-3" /> Summary
+                    <FileText className="h-3 w-3" /> Summary
                   </div>
                   <div className="wiki-content text-xs leading-relaxed text-foreground/80 [&_ul]:my-1 [&_ol]:my-1 [&_li]:my-0 [&_p]:my-1">
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>{note.summary}</ReactMarkdown>

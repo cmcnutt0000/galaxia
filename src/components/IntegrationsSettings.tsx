@@ -10,8 +10,8 @@
  * the environment variable or default).
  */
 
-import { useCallback, useEffect, useState } from "react";
-import { Loader2, Plug, Check, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Loader2, Plug, Check, X, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { SETTING_DEFS, SETTING_GROUPS, type SettingGroup } from "@/lib/settings-schema";
 import StagingSitesEditor from "./StagingSitesEditor";
@@ -30,6 +30,25 @@ export default function IntegrationsSettings() {
   const [saving, setSaving] = useState<string | null>(null);
   const [testing, setTesting] = useState<string | null>(null);
   const [testResult, setTestResult] = useState<Record<string, { ok: boolean; message: string }>>({});
+  // One hidden file input per image-type setting (currently just the logo).
+  const fileInputs = useRef<Record<string, HTMLInputElement | null>>({});
+
+  /** Read an uploaded image into the draft as a data: URI (saved on Save). */
+  const handleImageFile = useCallback((key: string, file: File) => {
+    // The value is stored in a settings row and injected into every page's HTML
+    // before hydration, so keep it small. ~400KB of image ≈ ~550KB base64.
+    if (file.size > 400 * 1024) {
+      toast.error("Image is too large — keep it under 400KB (SVG or a small PNG works best)");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      setDrafts((d) => ({ ...d, [key]: String(reader.result || "") }));
+      toast.success("Image loaded — click Save to apply");
+    };
+    reader.onerror = () => toast.error("Couldn't read that file");
+    reader.readAsDataURL(file);
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -198,6 +217,44 @@ export default function IntegrationsSettings() {
                                 placeholder="#0b5e73 (default)"
                                 className="w-32 rounded-lg border border-border bg-surface-alt px-3 py-2 text-sm text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-hblue-300"
                               />
+                            </div>
+                          ) : def.inputType === "image" ? (
+                            <div className="flex min-w-0 flex-1 items-center gap-2">
+                              {draft && (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  src={draft}
+                                  alt="Logo preview"
+                                  className="h-9 w-9 shrink-0 rounded border border-border bg-surface-alt object-contain p-1"
+                                />
+                              )}
+                              <input
+                                type="text"
+                                value={draft}
+                                onChange={(e) => setDrafts((d) => ({ ...d, [def.key]: e.target.value }))}
+                                placeholder={def.placeholder}
+                                autoComplete="off"
+                                className="min-w-0 flex-1 rounded-lg border border-border bg-surface-alt px-3 py-2 text-sm text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-hblue-300"
+                              />
+                              <input
+                                ref={(el) => { fileInputs.current[def.key] = el; }}
+                                type="file"
+                                accept="image/*"
+                                className="hidden"
+                                onChange={(e) => {
+                                  const f = e.target.files?.[0];
+                                  if (f) handleImageFile(def.key, f);
+                                  e.target.value = "";
+                                }}
+                              />
+                              <button
+                                onClick={() => fileInputs.current[def.key]?.click()}
+                                className="hud-btn hud-btn--secondary flex shrink-0 items-center gap-1.5 px-3 py-2 text-sm"
+                                title="Upload an image file (stored inline, max 400KB)"
+                              >
+                                <Upload className="h-4 w-4" />
+                                Upload
+                              </button>
                             </div>
                           ) : def.options ? (
                             <select

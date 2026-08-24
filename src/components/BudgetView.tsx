@@ -9,7 +9,7 @@ import {
   RefreshCw,
   AlertTriangle,
   CircleAlert,
-  Sparkles,
+  FileText,
   Loader2,
   TriangleAlert,
   CheckCircle2,
@@ -821,7 +821,7 @@ function FundingExplorer() {
               disabled={syncing}
               className="mt-1 flex items-center gap-2 rounded-lg border-2 border-teal-300 bg-teal-50 px-4 py-2 text-xs font-semibold text-teal-700 transition-colors hover:bg-teal-100 dark:border-teal-700 dark:bg-teal-950/30 dark:text-teal-300"
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <FileText className="h-3.5 w-3.5" />
               Sync & Analyze
             </button>
           )}
@@ -1126,7 +1126,7 @@ function BudgetReport({
       <div className="rounded-xl border border-border bg-surface p-6">
         <div className="flex flex-col items-center gap-3 py-6 text-center">
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-100 dark:bg-violet-900/30">
-            <Sparkles className="h-5 w-5 text-violet-600 dark:text-violet-400" />
+            <FileText className="h-5 w-5 text-violet-600 dark:text-violet-400" />
           </div>
           <div>
             <h3 className="text-base font-bold text-foreground">AI Spending Report</h3>
@@ -1138,7 +1138,7 @@ function BudgetReport({
             onClick={generate}
             className="mt-1 flex items-center gap-2 rounded-lg border-2 border-violet-300 bg-violet-50 px-4 py-2 text-xs font-semibold text-violet-700 transition-colors hover:bg-violet-100 dark:border-violet-700 dark:bg-violet-950/30 dark:text-violet-300 dark:hover:bg-violet-900/40"
           >
-            <Sparkles className="h-3.5 w-3.5" />
+            <FileText className="h-3.5 w-3.5" />
             Generate Report
           </button>
         </div>
@@ -1182,7 +1182,7 @@ function BudgetReport({
       {/* Header */}
       <div className="flex items-center justify-between border-b border-border px-5 py-3">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-violet-500" />
+          <FileText className="h-5 w-5 text-violet-500" />
           <h3 className="text-lg font-bold text-violet-700 dark:text-violet-400">
             AI Spending Report
           </h3>
@@ -1547,7 +1547,7 @@ export default function BudgetView({ isAdmin = false }: { isAdmin?: boolean }) {
               className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs text-muted hover:bg-surface-alt hover:text-foreground disabled:opacity-50"
               title="Create a Ledger tab with the template layout in the linked budget sheet"
             >
-              {generating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
+              {generating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FileText className="h-3.5 w-3.5" />}
               Generate template
             </button>
           )}

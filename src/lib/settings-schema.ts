@@ -41,7 +41,7 @@ export interface SettingDef {
   /** When present, the Admin UI renders a dropdown of these choices. */
   options?: { value: string; label: string }[];
   /** Special input rendering in the Admin UI. */
-  inputType?: "color";
+  inputType?: "color" | "image";
 }
 
 /** Ordered so the Admin UI renders groups top-to-bottom. */
@@ -94,8 +94,9 @@ export const SETTING_DEFS: SettingDef[] = [
     label: "Logo",
     group: "Appearance",
     secret: false,
-    placeholder: "https://… or data:image/svg+xml;base64,…",
-    help: "Image URL or data: URI shown in the header and on the sign-in page. Clear to use the built-in mark.",
+    inputType: "image",
+    placeholder: "https://… — or use Upload",
+    help: "Shown in the header and on the sign-in page. Upload an image or paste a URL; clear to use the built-in mark.",
   },
 
   // --- AI ---
@@ -147,7 +148,7 @@ export const SETTING_DEFS: SettingDef[] = [
     group: "Google & Finance",
     secret: false,
     placeholder: "name@project.iam.gserviceaccount.com",
-    help: "Share each budget sheet and Drive folder with this address as Editor.",
+    help: "A service account is a robot Google account Galaxia signs in as to read and write your sheets and Drive folders. Create one in Google Cloud Console (IAM & Admin → Service Accounts), paste its email here, and share each sheet or folder with that email the way you'd share with a person.",
   },
   {
     key: "GOOGLE_SERVICE_ACCOUNT_KEY",
@@ -250,7 +251,7 @@ export const SETTING_DEFS: SettingDef[] = [
     label: "Access sheet ID",
     group: "Access",
     secret: false,
-    help: "The long id from a Google Sheet URL whose tabs are named after Galaxia's tabs (Budget, Contacts, Gantt, Wiki, …). Each tab lists the emails that get that tab. Share the sheet with the service account as Editor, then use Admin → Users to generate the template and sync. Admins are never changed by the sheet.",
+    help: "The sheet that lists who can open each tab — a separate spreadsheet from the budget one. Easiest to set up from Admin → Users → Sync from Google Sheet, which walks through it and generates the tabs.",
   },
 ];
 

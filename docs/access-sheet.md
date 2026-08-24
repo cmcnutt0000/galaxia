@@ -35,7 +35,7 @@ Each section tab is just a column of emails (a header row and a name column are 
 Nothing is written to Galaxia until it's applied, and it never surprises you:
 
 - **Preview → Apply.** In **Admin → Users → Sync from Google Sheet**, an admin previews the exact diff (who's added, changed, removed) and clicks **Apply**.
-- **Daily sync.** A cron applies the same diff automatically once a day.
+- **Scheduled sync (needs a cron).** `vercel.json` ships a daily cron that hits `POST /api/admin/access-sync`, so on Vercel this runs automatically. On other hosts, schedule your own job against that endpoint with an `x-cron-secret: <ACCESS_SYNC_CRON_SECRET>` header. Without a cron, syncs only happen when an admin applies them.
 - **Safety.** A sheet that reads empty or has no recognized tabs is refused rather than treated as "remove everyone," and the automatic run additionally bails if it would revoke an implausible share of members (a human applying from the preview can still do it).
 
 ---

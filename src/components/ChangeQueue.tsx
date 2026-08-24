@@ -13,7 +13,6 @@ import {
   Undo2,
   AlertTriangle,
   Send,
-  Sparkles,
 } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { useCanEdit } from "@/lib/access-context";
@@ -446,7 +445,7 @@ export default function ChangeQueue({
                 {suggesting ? (
                   <Loader2 className="h-3 w-3 animate-spin" />
                 ) : (
-                  <Sparkles className="h-3 w-3" />
+                  <FileText className="h-3 w-3" />
                 )}
                 {suggesting ? "Generating…" : "Generate with AI"}
               </button>

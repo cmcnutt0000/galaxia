@@ -19,7 +19,7 @@ import {
   Pencil,
   ShieldCheck,
   TriangleAlert,
-  Sparkles,
+  FileText,
   Copy,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -43,7 +43,9 @@ interface AccessDiff {
 
 export default function AccessSyncPanel({ onApplied }: { onApplied: () => void }) {
   const [serviceEmail, setServiceEmail] = useState("");
+  const [sheetId, setSheetId] = useState("");
   const [sheetConfigured, setSheetConfigured] = useState(false);
+  const [savingSheetId, setSavingSheetId] = useState(false);
 
   const [diff, setDiff] = useState<AccessDiff | null>(null);
   const [changeCount, setChangeCount] = useState(0);
@@ -58,10 +60,33 @@ export default function AccessSyncPanel({ onApplied }: { onApplied: () => void }
       .then((data: { items?: { key: string; value?: string }[] } | null) => {
         const items = data?.items ?? [];
         setServiceEmail(items.find((i) => i.key === "GOOGLE_SERVICE_ACCOUNT_EMAIL")?.value ?? "");
-        setSheetConfigured(Boolean(items.find((i) => i.key === "GOOGLE_SHEETS_ACCESS_ID")?.value));
+        const id = items.find((i) => i.key === "GOOGLE_SHEETS_ACCESS_ID")?.value ?? "";
+        setSheetId(id);
+        setSheetConfigured(Boolean(id));
       })
       .catch(() => {});
   }, []);
+
+  const saveSheetId = useCallback(async () => {
+    setSavingSheetId(true);
+    try {
+      const res = await fetch("/api/admin/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key: "GOOGLE_SHEETS_ACCESS_ID", value: sheetId.trim() }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || `Save failed (${res.status})`);
+      }
+      setSheetConfigured(Boolean(sheetId.trim()));
+      toast.success("Access sheet saved");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Save failed");
+    } finally {
+      setSavingSheetId(false);
+    }
+  }, [sheetId]);
 
   const generateTemplate = useCallback(async () => {
     setGenerating(true);
@@ -138,11 +163,11 @@ export default function AccessSyncPanel({ onApplied }: { onApplied: () => void }
         </button>
       </div>
       <p className="mt-2 text-xs text-muted">
-        A Google Sheet becomes the source of truth for who can open which tab. Its
-        tabs are named after Galaxia&apos;s tabs; everyone listed under a tab gets
-        that tab, and anyone gone from every tab is removed. Admins are never
-        touched, and new people start view-only. A daily sync applies this
-        automatically.
+        Keep the user list in a Google Sheet. Each sheet tab is named after a
+        Galaxia tab and lists who can open it; syncing updates Galaxia to match.
+        Admins aren&apos;t affected, and new people start view-only. Changes
+        apply when you review them here — or on a schedule, if your host runs
+        the included cron (set up automatically on Vercel).
       </p>
 
       {/* One-time setup */}
@@ -175,8 +200,24 @@ export default function AccessSyncPanel({ onApplied }: { onApplied: () => void }
             .
           </li>
           <li>
-            Paste the sheet&apos;s id (from its URL) into <span className="font-medium text-foreground">Integrations → Access → Access sheet ID</span> and save
-            {sheetConfigured && <span className="text-emerald-500"> — done ✓</span>}.
+            Paste the sheet&apos;s id (the long string in its URL) here and save
+            {sheetConfigured && <span className="text-emerald-500"> — done ✓</span>}:
+            <div className="mt-1.5 flex items-center gap-2">
+              <input
+                value={sheetId}
+                onChange={(e) => setSheetId(e.target.value)}
+                placeholder="docs.google.com/spreadsheets/d/⟨this part⟩/edit"
+                className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-[11px] text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-hblue-300"
+              />
+              <button
+                onClick={saveSheetId}
+                disabled={savingSheetId}
+                className="hud-btn flex shrink-0 items-center gap-1.5 px-3 py-1.5 text-xs"
+              >
+                {savingSheetId ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                Save
+              </button>
+            </div>
           </li>
           <li>Click <span className="font-medium text-foreground">Generate template</span> below to create the tabs, seeded with current access.</li>
         </ol>
@@ -185,7 +226,7 @@ export default function AccessSyncPanel({ onApplied }: { onApplied: () => void }
           disabled={generating}
           className="hud-btn mt-3 flex items-center gap-1.5 px-3 py-1.5 text-sm"
         >
-          {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+          {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
           Generate template
         </button>
       </details>

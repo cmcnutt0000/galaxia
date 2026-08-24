@@ -30,12 +30,27 @@ export const ORG_DEFAULTS: OrgConfig = {
   logo: "",
 };
 
-/** OFL heading fonts offered in Admin. Empty value = the app default. */
+/**
+ * OFL heading fonts offered in Admin, all loaded via next/font (self-hosted,
+ * no external CDN). Empty value = the app default. Keep this list in sync with
+ * the imports + HEADING_FONT_VARS map in app/layout.tsx.
+ */
 export const HEADING_FONTS = [
   { value: "", label: "Default (Space Grotesk)" },
+  { value: "Archivo", label: "Archivo" },
   { value: "Bricolage Grotesque", label: "Bricolage Grotesque" },
-  { value: "Sora", label: "Sora" },
+  { value: "DM Sans", label: "DM Sans" },
+  { value: "Fraunces", label: "Fraunces (serif)" },
+  { value: "IBM Plex Sans", label: "IBM Plex Sans" },
   { value: "Instrument Sans", label: "Instrument Sans" },
+  { value: "Inter", label: "Inter" },
+  { value: "Lora", label: "Lora (serif)" },
+  { value: "Manrope", label: "Manrope" },
+  { value: "Outfit", label: "Outfit" },
+  { value: "Playfair Display", label: "Playfair Display (serif)" },
+  { value: "Plus Jakarta Sans", label: "Plus Jakarta Sans" },
+  { value: "Sora", label: "Sora" },
+  { value: "Work Sans", label: "Work Sans" },
 ];
 
 /** Read the injected org config on the client (falls back to defaults). */

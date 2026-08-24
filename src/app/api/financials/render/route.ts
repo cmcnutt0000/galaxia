@@ -79,7 +79,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(
       {
         error: e instanceof Error ? e.message : "PDF rendering failed",
-        hint: "Use the HTML view and print from the browser instead — it produces the same document.",
+        hint: "Use the HTML view and print from the browser instead - it produces the same document.",
       },
       { status: 500 }
     );

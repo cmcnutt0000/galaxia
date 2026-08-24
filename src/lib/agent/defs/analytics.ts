@@ -53,7 +53,7 @@ export const analyticsTools: ToolDef[] = defineTools([
   {
     name: "surveys_list",
     description:
-      "List the PostHog surveys on the connected sites — id, name, description, questions, type, start and end dates, and whether each is archived. Call this before creating a survey to avoid duplicating one that already exists, and call it whenever you need a survey id for surveys_update. Read-only.",
+      "List the PostHog surveys on the connected sites - id, name, description, questions, type, start and end dates, and whether each is archived. Call this before creating a survey to avoid duplicating one that already exists, and call it whenever you need a survey id for surveys_update. Read-only.",
     input_schema: { type: "object", properties: {}, required: [] },
     view: "analytics",
     risk: "read",
@@ -63,7 +63,7 @@ export const analyticsTools: ToolDef[] = defineTools([
   {
     name: "surveys_create",
     description:
-      "Create a PostHog survey for the connected sites. Use it when someone asks to ask site visitors something — feedback on a page, a quick rating, a one-question poll. The survey is created but does not start collecting until someone launches it in PostHog, so this is safe to draft; still, write the questions the way they should appear to the public, since visitors are the audience. Check surveys_list first so you don't create a second copy of one that already exists.",
+      "Create a PostHog survey for the connected sites. Use it when someone asks to ask site visitors something - feedback on a page, a quick rating, a one-question poll. The survey is created but does not start collecting until someone launches it in PostHog, so this is safe to draft; still, write the questions the way they should appear to the public, since visitors are the audience. Check surveys_list first so you don't create a second copy of one that already exists.",
     input_schema: {
       type: "object",
       properties: {
@@ -84,7 +84,7 @@ export const analyticsTools: ToolDef[] = defineTools([
               choices: {
                 type: "array",
                 items: { type: "string" },
-                description: "Answer options — required for multiple_choice, ignored otherwise",
+                description: "Answer options - required for multiple_choice, ignored otherwise",
               },
             },
             required: ["type", "question"],
@@ -173,7 +173,7 @@ export const analyticsTools: ToolDef[] = defineTools([
 
       if (Object.keys(patch).length === 0) {
         throw new Error(
-          "No fields to update — pass at least one field besides survey_id.",
+          "No fields to update - pass at least one field besides survey_id.",
         );
       }
       return updateSurvey(id, patch);

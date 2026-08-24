@@ -98,7 +98,7 @@ async function runBackup(who: string): Promise<NextResponse> {
         ...summary,
         ok: false,
         error:
-          "GOOGLE_DRIVE_BACKUP_FOLDER_ID is not set — the dump ran but has nowhere to go. " +
+          "GOOGLE_DRIVE_BACKUP_FOLDER_ID is not set - the dump ran but has nowhere to go. " +
           "Create a folder in a Shared Drive, share it with the service account as Content manager, " +
           "and set the folder id.",
       },
@@ -132,7 +132,7 @@ async function runBackup(who: string): Promise<NextResponse> {
   }
 
   if (dump.rowCount === 0) {
-    summary.warning = "The dump contains no rows — check TURSO_DATABASE_URL is set in this environment.";
+    summary.warning = "The dump contains no rows - check TURSO_DATABASE_URL is set in this environment.";
   }
 
   return NextResponse.json(summary);

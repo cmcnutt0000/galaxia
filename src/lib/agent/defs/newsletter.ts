@@ -43,7 +43,7 @@ export const newsletterTools: ToolDef[] = defineTools([
   {
     name: "newsletter_get",
     description:
-      "Read one newsletter in full, including every section with its ID and body text. Use this before editing a section — newsletter_update_section needs the section ID, and this is the only place to get it.",
+      "Read one newsletter in full, including every section with its ID and body text. Use this before editing a section - newsletter_update_section needs the section ID, and this is the only place to get it.",
     input_schema: {
       type: "object",
       properties: {
@@ -63,7 +63,7 @@ export const newsletterTools: ToolDef[] = defineTools([
   {
     name: "newsletter_create",
     description:
-      "Start a new newsletter draft with a subject line and preheader. It begins empty and in draft status; build it up with newsletter_add_section. Check newsletter_list first — an existing draft is usually what should be added to instead.",
+      "Start a new newsletter draft with a subject line and preheader. It begins empty and in draft status; build it up with newsletter_add_section. Check newsletter_list first - an existing draft is usually what should be added to instead.",
     input_schema: {
       type: "object",
       properties: {
@@ -143,7 +143,7 @@ export const newsletterTools: ToolDef[] = defineTools([
   {
     name: "newsletter_update_section",
     description:
-      "Edit one section of a newsletter draft in place — rewrite its copy, fix a link, swap an image. Only the fields you pass change. Get both IDs from newsletter_get; the section ID is not the newsletter ID.",
+      "Edit one section of a newsletter draft in place - rewrite its copy, fix a link, swap an image. Only the fields you pass change. Get both IDs from newsletter_get; the section ID is not the newsletter ID.",
     input_schema: {
       type: "object",
       properties: {
@@ -190,7 +190,7 @@ export const newsletterTools: ToolDef[] = defineTools([
 
       if (Object.keys(patch).length === 0) {
         throw new Error(
-          "No fields to update — pass at least one field besides the IDs.",
+          "No fields to update - pass at least one field besides the IDs.",
         );
       }
       return store.updateNewsletterSection(newsletterId, sectionId, patch);
@@ -200,7 +200,7 @@ export const newsletterTools: ToolDef[] = defineTools([
   {
     name: "newsletter_add_idea",
     description:
-      "Add an item to the newsletter idea queue — the running list of things worth covering in the next send. Reach for this whenever something newsletter-worthy comes up (a published article, a milestone, an event) and no draft is open yet. Cheaper than starting a newsletter: a human decides later what makes the cut.",
+      "Add an item to the newsletter idea queue - the running list of things worth covering in the next send. Reach for this whenever something newsletter-worthy comes up (a published article, a milestone, an event) and no draft is open yet. Cheaper than starting a newsletter: a human decides later what makes the cut.",
     input_schema: {
       type: "object",
       properties: {
@@ -210,7 +210,7 @@ export const newsletterTools: ToolDef[] = defineTools([
         },
         link: {
           type: "string",
-          description: "URL for the item — the article, PR, or doc it refers to",
+          description: "URL for the item - the article, PR, or doc it refers to",
         },
         source: {
           type: "string",

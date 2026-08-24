@@ -4,13 +4,13 @@
  *   npx tsx scripts/check-avatar.mts
  *
  * Runs with TURSO_* unset, so the store operates on the in-memory fallback
- * database — no network, nothing written anywhere. Asserts the rules the
+ * database - no network, nothing written anywhere. Asserts the rules the
  * avatar feature promises:
  *
  *   · a pick round-trips through the members table and comes back on the list
  *   · sign-in (upsertMember) refreshes the name without undoing the pick
  *   · values outside the palettes are rejected at the store, not just the
- *     picker — they end up in a URL other people's browsers load
+ *     picker - they end up in a URL other people's browsers load
  *   · a member with no pick still renders in the default scheme, and a bare
  *     seed with no member row keeps the plain look
  */
@@ -34,13 +34,13 @@ import {
 } from "../src/lib/avatar";
 
 if (process.env.TURSO_DATABASE_URL) {
-  console.error("Refusing to run against a real database — unset TURSO_DATABASE_URL first.");
+  console.error("Refusing to run against a real database - unset TURSO_DATABASE_URL first.");
   process.exit(1);
 }
 
 let failures = 0;
 function assert(name: string, ok: boolean, detail?: string) {
-  console.log(`${ok ? "  ok " : "FAIL "} ${name}${!ok && detail ? ` — ${detail}` : ""}`);
+  console.log(`${ok ? "  ok " : "FAIL "} ${name}${!ok && detail ? ` - ${detail}` : ""}`);
   if (!ok) failures++;
 }
 
@@ -121,7 +121,7 @@ assert(
 // --- Non-members -----------------------------------------------------------
 
 assert(
-  "a bare seed keeps the plain look — no colours forced on AI personas",
+  "a bare seed keeps the plain look - no colours forced on AI personas",
   !seedAvatar("plan-7").includes("shapeColor") && !seedAvatar("plan-7").includes("backgroundColor"),
   seedAvatar("plan-7")
 );

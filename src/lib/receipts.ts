@@ -536,7 +536,7 @@ export async function verifyReceiptEmail(
             `Set vendor_match=true ONLY when the email's vendor clearly matches the expense's ` +
             `vendor/description; set it false if the email matched mainly on the amount (different or ` +
             `unclear vendor). Put the email's merchant name in email_vendor.\n\n` +
-            `Keep "reason" to ONE short phrase (max ~10 words) — e.g. "exact vendor + amount + date match" ` +
+            `Keep "reason" to ONE short phrase (max ~10 words) - e.g. "exact vendor + amount + date match" ` +
             `or "amount matches but vendor differs". No full sentences, no restating the amount/date.`,
         },
       ],
@@ -654,7 +654,7 @@ export async function extractGustoLines(emailText: string): Promise<GustoLine[]>
           content:
             `This is an email from Gusto (a payroll provider). If it is a payroll or contractor ` +
             `payment summary, extract EACH individual person's payment as {name, amount}. Use the ` +
-            `net amount actually paid to that person (their per-person line total) — never a tax ` +
+            `net amount actually paid to that person (their per-person line total) - never a tax ` +
             `subtotal or the grand total. If this is not a per-person payment summary (e.g. a ` +
             `reminder, an invoice for a single Gusto fee, or a general notice), set ` +
             `is_payment_email=false and lines=[].\n\nEmail:\n${emailText.slice(0, 12000)}`,
@@ -832,7 +832,7 @@ export async function matchReceiptWithClaude(
         "value of the row amount, which is negative for debits). A cent-level " +
         "match is strong evidence.\n" +
         "2. When multiple rows share the same amount (e.g. recurring " +
-        "subscriptions), use the DATE to disambiguate — the bank-post date is " +
+        "subscriptions), use the DATE to disambiguate - the bank-post date is " +
         "usually 0-5 days after the receipt date. Pick the closest plausible date.\n" +
         "3. Use the row description as a vendor cross-check (e.g. a Meijer " +
         "receipt matches a row mentioning MEIJER). Set vendor_match=true ONLY " +
@@ -842,7 +842,7 @@ export async function matchReceiptWithClaude(
         "report it but set already_linked=true.\n" +
         "5. If nothing matches confidently, set best_match to null and explain " +
         "in notes. List up to 3 plausible alternates.\n" +
-        "Keep every 'reason' and 'notes' field to ONE short phrase (max ~10 words) — " +
+        "Keep every 'reason' and 'notes' field to ONE short phrase (max ~10 words) - " +
         "no full sentences, no restating the amount/date.\n" +
         "Always call report_match with your findings.",
     },

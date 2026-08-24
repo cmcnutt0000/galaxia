@@ -86,10 +86,10 @@ ${lines}
 
 ## Instructions
 Flag ONLY items that are genuinely worth a second look. Categories:
-- "odd" — purchase that seems out of place for this organization
-- "duplicate" — appears to be a duplicate charge or redundant with another service
-- "review" — subscription or service that may no longer be needed
-- "unused" — looks like it could be an accidental or forgotten charge
+- "odd" - purchase that seems out of place for this organization
+- "duplicate" - appears to be a duplicate charge or redundant with another service
+- "review" - subscription or service that may no longer be needed
+- "unused" - looks like it could be an accidental or forgotten charge
 
 Do NOT flag:
 - Normal payroll, travel, or office expenses
@@ -113,7 +113,7 @@ Respond in this exact JSON (no markdown fences):
   "clean": "Summary sentence"
 }
 
-If nothing looks unusual, return an empty items array. Be conservative — only flag things that genuinely deserve attention.`;
+If nothing looks unusual, return an empty items array. Be conservative - only flag things that genuinely deserve attention.`;
 
   try {
     const aiRes = await fetch("https://api.anthropic.com/v1/messages", {

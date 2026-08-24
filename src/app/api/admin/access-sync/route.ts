@@ -116,7 +116,7 @@ export async function POST(req: NextRequest) {
           ok: false,
           skipped: true,
           reason: "mass-revoke-guard",
-          error: `Scheduled sync would remove ${diff.deletes.length} of ${diff.memberCount} members — refusing automatically. Review and apply from Admin → Users if this is intended.`,
+          error: `Scheduled sync would remove ${diff.deletes.length} of ${diff.memberCount} members - refusing automatically. Review and apply from Admin → Users if this is intended.`,
           changeCount: diffChangeCount(diff),
           diff,
         },

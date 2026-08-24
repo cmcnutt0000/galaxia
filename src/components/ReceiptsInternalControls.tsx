@@ -325,7 +325,7 @@ function ICCard({
         </div>
         <p className="mt-0.5 truncate text-xs text-foreground" title={r.description}>{r.description}</p>
         <p className="truncate text-[11px] text-muted" title={r.category}>
-          {r.category || "—"} · {r.sheet} row {r.row}
+          {r.category || "-"} · {r.sheet} row {r.row}
         </p>
       </div>
 
@@ -351,7 +351,7 @@ function ICCard({
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-1 bg-surface-alt px-3 text-center text-muted">
             <FileQuestion className="h-6 w-6" />
-            <p className="text-[11px]">No linked file — logged by filename only</p>
+            <p className="text-[11px]">No linked file - logged by filename only</p>
             <p className="break-all text-[11px] font-medium text-foreground">{r.receiptName}</p>
             <p className="text-[10px]">Stored outside the sheet (e.g. a Drive folder)</p>
           </div>

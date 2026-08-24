@@ -76,7 +76,7 @@ Event: ${eventDescription}
 Context: ${contextLines.join(". ") || "No additional context."}
 
 Return ONLY a JSON array of objects with: system (gantt|wiki|social|calendar), action, label (short button text), reason (one sentence).
-Do NOT suggest newsletter actions — newsletter inclusion is handled separately.
+Do NOT suggest newsletter actions - newsletter inclusion is handled separately.
 If no follow-ups are relevant, return [].
 Example: [{"system":"wiki","action":"create_page","label":"Document in wiki","reason":"Capture what changed for the team"}]`,
           },

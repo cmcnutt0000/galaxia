@@ -56,7 +56,7 @@ export default function StagingSitesEditor({ value, saving, onSave }: Props) {
     <div className="flex flex-col gap-2">
       {rows.length === 0 && (
         <p className="text-xs text-muted">
-          No sites configured — the default single site (src/content/,
+          No sites configured - the default single site (src/content/,
           src/pages/) applies. Add a row to override.
         </p>
       )}

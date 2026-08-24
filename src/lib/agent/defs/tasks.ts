@@ -111,7 +111,7 @@ export const taskTools: ToolDef[] = defineTools([
   {
     name: "pm_create_task",
     description:
-      "Create a task in a project. Always set `output` — it's what lets other tools know where this task's deliverable lives.",
+      "Create a task in a project. Always set `output` - it's what lets other tools know where this task's deliverable lives.",
     input_schema: {
       type: "object",
       properties: {
@@ -234,7 +234,7 @@ export const taskTools: ToolDef[] = defineTools([
 
       if (Object.keys(patch).length === 0) {
         throw new Error(
-          "No fields to update — pass at least one field besides task_id.",
+          "No fields to update - pass at least one field besides task_id.",
         );
       }
       return store.updateTask(taskId, patch);
@@ -244,7 +244,7 @@ export const taskTools: ToolDef[] = defineTools([
   {
     name: "pm_delete_task",
     description:
-      "Permanently delete a task by ID. Tasks have no trash — this cannot be undone. To take a task off the board without losing it, set its state to Cancelled instead.",
+      "Permanently delete a task by ID. Tasks have no trash - this cannot be undone. To take a task off the board without losing it, set its state to Cancelled instead.",
     input_schema: {
       type: "object",
       properties: {

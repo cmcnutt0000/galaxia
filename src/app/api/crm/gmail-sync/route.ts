@@ -91,7 +91,7 @@ export async function POST() {
   const token = session.accessToken;
   if (!token) {
     return NextResponse.json(
-      { error: "No Google access token — sign out and back in.", needsReconsent: true },
+      { error: "No Google access token - sign out and back in.", needsReconsent: true },
       { status: 403 }
     );
   }

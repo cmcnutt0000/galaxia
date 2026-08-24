@@ -151,7 +151,7 @@ export async function POST(req: NextRequest) {
           year,
           sheet: g.sheet,
           row: g.row,
-          label: g.name ? `Gusto — ${g.name}` : label || "Gusto payroll",
+          label: g.name ? `Gusto - ${g.name}` : label || "Gusto payroll",
           buf, mediaType, fileName,
           vendor: g.name || vendor,
           amount: g.amount || amount,

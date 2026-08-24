@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
 }
 export async function DELETE() {
   return NextResponse.json(
-    { error: "There is nothing stored to revert — the ledger decides the split." },
+    { error: "There is nothing stored to revert - the ledger decides the split." },
     { status: 400 }
   );
 }

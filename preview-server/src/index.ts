@@ -38,7 +38,7 @@ const ASTRO_PORT = parseInt(process.env.ASTRO_PORT || "4321", 10);
 const PREVIEW_SECRET = process.env.PREVIEW_SECRET || "";
 if (!PREVIEW_SECRET) {
   console.error(
-    "FATAL: PREVIEW_SECRET is not set. Refusing to start — the server exposes repo read/write, process spawn, and PR creation with the GitHub token, so it must never run with a known/absent secret."
+    "FATAL: PREVIEW_SECRET is not set. Refusing to start - the server exposes repo read/write, process spawn, and PR creation with the GitHub token, so it must never run with a known/absent secret."
   );
   process.exit(1);
 }
@@ -225,12 +225,12 @@ app.post("/webhook/github", express.raw({ type: "application/json" }), (req, res
   // A hard reset while someone is mid-session would revert their preview; the
   // next idle push will sync the clone forward.
   if (activeSession) {
-    console.log(`[webhook] Skipped — active staging session ${activeSession.id}`);
+    console.log(`[webhook] Skipped - active staging session ${activeSession.id}`);
     res.json({ ok: true, action: "skipped", reason: "active staging session" });
     return;
   }
 
-  console.log(`[webhook] Push to ${GITHUB_DEFAULT_BRANCH} detected — syncing...`);
+  console.log(`[webhook] Push to ${GITHUB_DEFAULT_BRANCH} detected - syncing...`);
 
   try {
     const output = syncRepoToOrigin();
@@ -569,7 +569,7 @@ app.post("/session/approve", async (req, res) => {
     activeSession = null;
 
     const skippedNote = result.skipped.length
-      ? ` (${result.skipped.length} file${result.skipped.length === 1 ? "" : "s"} skipped — nothing to delete)`
+      ? ` (${result.skipped.length} file${result.skipped.length === 1 ? "" : "s"} skipped - nothing to delete)`
       : "";
     res.json({
       success: true,
@@ -730,7 +730,7 @@ function describeGitHubError(body: string): string {
   for (const e of parsed.errors || []) {
     parts.push(e.message || [e.field, e.code].filter(Boolean).join(" "));
   }
-  return parts.filter(Boolean).join(" — ") || body.slice(0, 300);
+  return parts.filter(Boolean).join(" - ") || body.slice(0, 300);
 }
 
 async function ghFetch<T>(path: string, init?: RequestInit): Promise<T> {
@@ -821,7 +821,7 @@ async function createGitHubPR(
 
   if (treeItems.length === 0) {
     throw new Error(
-      `Nothing to open a PR with — every staged change was a delete of a file that isn't on ${branch}.`
+      `Nothing to open a PR with - every staged change was a delete of a file that isn't on ${branch}.`
     );
   }
 
@@ -834,7 +834,7 @@ async function createGitHubPR(
   // a PR for ("No commits between..."). Say so plainly instead.
   if (tree.sha === baseCommit.tree.sha) {
     throw new Error(
-      `No difference from ${branch} — the staged files already match what's on the branch.`
+      `No difference from ${branch} - the staged files already match what's on the branch.`
     );
   }
 
@@ -897,7 +897,7 @@ app.post("/git/pull", (_req, res) => {
   // Refuse to reset the working tree out from under an active staging session.
   if (activeSession) {
     res.status(409).json({
-      error: `Active staging session ${activeSession.id} — refusing to reset working tree. Approve or reject it first.`,
+      error: `Active staging session ${activeSession.id} - refusing to reset working tree. Approve or reject it first.`,
     });
     return;
   }

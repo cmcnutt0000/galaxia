@@ -50,40 +50,40 @@ export interface FunctionalSplit {
  * computed on the return, not classifications, so they are absent.
  */
 export const NATURAL_LINES: { code: string; label: string }[] = [
-  { code: "grants-orgs", label: "1 — Grants to domestic organizations and governments" },
-  { code: "grants-individuals", label: "2 — Grants to domestic individuals" },
-  { code: "grants-foreign", label: "3 — Grants to foreign organizations, governments, and individuals" },
-  { code: "member-benefits", label: "4 — Benefits paid to or for members" },
-  { code: "officer-comp", label: "5 — Compensation of officers, directors, trustees, and key employees" },
-  { code: "disqualified-comp", label: "6 — Compensation to disqualified persons" },
-  { code: "salaries", label: "7 — Other salaries and wages" },
-  { code: "pension", label: "8 — Pension plan accruals and contributions" },
-  { code: "benefits", label: "9 — Other employee benefits" },
-  { code: "payroll-taxes", label: "10 — Payroll taxes" },
-  { code: "fees-management", label: "11a — Fees for services: management" },
-  { code: "fees-legal", label: "11b — Fees for services: legal" },
-  { code: "fees-accounting", label: "11c — Fees for services: accounting" },
-  { code: "fees-lobbying", label: "11d — Fees for services: lobbying" },
-  { code: "fees-fundraising", label: "11e — Fees for services: professional fundraising" },
-  { code: "fees-investment", label: "11f — Fees for services: investment management" },
-  { code: "fees-other", label: "11g — Fees for services: other (contractors, consultants)" },
-  { code: "advertising", label: "12 — Advertising and promotion" },
-  { code: "office", label: "13 — Office expenses" },
-  { code: "it", label: "14 — Information technology" },
-  { code: "royalties", label: "15 — Royalties" },
-  { code: "occupancy", label: "16 — Occupancy" },
-  { code: "travel", label: "17 — Travel" },
-  { code: "official-travel", label: "18 — Travel or entertainment for public officials" },
-  { code: "conferences", label: "19 — Conferences, conventions, and meetings" },
-  { code: "interest", label: "20 — Interest" },
-  { code: "affiliates", label: "21 — Payments to affiliates" },
-  { code: "depreciation", label: "22 — Depreciation, depletion, and amortization" },
-  { code: "insurance", label: "23 — Insurance" },
-  { code: "other", label: "24 — Other expenses" },
+  { code: "grants-orgs", label: "1 - Grants to domestic organizations and governments" },
+  { code: "grants-individuals", label: "2 - Grants to domestic individuals" },
+  { code: "grants-foreign", label: "3 - Grants to foreign organizations, governments, and individuals" },
+  { code: "member-benefits", label: "4 - Benefits paid to or for members" },
+  { code: "officer-comp", label: "5 - Compensation of officers, directors, trustees, and key employees" },
+  { code: "disqualified-comp", label: "6 - Compensation to disqualified persons" },
+  { code: "salaries", label: "7 - Other salaries and wages" },
+  { code: "pension", label: "8 - Pension plan accruals and contributions" },
+  { code: "benefits", label: "9 - Other employee benefits" },
+  { code: "payroll-taxes", label: "10 - Payroll taxes" },
+  { code: "fees-management", label: "11a - Fees for services: management" },
+  { code: "fees-legal", label: "11b - Fees for services: legal" },
+  { code: "fees-accounting", label: "11c - Fees for services: accounting" },
+  { code: "fees-lobbying", label: "11d - Fees for services: lobbying" },
+  { code: "fees-fundraising", label: "11e - Fees for services: professional fundraising" },
+  { code: "fees-investment", label: "11f - Fees for services: investment management" },
+  { code: "fees-other", label: "11g - Fees for services: other (contractors, consultants)" },
+  { code: "advertising", label: "12 - Advertising and promotion" },
+  { code: "office", label: "13 - Office expenses" },
+  { code: "it", label: "14 - Information technology" },
+  { code: "royalties", label: "15 - Royalties" },
+  { code: "occupancy", label: "16 - Occupancy" },
+  { code: "travel", label: "17 - Travel" },
+  { code: "official-travel", label: "18 - Travel or entertainment for public officials" },
+  { code: "conferences", label: "19 - Conferences, conventions, and meetings" },
+  { code: "interest", label: "20 - Interest" },
+  { code: "affiliates", label: "21 - Payments to affiliates" },
+  { code: "depreciation", label: "22 - Depreciation, depletion, and amortization" },
+  { code: "insurance", label: "23 - Insurance" },
+  { code: "other", label: "24 - Other expenses" },
 ];
 
 export function naturalLineLabel(code: string): string {
-  return NATURAL_LINES.find((l) => l.code === code)?.label ?? "24 — Other expenses";
+  return NATURAL_LINES.find((l) => l.code === code)?.label ?? "24 - Other expenses";
 }
 
 /**
@@ -91,7 +91,7 @@ export function naturalLineLabel(code: string): string {
  * kept as a second hand-maintained list, so the two can't drift apart.
  */
 const NATURAL_BY_990_NUMBER = new Map(
-  NATURAL_LINES.map((l) => [l.label.split("—")[0].trim(), l.code])
+  NATURAL_LINES.map((l) => [l.label.split("-")[0].trim(), l.code])
 );
 
 /** the 990 line named by a Ledger expense code, e.g. "14: Technology" → "it". */

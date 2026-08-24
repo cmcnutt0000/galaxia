@@ -133,7 +133,7 @@ export function useStreamingTranscriber(): UseStreamingTranscriber {
       setState("error");
       setError(
         typeof window !== "undefined" && window.isSecureContext === false
-          ? "Recording needs a secure connection — open Galaxia over https:// or http://localhost (not a http://192.168.x.x address)."
+          ? "Recording needs a secure connection - open Galaxia over https:// or http://localhost (not a http://192.168.x.x address)."
           : "This browser doesn't support audio capture.",
       );
       return { started: false, systemAudio: false };

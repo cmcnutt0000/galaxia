@@ -124,7 +124,7 @@ const sum = (ns: number[]) => ns.reduce((a, b) => a + b, 0);
 
 /** "12.4%" of a whole, or an em dash when the whole is zero. */
 function pctOf(part: number, whole: number): string {
-  return whole ? `${((part / whole) * 100).toFixed(1)}%` : "—";
+  return whole ? `${((part / whole) * 100).toFixed(1)}%` : "-";
 }
 
 /** "A", "A and B", or "A, B and C". empty list → "". */
@@ -495,16 +495,16 @@ export function buildActivities(ctx: BuildContext): StatementDoc {
 
   const notes = [
     BASIS_NOTE,
-    "a — Expenses are presented by function here and by natural classification in the Statement of Functional Expenses. Both totals are drawn from the same transaction detail and agree.",
+    "a - Expenses are presented by function here and by natural classification in the Statement of Functional Expenses. Both totals are drawn from the same transaction detail and agree.",
   ];
   if (!p) {
     notes.push(
-      "b — No prior-year spreadsheet was available, so beginning net assets is derived as year-end net assets less the change for the year rather than carried forward from an actual prior-year close."
+      "b - No prior-year spreadsheet was available, so beginning net assets is derived as year-end net assets less the change for the year rather than carried forward from an actual prior-year close."
     );
   }
   if (Math.abs(drift) >= 1) {
     notes.push(
-      "c — Beginning net assets plus the change for the year does not equal year-end net assets. The difference is shown rather than absorbed. It usually means the transaction register is incomplete relative to the bank balance snapshots, or that a prior-year item settled during the year. Investigate before filing."
+      "c - Beginning net assets plus the change for the year does not equal year-end net assets. The difference is shown rather than absorbed. It usually means the transaction register is incomplete relative to the bank balance snapshots, or that a prior-year item settled during the year. Investigate before filing."
     );
   }
 
@@ -561,7 +561,7 @@ export function buildFunctionalExpenses(ctx: BuildContext): StatementDoc {
   // board and the 990's program-service descriptions actually ask.
   if (c.hasPrograms) {
     tables.push({
-      caption: "Expenses by program — as charged in the ledger",
+      caption: "Expenses by program - as charged in the ledger",
       columns: ["Direct", "Indirect", "General", "Total", "% of total"],
       rows: [
         ...c.expenseByProgram.map((r) => ({
@@ -571,7 +571,7 @@ export function buildFunctionalExpenses(ctx: BuildContext): StatementDoc {
             r.indirect,
             r.general,
             r.total,
-            c.expenseTotal ? `${((r.total / c.expenseTotal) * 100).toFixed(1)}%` : "—",
+            c.expenseTotal ? `${((r.total / c.expenseTotal) * 100).toFixed(1)}%` : "-",
           ],
           marker: r.program ? undefined : "p",
         })),
@@ -593,7 +593,7 @@ export function buildFunctionalExpenses(ctx: BuildContext): StatementDoc {
   // the audit trail: how the ledger's own columns decided each function. without
   // it the percentages above are unverifiable.
   tables.push({
-    caption: "Allocation basis — how each cost was classified",
+    caption: "Allocation basis - how each cost was classified",
     columns: ["Amount", "% of total", "Basis"],
     align: ["right", "right", "left"],
     wide: true,
@@ -656,7 +656,7 @@ export function buildFunctionalExpenses(ctx: BuildContext): StatementDoc {
     const total = sum(f.gaps.filter((g) => g.reason === "no-program").map((g) => g.amount));
     if (total > 0) {
       notes.push(
-        `u — ${fmtPlain(total)} of expense has no Program Category in the ledger, so the book does not say which function it belongs to. It is shown in its own column rather than distributed across the other three. Fill column D on those rows to clear it.`
+        `u - ${fmtPlain(total)} of expense has no Program Category in the ledger, so the book does not say which function it belongs to. It is shown in its own column rather than distributed across the other three. Fill column D on those rows to clear it.`
       );
     }
   }
@@ -725,7 +725,7 @@ export function buildCashFlows(ctx: BuildContext): StatementDoc {
   const notes = [BASIS_NOTE];
   if (!p && beginningCash !== null) {
     notes.push(
-      "a — No prior-year spreadsheet was available, so beginning cash is the earliest bank balance snapshot recorded during the year rather than a prior-year closing balance."
+      "a - No prior-year spreadsheet was available, so beginning cash is the earliest bank balance snapshot recorded during the year rather than a prior-year closing balance."
     );
   }
 
@@ -763,14 +763,14 @@ export function buildBudgetVsActual(ctx: BuildContext): StatementDoc {
       totalAllocated,
       totalSpent,
       totalAllocated - totalSpent,
-      totalAllocated ? `${((totalSpent / totalAllocated) * 100).toFixed(1)}%` : "—",
+      totalAllocated ? `${((totalSpent / totalAllocated) * 100).toFixed(1)}%` : "-",
     ],
     kind: "total",
   });
 
   return {
     id: "budget-vs-actual",
-    title: "Budget and Actual — by Fund",
+    title: "Budget and Actual - by Fund",
     subtitle: `For the year ended December 31, ${c.year}`,
     tables: [
       {
@@ -805,7 +805,7 @@ export function buildTransactionRegister(ctx: BuildContext): StatementDoc {
     if (t.reviewedA && t.reviewedB) return "Both";
     if (t.reviewedA) return ctx.reviewers.a;
     if (t.reviewedB) return ctx.reviewers.b;
-    return "—";
+    return "-";
   };
 
   let running = 0;
@@ -819,7 +819,7 @@ export function buildTransactionRegister(ctx: BuildContext): StatementDoc {
         bucketLabel(t.bucket),
         t.program ?? "",
         t.doeDrawId ?? "",
-        t.type === "expense" ? (t.receipt ? "Yes" : "—") : "",
+        t.type === "expense" ? (t.receipt ? "Yes" : "-") : "",
         reviewMark(t),
         t.sheet && t.row ? `${t.sheet}!${t.row}` : "",
         t.amount,
@@ -853,7 +853,7 @@ export function buildTransactionRegister(ctx: BuildContext): StatementDoc {
   ];
   if (missing > 0) {
     notes.push(
-      `${missing} expense lines have no receipt attached. Attach them from the Receipts tab before the audit — missing documentation is the most common finding on a small-nonprofit engagement.`
+      `${missing} expense lines have no receipt attached. Attach them from the Receipts tab before the audit - missing documentation is the most common finding on a small-nonprofit engagement.`
     );
   }
   const rv = c.review;
@@ -933,7 +933,7 @@ export function buildBankReconciliation(ctx: BuildContext): StatementDoc {
     ],
     notes: [
       BASIS_NOTE,
-      "Balances are the most recent snapshot recorded for each account in the spreadsheet's balance tab. They are not adjusted for outstanding checks or deposits in transit, so this is not a formal bank reconciliation — it is the schedule an accountant would start one from.",
+      "Balances are the most recent snapshot recorded for each account in the spreadsheet's balance tab. They are not adjusted for outstanding checks or deposits in transit, so this is not a formal bank reconciliation - it is the schedule an accountant would start one from.",
       "Monthly figures are the last balance recorded in each month, which may not fall on the final calendar day.",
     ],
   };
@@ -948,12 +948,12 @@ export function buildForm990Worksheet(ctx: BuildContext): StatementDoc {
 
   const revenueRows: StatementRow[] = [
     ...c.otherRevenue.map((r) => ({
-      label: `1 — Contributions and other support: ${r.category}`,
+      label: `1 - Contributions and other support: ${r.category}`,
       values: [r.amount] as (number | string | null)[],
       indent: 0,
     })),
     {
-      label: "12 — Total revenue",
+      label: "12 - Total revenue",
       values: [c.otherRevenueTotal],
       kind: "total" as RowKind,
     },
@@ -965,18 +965,18 @@ export function buildForm990Worksheet(ctx: BuildContext): StatementDoc {
            : [r.program, r.mg, r.fundraising, r.total];
   const expenseRows: StatementRow[] = f.rows.map((r) => ({ label: r.label, values: row990(r) }));
   expenseRows.push({
-    label: "25 — Total functional expenses",
+    label: "25 - Total functional expenses",
     values: row990(f.totals),
     kind: "total",
   });
 
   const netAssetRows: StatementRow[] = [
-    { label: "Part X line 1 — Cash, non-interest-bearing", values: [c.cash] },
-    { label: "Part X line 16 — Total assets", values: [c.cash], kind: "subtotal" },
-    { label: "Part X line 25 — Total liabilities", values: [0] },
-    { label: "Part X line 27 — Net assets without donor restrictions", values: [c.netAssets] },
-    { label: "Part X line 28 — Net assets with donor restrictions", values: [0] },
-    { label: "Part X line 33 — Total liabilities and net assets", values: [c.netAssets], kind: "total" },
+    { label: "Part X line 1 - Cash, non-interest-bearing", values: [c.cash] },
+    { label: "Part X line 16 - Total assets", values: [c.cash], kind: "subtotal" },
+    { label: "Part X line 25 - Total liabilities", values: [0] },
+    { label: "Part X line 27 - Net assets without donor restrictions", values: [c.netAssets] },
+    { label: "Part X line 28 - Net assets with donor restrictions", values: [0] },
+    { label: "Part X line 33 - Total liabilities and net assets", values: [c.netAssets], kind: "total" },
   ];
 
   // Part III wants each program service described and costed separately. the
@@ -985,7 +985,7 @@ export function buildForm990Worksheet(ctx: BuildContext): StatementDoc {
   const programTables: StatementTable[] = [];
   if (c.hasPrograms) {
     programTables.push({
-      caption: "Part III — Program service accomplishments (expenses by program)",
+      caption: "Part III - Program service accomplishments (expenses by program)",
       columns: ["Total expenses", "% of total"],
       rows: [
         ...c.expenseByProgram.map((r) => ({
@@ -1006,17 +1006,17 @@ export function buildForm990Worksheet(ctx: BuildContext): StatementDoc {
     title: "Form 990 Preparation Worksheet",
     subtitle: `Tax year ended December 31, ${c.year}`,
     tables: [
-      { caption: "Part VIII — Statement of Revenue", columns: ["Total revenue"], rows: revenueRows },
+      { caption: "Part VIII - Statement of Revenue", columns: ["Total revenue"], rows: revenueRows },
       ...programTables,
       {
-        caption: "Part IX — Statement of Functional Expenses",
+        caption: "Part IX - Statement of Functional Expenses",
         columns: unc990
           ? ["(B) Program", "(C) Management & general", "(D) Fundraising", "Unclassified", "(A) Total"]
           : ["(B) Program", "(C) Management & general", "(D) Fundraising", "(A) Total"],
         rows: expenseRows,
         wide: true,
       },
-      { caption: "Part X — Balance Sheet (end of year)", columns: ["Amount"], rows: netAssetRows },
+      { caption: "Part X - Balance Sheet (end of year)", columns: ["Amount"], rows: netAssetRows },
     ],
     notes: [
       BASIS_NOTE,
@@ -1024,10 +1024,10 @@ export function buildForm990Worksheet(ctx: BuildContext): StatementDoc {
       "Part VIII revenue is every income transaction recorded for the year, grouped by category. A preparer may need to split these across the return's own revenue lines (contributions, program service revenue, investment income).",
       "Part X figures are cash basis. A return prepared on the accrual basis will need accounts payable, accrued payroll, and any capital assets added.",
       f.totals.unclassified > 0
-        ? `${fmtPlain(f.totals.unclassified)} of expense has no Program Category in the ledger and so is not in columns (B), (C) or (D). It is shown in its own column and must be assigned before the return is filed — Part IX has no such column.`
+        ? `${fmtPlain(f.totals.unclassified)} of expense has no Program Category in the ledger and so is not in columns (B), (C) or (D). It is shown in its own column and must be assigned before the return is filed - Part IX has no such column.`
         : "Every expense is classified by the ledger's own columns; Part IX (B), (C) and (D) add to the total.",
       c.hasPrograms
-        ? "The Part III table splits expenses by the Program Category recorded on each ledger row. It is a starting point for the program service descriptions, not the descriptions themselves — Part III still needs a narrative for each program and the revenue attributable to it."
+        ? "The Part III table splits expenses by the Program Category recorded on each ledger row. It is a starting point for the program service descriptions, not the descriptions themselves - Part III still needs a narrative for each program and the revenue attributable to it."
         : "This year's book does not record a program on each row, so no Part III split is offered. Part III will need to be built by hand.",
     ],
   };

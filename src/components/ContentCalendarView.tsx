@@ -307,7 +307,7 @@ export default function ContentCalendarView({
             <CalendarRange className="mb-3 h-10 w-10 text-muted/30" />
             <p className="text-sm font-medium text-foreground">No streams yet</p>
             <p className="mt-1 max-w-xs text-xs text-muted">
-              Streams are the rows of this calendar — e.g. Instagram, Newsletter, Blog. Add a few, then start placing dates.
+              Streams are the rows of this calendar - e.g. Instagram, Newsletter, Blog. Add a few, then start placing dates.
             </p>
             <button onClick={() => setManaging(true)} className="hud-btn hud-btn--primary mt-4 px-3 py-2 text-sm">
               Add streams

@@ -90,7 +90,7 @@ const TOOL_COPY: Record<string, ToolCopy> = {
   github_merge_pr: {
     title: "Merge pull request into main",
     consequence:
-      "Squash-merges into main, which auto-deploys the live sites. The change is public within minutes and cannot be cleanly undone — reverting means a new PR on top.",
+      "Squash-merges into main, which auto-deploys the live sites. The change is public within minutes and cannot be cleanly undone - reverting means a new PR on top.",
     reversible: false,
     Icon: GitMerge,
   },
@@ -118,7 +118,7 @@ const TOOL_COPY: Record<string, ToolCopy> = {
   pm_delete_wiki_page: {
     title: "Trash wiki page",
     consequence:
-      "The page leaves every listing but is recoverable from the Wiki tab's trash. Confirm it is genuinely obsolete rather than merely out of date — an edit is usually the better fix.",
+      "The page leaves every listing but is recoverable from the Wiki tab's trash. Confirm it is genuinely obsolete rather than merely out of date - an edit is usually the better fix.",
     reversible: true,
     Icon: Trash2,
   },
@@ -167,7 +167,7 @@ interface RenderedValue {
 
 function renderValue(value: unknown): RenderedValue {
   if (value === null || value === undefined || value === "") {
-    return { text: "—", block: false };
+    return { text: "-", block: false };
   }
   if (typeof value === "boolean") {
     return { text: value ? "yes" : "no", block: false };

@@ -41,7 +41,7 @@ export async function launchBrowser(): Promise<Browser> {
     return await puppeteer.launch({ headless: true, executablePath: WINDOWS_EDGE });
   } catch {
     throw new Error(
-      "No local Chrome/Edge found for PDF rendering — set PUPPETEER_EXECUTABLE_PATH in .env.local"
+      "No local Chrome/Edge found for PDF rendering - set PUPPETEER_EXECUTABLE_PATH in .env.local"
     );
   }
 }

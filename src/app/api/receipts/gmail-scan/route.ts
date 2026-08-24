@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
   const token = session.accessToken;
   if (!token) {
     return Response.json(
-      { error: "No Google access token — sign out and back in.", needsReconsent: true },
+      { error: "No Google access token - sign out and back in.", needsReconsent: true },
       { status: 403 }
     );
   }
@@ -136,7 +136,7 @@ export async function POST(req: NextRequest) {
                   mode: "body",
                   attachmentId: null,
                   fileName: `gusto-payroll-${group[0].date}.pdf`,
-                  vendor: `Gusto payroll — ${group.length} line${group.length === 1 ? "" : "s"}`,
+                  vendor: `Gusto payroll - ${group.length} line${group.length === 1 ? "" : "s"}`,
                   amount: totalAmount,
                   receiptDate: group[0].date,
                   bestMatch: {

@@ -4,7 +4,7 @@
  *   npx tsx --env-file=.env.local scripts/backup-db.mts [out.json.gz]
  *
  * The manual counterpart to the nightly Vercel cron, and the thing to reach for
- * before a risky migration. Needs only TURSO_* — no Google credentials, no
+ * before a risky migration. Needs only TURSO_* - no Google credentials, no
  * Drive, no Vercel. Writes gzipped JSON by default; pass a path ending in
  * `.json` for plain text.
  *
@@ -19,7 +19,7 @@ const out = process.argv[2] || backupFileName(new Date());
 
 if (!process.env.TURSO_DATABASE_URL) {
   console.error(
-    "TURSO_DATABASE_URL is not set — this would back up an empty in-memory database.\n" +
+    "TURSO_DATABASE_URL is not set - this would back up an empty in-memory database.\n" +
       "Run with: npx tsx --env-file=.env.local scripts/backup-db.mts"
   );
   process.exit(1);

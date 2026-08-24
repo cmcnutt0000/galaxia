@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
   const session = await auth();
   if (!session?.user || !session.accessToken) {
     return NextResponse.json(
-      { error: "Unauthorized — calendar access requires re-login" },
+      { error: "Unauthorized - calendar access requires re-login" },
       { status: 401 }
     );
   }
@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session?.user || !session.accessToken) {
     return NextResponse.json(
-      { error: "Unauthorized — calendar access requires re-login" },
+      { error: "Unauthorized - calendar access requires re-login" },
       { status: 401 }
     );
   }

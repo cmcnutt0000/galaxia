@@ -31,7 +31,7 @@ function formatDate(iso: string): string {
 }
 
 function defaultTitle(): string {
-  return `Newsletter — ${new Date().toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}`;
+  return `Newsletter - ${new Date().toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}`;
 }
 
 /** Best-effort short label for a URL (host + first path segment). */

@@ -406,7 +406,7 @@ export default function CRMView() {
         }
         return contact.state ? (
           <span className="text-foreground/70">{contact.state}</span>
-        ) : <span className="text-muted/40">{"—"}</span>;
+        ) : <span className="text-muted/40">{"-"}</span>;
       },
     },
     {
@@ -427,7 +427,7 @@ export default function CRMView() {
         }
         return contact.cohort ? (
           <span className="text-foreground/70">{contact.cohort}</span>
-        ) : <span className="text-muted/40">{"—"}</span>;
+        ) : <span className="text-muted/40">{"-"}</span>;
       },
     },
     {
@@ -1214,14 +1214,14 @@ function GmailSyncModal({
               {rows.length === 0 ? (
                 <div className="flex flex-col items-center justify-center gap-2 py-12 text-center">
                   <Check className="h-8 w-8 text-success/40" />
-                  <p className="text-sm text-muted">No new contacts to add — everyone else you email is already in the CRM (or was dismissed).</p>
+                  <p className="text-sm text-muted">No new contacts to add - everyone else you email is already in the CRM (or was dismissed).</p>
                 </div>
               ) : (
                 <>
               <p className="mb-3 text-xs text-muted">
                 People you&apos;ve emailed who aren&apos;t in the CRM yet. Set any field on a row before approving. Hit the{" "}
                 <Wand2 className="inline h-3 w-3 align-text-bottom" /> to apply that row&apos;s org, type, projects, state &amp;
-                cohort to everyone at the same domain — now and on future syncs. Phone and last contact stay per-person. Rejected
+                cohort to everyone at the same domain - now and on future syncs. Phone and last contact stay per-person. Rejected
                 people won&apos;t be suggested again.
               </p>
 
@@ -1263,7 +1263,7 @@ function GmailSyncModal({
                             <input
                               value={row.organization}
                               onChange={(e) => updateRow(row.email, { organization: e.target.value })}
-                              placeholder="—"
+                              placeholder="-"
                               className={`w-24 text-foreground/80 ${cellInput}`}
                             />
                           </td>
@@ -1288,7 +1288,7 @@ function GmailSyncModal({
                             <input
                               value={row.state}
                               onChange={(e) => updateRow(row.email, { state: e.target.value })}
-                              placeholder="—"
+                              placeholder="-"
                               className={`w-12 text-foreground/80 ${cellInput}`}
                             />
                           </td>
@@ -1296,7 +1296,7 @@ function GmailSyncModal({
                             <input
                               value={row.cohort}
                               onChange={(e) => updateRow(row.email, { cohort: e.target.value })}
-                              placeholder="—"
+                              placeholder="-"
                               className={`w-20 text-foreground/80 ${cellInput}`}
                             />
                           </td>
@@ -1304,7 +1304,7 @@ function GmailSyncModal({
                             <input
                               value={row.phone}
                               onChange={(e) => updateRow(row.email, { phone: e.target.value })}
-                              placeholder="—"
+                              placeholder="-"
                               className={`w-24 text-foreground/80 ${cellInput}`}
                             />
                           </td>
@@ -1321,7 +1321,7 @@ function GmailSyncModal({
                               onChange={(e) => updateRow(row.email, { lastContactBy: e.target.value || null })}
                               className="rounded border border-border-light bg-surface px-1 py-0.5 text-xs"
                             >
-                              <option value="">{"—"}</option>
+                              <option value="">{"-"}</option>
                               {members.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                             </select>
                           </td>
@@ -1329,7 +1329,7 @@ function GmailSyncModal({
                             <input
                               value={row.notes}
                               onChange={(e) => updateRow(row.email, { notes: e.target.value })}
-                              placeholder="—"
+                              placeholder="-"
                               className={`w-32 text-foreground/80 ${cellInput}`}
                             />
                           </td>

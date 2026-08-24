@@ -363,7 +363,7 @@ export default function ReceiptsView() {
       let res: Response;
       if (it.source === "manual") {
         const file = filesById.current.get(it.id);
-        if (!file) throw new Error("File no longer in memory — re-upload it.");
+        if (!file) throw new Error("File no longer in memory - re-upload it.");
         const fd = new FormData();
         fd.append("file", file);
         fd.append("year", year);
@@ -525,7 +525,7 @@ export default function ReceiptsView() {
           </div>
           <p className="mb-3 text-xs text-muted">
             Finds every expense missing a receipt and searches your Gmail for the exact amount.
-            Matches are previewed for review — approving pulls the receipt and links it.
+            Matches are previewed for review - approving pulls the receipt and links it.
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <select
@@ -748,7 +748,7 @@ export default function ReceiptsView() {
               <TriangleAlert className="h-4 w-4" /> Still missing a receipt ({missing.length})
             </div>
             <p className="mb-3 text-xs text-amber-700/80 dark:text-amber-300/80">
-              No matching email found — upload these manually above.
+              No matching email found - upload these manually above.
             </p>
             <div className="space-y-1">
               {missing.map((m) => (
@@ -928,7 +928,7 @@ function ResultCard({
       )}
       {!done && !it.error && it.bestMatch && it.vendorMatch === false && (
         <p className="mt-1 flex items-center gap-1.5 rounded bg-amber-50 px-2 py-1 text-xs font-medium text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
-          <TriangleAlert className="h-3.5 w-3.5 shrink-0" /> Vendor may not match — matched mainly on amount. Verify before approving.
+          <TriangleAlert className="h-3.5 w-3.5 shrink-0" /> Vendor may not match - matched mainly on amount. Verify before approving.
         </p>
       )}
       {!done && it.alreadyApproved && (

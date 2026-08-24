@@ -113,7 +113,7 @@ async function dFetch(path: string, init: RequestInit = {}, scope = DRIVE_SCOPE)
       const writing = init.method && init.method !== "GET";
       throw new DriveAccessError(
         writing
-          ? `The service account (${env.GOOGLE_SERVICE_ACCOUNT_EMAIL}) can't modify this file — ` +
+          ? `The service account (${env.GOOGLE_SERVICE_ACCOUNT_EMAIL}) can't modify this file - ` +
             `it likely has Viewer or Contributor access where the operation needs more. ` +
             `Drive said: ${body.slice(0, 200)}`
           : `Drive folder not accessible to the service account (${env.GOOGLE_SERVICE_ACCOUNT_EMAIL}). ` +

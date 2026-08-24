@@ -761,8 +761,8 @@ function pivot(facts: Fact[], rowDim: FactDimension, colDim: FactDimension) {
   const cells = new Map<string, Map<string, number>>();
   const colTotals = new Map<string, number>();
   for (const f of facts) {
-    const r = f[rowDim] || "—";
-    const c = f[colDim] || "—";
+    const r = f[rowDim] || "-";
+    const c = f[colDim] || "-";
     const row = cells.get(r) ?? new Map<string, number>();
     row.set(c, (row.get(c) ?? 0) + f.amount);
     cells.set(r, row);
@@ -937,7 +937,7 @@ function BreakdownPanel({ facts, dimensions, loading }: {
                           v === 0 ? "text-[var(--muted-foreground)]/40" : ""
                         }`}
                       >
-                        {v === 0 ? "—" : money(v)}
+                        {v === 0 ? "-" : money(v)}
                       </td>
                     ))}
                     <td className="px-3 py-2 text-right font-mono tabular-nums font-semibold">
@@ -1058,7 +1058,7 @@ function ClassifyPanel({ year, onSaved }: { year: number; onSaved: () => void })
     <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-6">
       {!canEdit && (
         <div className="rounded-lg border border-[var(--border)] bg-surface-alt px-3 py-2 text-[11px] text-[var(--muted-foreground)]">
-          You have view-only access to Paperwork — editing is disabled.
+          You have view-only access to Paperwork - editing is disabled.
         </div>
       )}
       {/* Organization details - still ours to set; nothing in the sheet holds them */}
@@ -1118,7 +1118,7 @@ function ClassifyPanel({ year, onSaved }: { year: number; onSaved: () => void })
         <div className="mt-3 space-y-2">
           {programsDraft.length === 0 && (
             <p className="text-[11px] text-[var(--muted-foreground)]">
-              No programs configured yet — every row is reported as unclassified until you add them.
+              No programs configured yet - every row is reported as unclassified until you add them.
             </p>
           )}
           {programsDraft.map((p, i) => (
@@ -1184,7 +1184,7 @@ function ClassifyPanel({ year, onSaved }: { year: number; onSaved: () => void })
       {/* How the ledger classifies - natural line derived, function from Programs above */}
       <section className="rounded-lg border border-[var(--border)] bg-[var(--surface)]">
         <div className="border-b border-[var(--border)] p-4">
-          <h2 className="text-sm font-semibold">Functional classification — {year}</h2>
+          <h2 className="text-sm font-semibold">Functional classification - {year}</h2>
           <p className="mt-1 max-w-[80ch] text-[11px] leading-relaxed text-[var(--muted-foreground)]">
             The Form 990 line for each row is the expense code in <strong>column F</strong>. The
             function follows the fund and the Program Category: indirect-fund spend is management
@@ -1223,7 +1223,7 @@ function ClassifyPanel({ year, onSaved }: { year: number; onSaved: () => void })
                     <td className="px-4 py-2.5 text-right font-mono tabular-nums">{money(l.fundraising)}</td>
                     {showUnc && (
                       <td className="px-4 py-2.5 text-right font-mono tabular-nums text-[var(--amber-500)]">
-                        {l.unclassified ? money(l.unclassified) : "—"}
+                        {l.unclassified ? money(l.unclassified) : "-"}
                       </td>
                     )}
                     <td className="px-4 py-2.5 text-right font-mono tabular-nums font-semibold">

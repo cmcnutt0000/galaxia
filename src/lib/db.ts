@@ -26,7 +26,7 @@ export function getDb(): Client {
   } else {
     _client = createClient({ url: ":memory:" });
     console.warn(
-      "[db] No TURSO_DATABASE_URL — using in-memory SQLite (not shared across " +
+      "[db] No TURSO_DATABASE_URL - using in-memory SQLite (not shared across " +
         "requests; set TURSO_DATABASE_URL=file:local.db for a persistent local DB)"
     );
   }

@@ -72,8 +72,8 @@ function tx(
 //   TCLC 300,000 (180k + 80k direct, 40k indirect) · Floop 20,000 · General/PD 30,000
 //   unassigned 40,000 (the curriculum row, deliberately left with no program)
 const y2026Transactions: Transaction[] = [
-  tx("2026-02-10", "DOE draw — Transfer 14", "DOE Grant", "direct", 200_000),
-  tx("2026-08-12", "DOE draw — Transfer 15", "DOE Grant", "direct", 150_000),
+  tx("2026-02-10", "DOE draw - Transfer 14", "DOE Grant", "direct", 200_000),
+  tx("2026-08-12", "DOE draw - Transfer 15", "DOE Grant", "direct", 150_000),
   tx("2026-03-01", "Coach salaries", "Payroll", "direct", -180_000,
      { program: "TCLC", reviewedA: true, reviewedB: true }),
   tx("2026-06-01", "Teacher stipends", "Stipends", "direct", -80_000,
@@ -132,7 +132,7 @@ const y2025: YearData = {
     { bucket: "general", label: "General Funds", allocated: 90_000, spent: 40_000, remaining: 80_000 },
   ],
   transactions: [
-    tx("2025-09-01", "DOE draw — Transfer 13", "DOE Grant", "direct", 300_000),
+    tx("2025-09-01", "DOE draw - Transfer 13", "DOE Grant", "direct", 300_000),
     tx("2025-04-01", "Coach salaries", "Payroll", "direct", -250_000),
     tx("2025-04-02", "Negotiated indirect", "Indirect Cost", "indirect", -30_000),
     tx("2025-05-01", "Individual donations", "Donations", "general", 45_000),
@@ -188,7 +188,7 @@ function check(name: string, actual: number, expected: number) {
   console.log(`${ok ? "  ok  " : "  FAIL"}  ${name.padEnd(52)} ${money(actual)}${ok ? "" : `  (expected ${money(expected)})`}`);
 }
 
-console.log("\nDerived figures — 2026 (cash basis)");
+console.log("\nDerived figures - 2026 (cash basis)");
 check("cash", current.cash, 120_000);
 check("net assets = cash", current.netAssets, 120_000);
 check("total revenue (all income)", current.otherRevenueTotal, 410_000);
@@ -209,7 +209,7 @@ check("operating cash flow = revenue − expenses", current.otherRevenueTotal - 
 //   program = 180k coach + 80k stipends (TCLC direct) + 20k software (Floop)
 //   mg      = 40k negotiated indirect + 30k operations payroll (General / PD)
 //   unclass = 40k curriculum materials, which carries no program
-console.log("\nFunctional allocation — from the ledger's own columns");
+console.log("\nFunctional allocation - from the ledger's own columns");
 check("program services", functional.totals.program, 280_000);
 check("management & general", functional.totals.mg, 70_000);
 check("fundraising", functional.totals.fundraising, 0);
@@ -220,7 +220,7 @@ check(
   current.expenseTotal
 );
 check("functional total = total expenses", functional.totals.total, current.expenseTotal);
-// the second book configures no programs, so only its indirect can be placed — the
+// the second book configures no programs, so only its indirect can be placed - the
 // indirect rule reads the fund, not the program. everything else falls out.
 check("prior year management & general = its indirect", priorFunctional.totals.mg, 30_000);
 check("prior year unclassified = the rest", priorFunctional.totals.unclassified, prior.expenseTotal - 30_000);
@@ -229,7 +229,7 @@ console.log(`  info  ${functional.gaps.length} gap group(s) reported`);
 
 // the program grid and the review tally each re-partition the same expenses, so
 // each must add back to the same total it was cut from.
-console.log("\nProgram and review coverage — 2026");
+console.log("\nProgram and review coverage - 2026");
 const prog = (p: string | null) => current.expenseByProgram.find((r) => r.program === p);
 check("TCLC program total", prog("TCLC")?.total ?? 0, 300_000);
 check("Floop program total", prog("Floop")?.total ?? 0, 20_000);

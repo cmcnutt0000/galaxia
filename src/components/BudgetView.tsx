@@ -486,7 +486,7 @@ function ConfirmedProjectionsPanel({ items, currentBalance }: { items: Confirmed
             {rows.map((p, i) => (
               <tr key={i} className="border-b border-border/40 last:border-0">
                 <td className="py-2 text-muted">
-                  {p.date ? new Date(p.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "—"}
+                  {p.date ? new Date(p.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "-"}
                 </td>
                 <td className="py-2 font-medium text-foreground">{p.description}</td>
                 <td className={`py-2 text-right font-mono ${p.net >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-500 dark:text-red-400"}`}>
@@ -1390,7 +1390,7 @@ function SpendingAudit({ transactions }: { transactions: Transaction[] }) {
 
         {audit.items.length === 0 ? (
           <div className="rounded-lg border border-emerald-200 bg-emerald-50/50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/20 dark:text-emerald-300">
-            No oddities found — spending looks clean.
+            No oddities found - spending looks clean.
           </div>
         ) : (
           <div className="space-y-2">
@@ -1479,9 +1479,9 @@ export default function BudgetView({ isAdmin = false }: { isAdmin?: boolean }) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || `Template failed (${res.status})`);
       if (data.alreadyComplete) {
-        toast.success("The sheet already has a Ledger tab — nothing to add");
+        toast.success("The sheet already has a Ledger tab - nothing to add");
       } else {
-        toast.success("Added a Ledger tab with the template layout — fill it in, then Sync");
+        toast.success("Added a Ledger tab with the template layout - fill it in, then Sync");
       }
       fetchData(true);
     } catch (e) {
@@ -1534,7 +1534,7 @@ export default function BudgetView({ isAdmin = false }: { isAdmin?: boolean }) {
               ) : loading ? (
                 "Loading from Google Sheets..."
               ) : (
-                <>Mock data {error ? `— ${error.slice(0, 60)}` : "— connect Google Sheets for live data"}</>
+                <>Mock data {error ? `- ${error.slice(0, 60)}` : "- connect Google Sheets for live data"}</>
               )}
             </p>
           </div>
@@ -1720,7 +1720,7 @@ export default function BudgetView({ isAdmin = false }: { isAdmin?: boolean }) {
                           <td className="px-4 py-2.5">
                             <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${c.badge}`}>{BUCKET_LABELS[t.bucket]}</span>
                           </td>
-                          <td className="px-4 py-2.5 font-mono text-xs text-muted">{t.doeDrawId || "—"}</td>
+                          <td className="px-4 py-2.5 font-mono text-xs text-muted">{t.doeDrawId || "-"}</td>
                           <td className={`px-4 py-2.5 text-right font-mono font-medium ${
                             t.type === "income" ? "text-emerald-600 dark:text-emerald-400" : "text-red-500 dark:text-red-400"
                           }`}>
@@ -1816,7 +1816,7 @@ export default function BudgetView({ isAdmin = false }: { isAdmin?: boolean }) {
           {/* Footer */}
           {!isLive && (
             <p className="mt-4 text-center text-xs text-muted/60">
-              Showing mock data — Google Sheets integration loading or not configured
+              Showing mock data - Google Sheets integration loading or not configured
             </p>
           )}
         </div>

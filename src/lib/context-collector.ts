@@ -192,7 +192,7 @@ function formatContextBlock(context: HUDContext): string {
     lines.push("### Relevant Active Tasks");
     for (const t of context.matchingTasks.slice(0, 10)) {
       lines.push(
-        `- "${t.name}" — ${t.stateName} — outputs: [${t.output.join(", ")}]`
+        `- "${t.name}" - ${t.stateName} - outputs: [${t.output.join(", ")}]`
       );
     }
     if (context.matchingTasks.length > 10) {
@@ -205,7 +205,7 @@ function formatContextBlock(context: HUDContext): string {
   if (context.newsletterDraft) {
     lines.push("### Newsletter Pipeline");
     lines.push(
-      `- "${context.newsletterDraft.subject}" — draft, ${context.newsletterDraft.sectionCount} sections (ID: ${context.newsletterDraft.id})`
+      `- "${context.newsletterDraft.subject}" - draft, ${context.newsletterDraft.sectionCount} sections (ID: ${context.newsletterDraft.id})`
     );
   }
 

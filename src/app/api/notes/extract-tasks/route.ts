@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
         messages: [
           {
             role: "user",
-            content: `You extract actionable tasks from meeting notes. Return ONLY a JSON array — no markdown fences, no explanation, no other text.
+            content: `You extract actionable tasks from meeting notes. Return ONLY a JSON array - no markdown fences, no explanation, no other text.
 
 Team members: ${memberList}
 Projects: ${projectList}
@@ -54,7 +54,7 @@ For each actionable task you find, return an object with these fields:
 { "name": "concise task title", "description": "one-line description", "assignee": "full member name or empty string if unclear", "project": "project identifier from the Projects list above, or empty string if unclear", "priority": "medium", "targetDate": "YYYY-MM-DD or null" }
 
 Rules:
-- Only extract concrete, actionable tasks — not vague ideas or discussion topics.
+- Only extract concrete, actionable tasks - not vague ideas or discussion topics.
 - Infer the assignee from context (who volunteered, who was asked, whose area it is).
 - Infer the project from context (what initiative does this relate to).
 - If timing clues exist ("by next Friday", "end of month", "before the conference"), calculate the date relative to today.

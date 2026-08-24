@@ -21,14 +21,14 @@ import { createSheetTabs, writeSheetRows } from "./google-sheets";
 const README_TAB = "Read me first";
 
 const README_ROWS: string[][] = [
-  ["Galaxia access — how this sheet works"],
+  ["Galaxia access - how this sheet works"],
   [""],
   ["Each tab named after a Galaxia section (Budget, Contacts, Gantt, Wiki, …)"],
   ["lists who can open that section. Put one email per row under Email to grant"],
   ["access; delete a row to revoke it."],
   [""],
   ["• Someone removed from every section tab is removed from Galaxia entirely."],
-  ["• Admins are managed inside Galaxia, not here — this sheet never changes them."],
+  ["• Admins are managed inside Galaxia, not here - this sheet never changes them."],
   ["• New people are added view-only; edit rights are set in Galaxia."],
   ["• An admin reviews and applies changes under Admin → Users. It also syncs"],
   ["  automatically once a day."],

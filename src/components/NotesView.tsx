@@ -365,7 +365,7 @@ export default function NotesView({ user }: NotesViewProps) {
             </select>
             <button
               onClick={() => setSortBy((s) => (s === "edited" ? "meeting" : "edited"))}
-              title={sortBy === "edited" ? "Sorted by last edited — click to sort by meeting date" : "Sorted by meeting date — click to sort by last edited"}
+              title={sortBy === "edited" ? "Sorted by last edited - click to sort by meeting date" : "Sorted by meeting date - click to sort by last edited"}
               className="shrink-0 rounded-md border border-border-light p-1.5 text-muted transition-colors hover:bg-surface hover:text-foreground"
             >
               {sortBy === "edited" ? <Clock className="h-3.5 w-3.5" /> : <Calendar className="h-3.5 w-3.5" />}
@@ -705,7 +705,7 @@ function NoteDetail({
         return true;
       } catch {
         setSaveState("error");
-        toast.error("Couldn't save note — check your connection.");
+        toast.error("Couldn't save note - check your connection.");
         return false;
       }
     },
@@ -770,7 +770,7 @@ function NoteDetail({
   const appendTranscript = async (transcript: string, speakers: number) => {
     const stamp = new Date().toLocaleString();
     const sp = speakers ? ` · ${speakers} speaker${speakers === 1 ? "" : "s"}` : "";
-    const block = `## Transcript — ${stamp}${sp}\n\n${transcript}\n`;
+    const block = `## Transcript - ${stamp}${sp}\n\n${transcript}\n`;
     if (editing && editorHandleRef.current) {
       editorHandleRef.current.appendMarkdown(block);
       toast.success("Transcript added to note");
@@ -992,7 +992,7 @@ function NoteDetail({
             title={
               transcriber.state === "recording"
                 ? "Stop & transcribe"
-                : "Record & transcribe — mic + computer audio (with speaker labels)"
+                : "Record & transcribe - mic + computer audio (with speaker labels)"
             }
             className={`flex items-center gap-1 rounded-md px-2 py-1 text-xs ${
               transcriber.state === "recording"

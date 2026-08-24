@@ -6,7 +6,7 @@
  * The Ledger's Gusto rows are bank descriptors ("GUSTO 6semjno51hb…") with no
  * contractor names, and one payroll run repeats amounts (identical stipends).
  * The matcher must assign those in row order instead of skipping them as
- * ambiguous — while still requiring name evidence before touching a non-Gusto
+ * ambiguous - while still requiring name evidence before touching a non-Gusto
  * row. No network, no database.
  */
 
@@ -23,7 +23,7 @@ const row = (r: number, amount: number, description: string, date = "2026-01-27"
 });
 
 // One payroll run: five identical $52.50 stipends + one $26.25, descriptors
-// carry no names — every line must land, in row order.
+// carry no names - every line must land, in row order.
 console.log("Ledger-style run (no names in descriptors)");
 {
   const rows = [
@@ -77,7 +77,7 @@ console.log("Gusto descriptor preferred");
 }
 
 // Two payroll runs in one month, same amounts: each email's lines must claim
-// the rows debited nearest that email's own date — even when the later run is
+// the rows debited nearest that email's own date - even when the later run is
 // processed first (Gmail returns newest email first).
 console.log("Two runs in one month keep their own dates");
 {

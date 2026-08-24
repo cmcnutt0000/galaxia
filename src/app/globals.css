@@ -4,7 +4,7 @@
 
 /*
  * Galaxia Design System
- * Palette: warm neo-brutalist — teal primary, gold accent, cream neutrals
+ * Palette: warm neo-brutalist - teal primary, gold accent, cream neutrals
  */
 
 :root {
@@ -87,7 +87,7 @@
    * Three weights, used deliberately:
    *   --border-strong  cards, buttons, modals, widgets (the brand signature)
    *   --border         panel edges, sidebar and top-bar rules
-   *   --border-light   table rows and list separators — stays a hairline so
+   *   --border-light   table rows and list separators - stays a hairline so
    *                    dense views don't turn into a grid of heavy rules
    */
   --muted: #6e6a62;
@@ -208,7 +208,7 @@
      rgba(0,0,0,0.4) was invisible on a dark background. */
   --shadow-color: #000000;
 
-  /* Brighter teal with dark text — the light-mode pairing (dark teal on white)
+  /* Brighter teal with dark text - the light-mode pairing (dark teal on white)
      loses too much contrast once the ramp inverts. */
   --accent-solid: var(--accent, #5bb3c7);
   --accent-solid-hover: color-mix(in srgb, var(--accent, #5bb3c7) 82%, #fff);
@@ -370,7 +370,7 @@ body::before {
  * effect where the element translates into its own shadow until the shadow is
  * gone.
  *
- * Applied deliberately — cards, buttons, modals, dashboard widgets. List rows
+ * Applied deliberately - cards, buttons, modals, dashboard widgets. List rows
  * and table rules stay on --border-light so dense views remain readable.
  *
  * Shadows are written out rather than referencing the Tailwind scale: those
@@ -449,7 +449,7 @@ body::before {
   color: var(--accent-solid-fg);
 }
 
-/* Gold, the brand's secondary accent — same pill treatment as primary, for
+/* Gold, the brand's secondary accent - same pill treatment as primary, for
    actions that need to read as distinct from the main one (e.g. test mode). */
 .hud-btn--accent {
   border-radius: 9999px;
@@ -463,7 +463,7 @@ body::before {
   color: #1a1a1c;
 }
 
-/* Circular — for icon-only buttons sitting beside a pill primary. */
+/* Circular - for icon-only buttons sitting beside a pill primary. */
 .hud-btn--round {
   border-radius: 9999px;
 }
@@ -500,7 +500,7 @@ body::before {
 /*
  * Resizable table columns ease to their new width, which makes double-click
  * auto-fit read as a movement rather than a jump. During a drag the column has
- * to track the cursor exactly — easing toward each new width there reads as
+ * to track the cursor exactly - easing toward each new width there reads as
  * lag, which is the opposite of the point.
  */
 table[data-resizing] th {
@@ -606,8 +606,8 @@ h1, h2, h3 {
 }
 
 /*
- * Prose that sits on a filled accent surface — the chat's own message bubble is
- * the case — takes its color from the bubble, not from the theme. `prose-invert`
+ * Prose that sits on a filled accent surface - the chat's own message bubble is
+ * the case - takes its color from the bubble, not from the theme. `prose-invert`
  * cannot do this: the block above points the invert variables back at the theme
  * tokens on purpose, which is near-black text on teal in light mode. Pair this
  * with a text color on the container and everything inside follows it.
@@ -670,7 +670,7 @@ h1, h2, h3 {
   color: var(--foreground) !important;
 }
 
-/* ── Wiki content — styled to match the site ───────────── */
+/* ── Wiki content - styled to match the site ───────────── */
 .wiki-content {
   font-family: var(--font-literata), "Georgia", serif;
   color: var(--foreground);
@@ -718,7 +718,7 @@ h1, h2, h3 {
   scroll-margin-top: 1.5rem;
 }
 
-/* Lead paragraph — first paragraph after the page title */
+/* Lead paragraph - first paragraph after the page title */
 .wiki-content h1 + p {
   font-size: 1.1rem;
   line-height: 1.7;

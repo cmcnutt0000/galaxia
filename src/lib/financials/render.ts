@@ -28,7 +28,7 @@ export function escapeHtml(s: string): string {
  * reads as noise and hides the numbers that matter.
  */
 function money(n: number): string {
-  if (Math.abs(n) < 0.005) return "—";
+  if (Math.abs(n) < 0.005) return "-";
   const abs = Math.abs(n).toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -282,7 +282,7 @@ export function renderPage(docs: StatementDoc[], opts: PageOptions): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(title)} — ${escapeHtml(opts.org.name)}</title>
+<title>${escapeHtml(title)} - ${escapeHtml(opts.org.name)}</title>
 <style>${STYLES}</style>
 </head>
 <body>

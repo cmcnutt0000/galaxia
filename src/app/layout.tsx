@@ -114,7 +114,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const org = await loadOrgConfig();
   return {
     title: org.name,
-    description: `${org.name} — ${org.tagline}`,
+    description: `${org.name} - ${org.tagline}`,
   };
 }
 

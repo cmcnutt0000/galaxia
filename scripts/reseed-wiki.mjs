@@ -73,7 +73,7 @@ async function main() {
   const toUpdate = seed.filter((p) => existingIds.has(p.id));
   const toTrash = existing.filter((r) => !seedIds.has(r.id));
 
-  console.log(`\nWiki reseed — mode: ${mode.toUpperCase()}`);
+  console.log(`\nWiki reseed - mode: ${mode.toUpperCase()}`);
   console.log(`  Seed pages:        ${seed.length}`);
   console.log(`  Currently active:  ${existing.length}`);
   console.log(`  Will insert:       ${toInsert.length}`);
@@ -81,7 +81,7 @@ async function main() {
   console.log(
     `  Will trash (old):  ${mode === "replace" ? toTrash.length : 0}${
       mode !== "replace" && toTrash.length
-        ? ` (${toTrash.length} non-seed pages kept — use --replace to trash)`
+        ? ` (${toTrash.length} non-seed pages kept - use --replace to trash)`
         : ""
     }`
   );
@@ -92,7 +92,7 @@ async function main() {
   }
 
   if (mode === "dry-run") {
-    console.log("\nDry run — no changes written. Re-run with --additive or --replace.\n");
+    console.log("\nDry run - no changes written. Re-run with --additive or --replace.\n");
     return;
   }
 

@@ -89,7 +89,7 @@ export default function CalendarEventModal({
             <label className="block">
               <span className="mb-1 block text-xs font-medium text-muted">Stream</span>
               <select value={streamId} onChange={(e) => setStreamId(e.target.value)} className={field}>
-                <option value="">— none —</option>
+                <option value="">- none -</option>
                 {streams.map((s) => (
                   <option key={s.id} value={s.id}>{s.name}</option>
                 ))}

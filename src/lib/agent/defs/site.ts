@@ -38,7 +38,7 @@ export const siteTools: ToolDef[] = defineTools([
   {
     name: "site_read_file",
     description:
-      "Read a text file from the site repository. Read a file before you edit it — search_replace needs the exact current text, character for character. Does not work on images; use site_read_image for those.",
+      "Read a text file from the site repository. Read a file before you edit it - search_replace needs the exact current text, character for character. Does not work on images; use site_read_image for those.",
     input_schema: {
       type: "object",
       properties: {
@@ -92,7 +92,7 @@ export const siteTools: ToolDef[] = defineTools([
   {
     name: "site_read_image",
     description:
-      "Load an image already committed in the site repository so you can SEE it — to describe it, write alt text, or confirm an image swap looks right. Returns the picture rendered into your view, not a base64 blob. Use for files under public/images/ and similar. Images the user just attached to the conversation are already visible; this is only for files in the repo.",
+      "Load an image already committed in the site repository so you can SEE it - to describe it, write alt text, or confirm an image swap looks right. Returns the picture rendered into your view, not a base64 blob. Use for files under public/images/ and similar. Images the user just attached to the conversation are already visible; this is only for files in the repo.",
     input_schema: {
       type: "object",
       properties: {
@@ -126,7 +126,7 @@ export const siteTools: ToolDef[] = defineTools([
   {
     name: "site_save_image",
     description:
-      "Save an image the user attached to this conversation into the site repository at a path you choose. Reach for this when someone uploads a file via the paperclip and asks to put it on the site — a headshot, a page graphic. The available images and their ids are listed in the 'Uploaded Images' section of your context. The write is staged like any other edit (approve to deploy, reject to revert). Pick a descriptive kebab-case filename and the correct directory (e.g. public/images/team/).",
+      "Save an image the user attached to this conversation into the site repository at a path you choose. Reach for this when someone uploads a file via the paperclip and asks to put it on the site - a headshot, a page graphic. The available images and their ids are listed in the 'Uploaded Images' section of your context. The write is staged like any other edit (approve to deploy, reject to revert). Pick a descriptive kebab-case filename and the correct directory (e.g. public/images/team/).",
     input_schema: {
       type: "object",
       properties: {
@@ -213,7 +213,7 @@ export const siteTools: ToolDef[] = defineTools([
               search: {
                 type: "string",
                 description:
-                  "For search_replace: the exact text to find in the file. Must match exactly including whitespace and newlines. Keep search strings SHORT — use just enough context to uniquely identify the target text.",
+                  "For search_replace: the exact text to find in the file. Must match exactly including whitespace and newlines. Keep search strings SHORT - use just enough context to uniquely identify the target text.",
               },
               replace: {
                 type: "string",
@@ -327,7 +327,7 @@ export const siteTools: ToolDef[] = defineTools([
             totalStagedChanges: 0,
             files: [],
             error: true,
-            message: `EDIT REVERTED — the changes broke the preview server. Errors:\n${importWarnings.join("\n")}\n\nDev server error: ${health.error}\n\nPlease fix the issues and try again. Common fix: make sure all components used in the template are imported in the frontmatter.`,
+            message: `EDIT REVERTED - the changes broke the preview server. Errors:\n${importWarnings.join("\n")}\n\nDev server error: ${health.error}\n\nPlease fix the issues and try again. Common fix: make sure all components used in the template are imported in the frontmatter.`,
           };
         }
       }
@@ -351,7 +351,7 @@ export const siteTools: ToolDef[] = defineTools([
   {
     name: "site_create_content",
     description:
-      "DEPRECATED — do not use. Use site_edit_files with action='create' instead, which handles any path in the repo and reports what it staged. This one only writes under the first configured staging site's contentDir (default src/content/) and exists solely for older conversations that still reference it.",
+      "DEPRECATED - do not use. Use site_edit_files with action='create' instead, which handles any path in the repo and reports what it staged. This one only writes under the first configured staging site's contentDir (default src/content/) and exists solely for older conversations that still reference it.",
     input_schema: {
       type: "object",
       properties: {
@@ -389,7 +389,7 @@ export const siteTools: ToolDef[] = defineTools([
   {
     name: "pd_create_content",
     description:
-      "DEPRECATED — do not use. Use site_edit_files with action='create' and a full repo-relative path instead. Kept only so older conversations referencing it still resolve; it writes under the first configured staging site's contentDir.",
+      "DEPRECATED - do not use. Use site_edit_files with action='create' and a full repo-relative path instead. Kept only so older conversations referencing it still resolve; it writes under the first configured staging site's contentDir.",
     input_schema: {
       type: "object",
       properties: {

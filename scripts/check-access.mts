@@ -28,7 +28,7 @@ const ok = (label: string) => {
 
 const { refreshSettings } = await import("../src/lib/settings-store");
 
-// 1. Fresh install with an OPEN domain (blank) must NOT auto-bootstrap an admin —
+// 1. Fresh install with an OPEN domain (blank) must NOT auto-bootstrap an admin -
 //    a public deploy would otherwise be claimable by whoever loads /login first.
 assert.equal(await countHudUsers(), 0);
 assert.equal(await getOrBootstrapUser("stranger@nowhere.test"), null);
@@ -93,7 +93,7 @@ assert.ok(canAccessView(ed, "review") && !canEditView(ed, "review"), "review is 
 assert.ok(canAccessView(ed, "budget") && canEditView(ed, "budget"), "budget stays editable");
 ok("a view can be access-granted but edit-denied");
 
-// editable can never exceed allowed — asking to edit an ungranted view is dropped.
+// editable can never exceed allowed - asking to edit an ungranted view is dropped.
 ed = (await updateHudUser("ed@acme.test", { editableViews: ["budget", "receipts"] }))!;
 assert.ok(!canEditView(ed, "receipts"), "editing an ungranted view is refused");
 ok("edit rights are clamped to allowed views");

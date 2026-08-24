@@ -26,7 +26,7 @@ export const noteTools: ToolDef[] = defineTools([
   {
     name: "notes_list",
     description:
-      "Browse the team's meeting notes: titles, dates, attendees, tags, projects, AI summaries, and each note's current version — but only the first 280 characters of the body. Start here whenever you need to find a note, since you rarely know its ID. Read the full body of the one you want with notes_get; there are hundreds of notes and their combined text is far too large to hold in context at once.",
+      "Browse the team's meeting notes: titles, dates, attendees, tags, projects, AI summaries, and each note's current version - but only the first 280 characters of the body. Start here whenever you need to find a note, since you rarely know its ID. Read the full body of the one you want with notes_get; there are hundreds of notes and their combined text is far too large to hold in context at once.",
     input_schema: { type: "object", properties: {}, required: [] },
     view: "notes",
     risk: "read",
@@ -39,7 +39,7 @@ export const noteTools: ToolDef[] = defineTools([
   {
     name: "notes_get",
     description:
-      "Read one meeting note in full by ID, including the complete Markdown body that notes_list truncates. Also the only way to get the note's `version`, which notes_update requires — so call this immediately before editing, not from memory.",
+      "Read one meeting note in full by ID, including the complete Markdown body that notes_list truncates. Also the only way to get the note's `version`, which notes_update requires - so call this immediately before editing, not from memory.",
     input_schema: {
       type: "object",
       properties: {
@@ -132,7 +132,7 @@ export const noteTools: ToolDef[] = defineTools([
   {
     name: "notes_update",
     description:
-      "Edit a meeting note by ID — rewrite the body, retitle it, add attendees or tags, pin it. Only the fields you pass change. Requires the note's current `version` from notes_get: notes are edited live by the team, so the write is rejected rather than applied if someone changed the note since you read it.",
+      "Edit a meeting note by ID - rewrite the body, retitle it, add attendees or tags, pin it. Only the fields you pass change. Requires the note's current `version` from notes_get: notes are edited live by the team, so the write is rejected rather than applied if someone changed the note since you read it.",
     input_schema: {
       type: "object",
       properties: {
@@ -176,7 +176,7 @@ export const noteTools: ToolDef[] = defineTools([
       if (!noteId) throw new Error("note_id is required");
       if (typeof input.version !== "number") {
         throw new Error(
-          "version is required — call notes_get first and pass the `version` it returns.",
+          "version is required - call notes_get first and pass the `version` it returns.",
         );
       }
 
@@ -203,7 +203,7 @@ export const noteTools: ToolDef[] = defineTools([
 
       if (Object.keys(patch).length === 0) {
         throw new Error(
-          "No fields to update — pass at least one field besides note_id and version.",
+          "No fields to update - pass at least one field besides note_id and version.",
         );
       }
 
@@ -257,7 +257,7 @@ export const noteTools: ToolDef[] = defineTools([
   {
     name: "notes_list_templates",
     description:
-      "List the note templates the team writes meetings against — each with its Markdown skeleton and default tags. Call this before notes_create when the note is a recurring meeting type, so the new note follows the same structure the team already uses instead of an invented one.",
+      "List the note templates the team writes meetings against - each with its Markdown skeleton and default tags. Call this before notes_create when the note is a recurring meeting type, so the new note follows the same structure the team already uses instead of an invented one.",
     input_schema: { type: "object", properties: {}, required: [] },
     view: "notes",
     risk: "read",

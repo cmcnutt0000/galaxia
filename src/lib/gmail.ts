@@ -21,7 +21,7 @@ async function gFetch<T>(token: string, path: string): Promise<T> {
     // Genuine missing/insufficient scope → user must re-consent.
     if (/insufficient authentication scopes|ACCESS_TOKEN_SCOPE_INSUFFICIENT|invalid_token/i.test(body)) {
       throw new GmailScopeError(
-        "Gmail access not granted — sign out and back in to re-consent."
+        "Gmail access not granted - sign out and back in to re-consent."
       );
     }
     // API disabled in the Cloud project → surface the actionable message.

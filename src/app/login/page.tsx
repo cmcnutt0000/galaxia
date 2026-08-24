@@ -94,7 +94,7 @@ export default async function LoginPage({
               Dev sign-in (local admin)
             </button>
             <p className="mt-2 text-center text-[11px] text-muted">
-              Development only — bypasses Google OAuth
+              Development only - bypasses Google OAuth
             </p>
           </form>
         )}

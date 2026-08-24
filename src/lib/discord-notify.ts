@@ -103,7 +103,7 @@ export async function notifyPRSubmitted(pr: {
         content: `${MAILBOX} New website PR submitted${who ? ` by **${who}**` : ""}`,
         embeds: [
           {
-            title: `#${pr.number} — ${title}`.slice(0, 256),
+            title: `#${pr.number} - ${title}`.slice(0, 256),
             url: pr.url,
             description: description.slice(0, 1000) || undefined,
             color: 0x38687d,

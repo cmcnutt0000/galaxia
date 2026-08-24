@@ -340,9 +340,9 @@ export function TableColumnHeader<TData, TValue>({
       )}
       title={
         sorted === "asc"
-          ? `${title} — sorted ascending, click for descending`
+          ? `${title} - sorted ascending, click for descending`
           : sorted === "desc"
-            ? `${title} — sorted descending, click to clear`
+            ? `${title} - sorted descending, click to clear`
             : `Sort by ${title}`
       }
     >

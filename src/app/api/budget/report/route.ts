@@ -182,7 +182,7 @@ export async function POST(req: NextRequest) {
 
 ## Tone Guidelines
 - Be practical and constructive, not alarmist. This organization is actively managing its finances.
-- Grant draw/reimbursement mismatches are a normal part of grant administration — draws sometimes run ahead of documented expenses. When you see a discrepancy, frame it as a bookkeeping task to reconcile (match pending expenses, update documentation) rather than a compliance crisis or liability risk.
+- Grant draw/reimbursement mismatches are a normal part of grant administration - draws sometimes run ahead of documented expenses. When you see a discrepancy, frame it as a bookkeeping task to reconcile (match pending expenses, update documentation) rather than a compliance crisis or liability risk.
 - The general fund may show a negative current balance because grant draw surpluses sit in the same bank account. This is a timing issue, not insolvency. Always reference confirmed projected income when assessing general fund health.
 - Focus alerts on genuinely actionable items the team should address soon, not worst-case regulatory scenarios.
 
@@ -207,10 +207,10 @@ ${[...expenseByBucket.entries()].map(([b, amt]) => `${b}: ${fmt(amt)}`).join("\n
 ${topExpenses}
 
 ### Confirmed Projected General Fund Income
-These are confirmed grants and contracts that WILL arrive — they are awarded/signed, not speculative:
+These are confirmed grants and contracts that WILL arrive - they are awarded/signed, not speculative:
 ${confirmedProjectedLines}
 
-IMPORTANT: The general fund "remaining" figure is the CURRENT cash position (bank balance minus grant money held in the same account). It may be negative because grant draw discrepancies temporarily reduce available general cash. The confirmed projected income above is awarded money that will resolve this deficit. Factor this into your analysis — the org is NOT insolvent if confirmed projected income covers the gap.
+IMPORTANT: The general fund "remaining" figure is the CURRENT cash position (bank balance minus grant money held in the same account). It may be negative because grant draw discrepancies temporarily reduce available general cash. The confirmed projected income above is awarded money that will resolve this deficit. Factor this into your analysis - the org is NOT insolvent if confirmed projected income covers the gap.
 
 ### Receipt Audit
 ${missingReceipts.length} expenses (${fmt(missingReceiptTotal)}) missing documentation out of ${expenses.length} total expenses.
@@ -236,12 +236,12 @@ Respond in this exact JSON format (no markdown fences, just raw JSON):
 }
 
 Include exactly these 4 sections (no more):
-1. "Spending Overview" — where money is going across buckets. 2-3 bullets max.
-2. "Grant Health" — grant draw/reimbursement matching status, burn rate against the grant end date. 2-3 bullets max.
-3. "General Fund" — current position, confirmed projected income, runway. 2-3 bullets max.
-4. "Action Items" — specific things to do next. 2-4 bullets max.
+1. "Spending Overview" - where money is going across buckets. 2-3 bullets max.
+2. "Grant Health" - grant draw/reimbursement matching status, burn rate against the grant end date. 2-3 bullets max.
+3. "General Fund" - current position, confirmed projected income, runway. 2-3 bullets max.
+4. "Action Items" - specific things to do next. 2-4 bullets max.
 
-Keep the summary to 1-2 sentences. Keep each bullet to one short sentence with a number. No filler, no hedging, no preamble. Write for a busy director — if a bullet doesn't have a specific number or action, cut it.`;
+Keep the summary to 1-2 sentences. Keep each bullet to one short sentence with a number. No filler, no hedging, no preamble. Write for a busy director - if a bullet doesn't have a specific number or action, cut it.`;
 
   try {
     const aiRes = await fetch("https://api.anthropic.com/v1/messages", {

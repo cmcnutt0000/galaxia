@@ -18,7 +18,7 @@ export const wikiTools: ToolDef[] = defineTools([
   {
     name: "pm_list_wiki_pages",
     description:
-      "List wiki pages — the team's internal documentation. Call this before writing a new page to check whether one already covers the topic, and to get the page ID that pm_update_wiki_page needs. Filter by project, or omit the identifier for every page including workspace-level ones.",
+      "List wiki pages - the team's internal documentation. Call this before writing a new page to check whether one already covers the topic, and to get the page ID that pm_update_wiki_page needs. Filter by project, or omit the identifier for every page including workspace-level ones.",
     input_schema: {
       type: "object",
       properties: {
@@ -43,7 +43,7 @@ export const wikiTools: ToolDef[] = defineTools([
   {
     name: "pm_create_wiki_page",
     description:
-      "Write a new wiki page. Use this for documentation meant to outlive a conversation — process notes, decisions, onboarding material, reference the team will look up later. Attach it to a project when it's project-specific; leave the identifier off for workspace-wide docs.",
+      "Write a new wiki page. Use this for documentation meant to outlive a conversation - process notes, decisions, onboarding material, reference the team will look up later. Attach it to a project when it's project-specific; leave the identifier off for workspace-wide docs.",
     input_schema: {
       type: "object",
       properties: {
@@ -105,7 +105,7 @@ export const wikiTools: ToolDef[] = defineTools([
 
       if (Object.keys(patch).length === 1) {
         throw new Error(
-          "No fields to update — pass a title, content, or both alongside page_id.",
+          "No fields to update - pass a title, content, or both alongside page_id.",
         );
       }
       return store.updateWikiPage(pageId, patch);
@@ -115,7 +115,7 @@ export const wikiTools: ToolDef[] = defineTools([
   {
     name: "pm_delete_wiki_page",
     description:
-      "Move a wiki page to the trash by ID. The page leaves every listing but is recoverable from the Wiki tab's trash, so this is reversible by a human — still, confirm the page is genuinely obsolete rather than merely out of date, since an edit via pm_update_wiki_page is usually the better fix.",
+      "Move a wiki page to the trash by ID. The page leaves every listing but is recoverable from the Wiki tab's trash, so this is reversible by a human - still, confirm the page is genuinely obsolete rather than merely out of date, since an edit via pm_update_wiki_page is usually the better fix.",
     input_schema: {
       type: "object",
       properties: {

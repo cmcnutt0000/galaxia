@@ -200,7 +200,7 @@ export async function matchFieldsToRows(
         "budget row that best matches. Rules:\n" +
         "1. The amount must match the receipt total (compare to the ABSOLUTE value " +
         "of the row amount, which is negative for debits). A cent-level match is strong.\n" +
-        "2. When rows share an amount, use the DATE — the bank-post date is usually " +
+        "2. When rows share an amount, use the DATE - the bank-post date is usually " +
         "0-5 days after the receipt date. Pick the closest plausible row.\n" +
         "3. Cross-check the row description against the vendor. Set vendor_match=true " +
         "ONLY when they clearly agree; false when you matched mainly on the amount.\n" +

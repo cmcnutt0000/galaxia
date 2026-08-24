@@ -861,7 +861,7 @@ export default function ReviewView() {
                     Building
                   </Badge>
                 ) : buildFailed || noDeployment ? (
-                  <Badge variant="success" className="flex items-center gap-1" title="No PR preview available — showing production">
+                  <Badge variant="success" className="flex items-center gap-1" title="No PR preview available - showing production">
                     Production (fallback)
                   </Badge>
                 ) : (
@@ -959,7 +959,7 @@ export default function ReviewView() {
                         </p>
                         <p className="mt-0.5 text-muted">
                           {buildFailed
-                            ? "Showing the current production page instead — the staged changes will NOT be visible."
+                            ? "Showing the current production page instead - the staged changes will NOT be visible."
                             : "Vercel hasn't created a deployment for this branch yet. Showing production."}
                         </p>
                         {previewDeployment?.error && (

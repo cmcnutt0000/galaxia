@@ -4,10 +4,10 @@
  *   npx tsx scripts/check-backup.mts
  *
  * Runs with TURSO_* unset, so everything happens in the in-memory fallback
- * database — no network, nothing uploaded, nothing deleted. Asserts the things
+ * database - no network, nothing uploaded, nothing deleted. Asserts the things
  * a backup has to be true about:
  *
- *   · every table `db.ts` creates is discovered and dumped — the check that
+ *   · every table `db.ts` creates is discovered and dumped - the check that
  *     catches a new table being added without anyone thinking about backups
  *   · indexes come along, so a restore rebuilds a working database
  *   · a dump restores into an empty database with the same rows, including
@@ -33,13 +33,13 @@ import {
 } from "../src/lib/backup";
 
 if (process.env.TURSO_DATABASE_URL) {
-  console.error("Refusing to run against a real database — unset TURSO_DATABASE_URL first.");
+  console.error("Refusing to run against a real database - unset TURSO_DATABASE_URL first.");
   process.exit(1);
 }
 
 let failures = 0;
 function assert(name: string, ok: boolean, detail?: string) {
-  console.log(`${ok ? "  ok " : "FAIL "} ${name}${!ok && detail ? ` — ${detail}` : ""}`);
+  console.log(`${ok ? "  ok " : "FAIL "} ${name}${!ok && detail ? ` - ${detail}` : ""}`);
   if (!ok) failures++;
 }
 
@@ -81,7 +81,7 @@ await db.execute({
 });
 await db.execute({
   sql: `INSERT INTO tasks (id, project_id, name, description) VALUES (?, ?, ?, ?)`,
-  args: ["t-check", "p-check", "Quoted \"name\" and 'apostrophes'", "unicode: café — ✓"],
+  args: ["t-check", "p-check", "Quoted \"name\" and 'apostrophes'", "unicode: café - ✓"],
 });
 
 const dump = await dumpDatabase(db);
@@ -98,7 +98,7 @@ const restoredTask = await target.execute(`SELECT name, description FROM tasks W
 assert(
   "text survives quoting and unicode",
   restoredTask.rows[0]?.name === `Quoted "name" and 'apostrophes'` &&
-    restoredTask.rows[0]?.description === "unicode: café — ✓"
+    restoredTask.rows[0]?.description === "unicode: café - ✓"
 );
 
 const targetIndexes = await target.execute(
@@ -112,7 +112,7 @@ try {
   await restoreDatabase(dump, { db: target });
   doubled = true;
 } catch {
-  // expected — the tables already exist
+  // expected - the tables already exist
 }
 assert("restoring onto an existing database refuses rather than merging", !doubled);
 
@@ -189,13 +189,13 @@ const at = (iso: string) => file(backupFileName(new Date(iso)));
 
 const files = [
   at("2026-08-09T03:15:00Z"), // today
-  at("2026-08-09T01:00:00Z"), // earlier the same day — superseded
-  at("2026-08-01T03:15:00Z"), // 8 days — inside the daily window
-  at("2026-07-19T03:15:00Z"), // 21 days, a Sunday — kept weekly
-  at("2026-07-22T03:15:00Z"), // 18 days, a Wednesday — aged out
-  at("2026-06-01T03:15:00Z"), // 69 days, the 1st — kept monthly
-  at("2026-06-03T03:15:00Z"), // 67 days, not a Sunday or the 1st — aged out
-  at("2023-01-01T03:15:00Z"), // over two years, the 1st — aged out
+  at("2026-08-09T01:00:00Z"), // earlier the same day - superseded
+  at("2026-08-01T03:15:00Z"), // 8 days - inside the daily window
+  at("2026-07-19T03:15:00Z"), // 21 days, a Sunday - kept weekly
+  at("2026-07-22T03:15:00Z"), // 18 days, a Wednesday - aged out
+  at("2026-06-01T03:15:00Z"), // 69 days, the 1st - kept monthly
+  at("2026-06-03T03:15:00Z"), // 67 days, not a Sunday or the 1st - aged out
+  at("2023-01-01T03:15:00Z"), // over two years, the 1st - aged out
   file("some-other-teams-export.json"), // not ours
   file("notes-backup-2026-06-20T16-00-19-423Z.json"), // the old manual dump
 ];

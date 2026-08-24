@@ -309,7 +309,7 @@ export default function TaskModal({
               >
                 {projects.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.identifier} — {p.name}
+                    {p.identifier} - {p.name}
                   </option>
                 ))}
               </select>

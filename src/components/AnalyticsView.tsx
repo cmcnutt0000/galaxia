@@ -291,7 +291,7 @@ function OverviewTab({
         {/* Pageview trend chart */}
         <div className="rounded-lg border border-border bg-surface p-4">
           <h3 className="mb-4 text-xs font-semibold text-foreground">
-            Pageviews — last {days} days
+            Pageviews - last {days} days
           </h3>
           {analytics.trend.length > 0 ? (
             <ResponsiveContainer width="100%" height={220}>

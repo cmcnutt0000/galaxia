@@ -7,7 +7,7 @@
  *   # actually write, into the database TURSO_DATABASE_URL points at
  *   npx tsx --env-file=.env.local scripts/restore-db.mts backup.json.gz --write --replace
  *
- * Dry run by default, and `--write` alone will not overwrite existing tables —
+ * Dry run by default, and `--write` alone will not overwrite existing tables -
  * `--replace` is a second, separate decision, because restoring over a live
  * database is how you turn one bad day into two.
  *
@@ -43,14 +43,14 @@ for (const t of [...backup.tables].sort((a, b) => b.rowCount - a.rowCount)) {
 }
 
 if (!write) {
-  console.log("\nDry run — nothing written. Add --write (and --replace to drop existing tables).");
+  console.log("\nDry run - nothing written. Add --write (and --replace to drop existing tables).");
   process.exit(0);
 }
 
 const url = process.env.TURSO_DATABASE_URL?.trim();
 const authToken = process.env.TURSO_AUTH_TOKEN?.trim();
 if (!url) {
-  console.error("TURSO_DATABASE_URL is not set — refusing to restore into an in-memory database.");
+  console.error("TURSO_DATABASE_URL is not set - refusing to restore into an in-memory database.");
   process.exit(1);
 }
 

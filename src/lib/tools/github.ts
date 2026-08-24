@@ -282,7 +282,7 @@ export async function submitPRReview(
 export async function dismissReview(
   prNumber: number,
   reviewId: number,
-  message: string = "Dismissed — new changes pushed"
+  message: string = "Dismissed - new changes pushed"
 ): Promise<GitHubReview> {
   return ghFetch<GitHubReview>(`/pulls/${prNumber}/reviews/${reviewId}/dismissals`, {
     method: "PUT",

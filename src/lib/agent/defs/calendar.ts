@@ -128,7 +128,7 @@ export const calendarTools: ToolDef[] = defineTools([
   {
     name: "calendar_update_event",
     description:
-      "Change an existing calendar event — retitle it, move it, or edit its details. Only the fields you pass are touched. Needs the event's ID, which comes from calendar_search_events or calendar_list_events; use this rather than deleting and recreating, so attendees keep their existing invite.",
+      "Change an existing calendar event - retitle it, move it, or edit its details. Only the fields you pass are touched. Needs the event's ID, which comes from calendar_search_events or calendar_list_events; use this rather than deleting and recreating, so attendees keep their existing invite.",
     input_schema: {
       type: "object",
       properties: {

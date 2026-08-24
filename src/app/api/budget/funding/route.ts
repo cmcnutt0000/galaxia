@@ -163,17 +163,17 @@ ${sourceList}
 ## Instructions
 
 For each source, determine:
-1. **state** — Two-letter US state code where the funder is based (e.g., "OH", "DC", "NY"). Use "DC" for federal. If truly unknown, leave "".
-2. **city** — City name if identifiable, otherwise leave as the location string or "".
-3. **type** — One of: federal, foundation, individual, district, international, other
-4. **status** — Use the Status value from the data above. Map it to one of: confirmed, likely, exploratory. If the value says "confirmed" use "confirmed", if "likely" use "likely", if "exploratory" use "exploratory". For unknown/empty, infer from context.
-5. **summary** — One sentence describing this funding source's relevance to ${orgName}.
+1. **state** - Two-letter US state code where the funder is based (e.g., "OH", "DC", "NY"). Use "DC" for federal. If truly unknown, leave "".
+2. **city** - City name if identifiable, otherwise leave as the location string or "".
+3. **type** - One of: federal, foundation, individual, district, international, other
+4. **status** - Use the Status value from the data above. Map it to one of: confirmed, likely, exploratory. If the value says "confirmed" use "confirmed", if "likely" use "likely", if "exploratory" use "exploratory". For unknown/empty, infer from context.
+5. **summary** - One sentence describing this funding source's relevance to ${orgName}.
 
 Then provide an overall analysis:
-- **totalProjected** — Sum of all amounts
-- **byType** — Totals grouped by funding type
-- **byYear** — Totals grouped by year (extract years from the "Years" field; if a range like "2025-2027", split evenly across years)
-- **recommendations** — 2-4 actionable next steps for funding diversification
+- **totalProjected** - Sum of all amounts
+- **byType** - Totals grouped by funding type
+- **byYear** - Totals grouped by year (extract years from the "Years" field; if a range like "2025-2027", split evenly across years)
+- **recommendations** - 2-4 actionable next steps for funding diversification
 
 Respond in this exact JSON format (no markdown fences, raw JSON only):
 {

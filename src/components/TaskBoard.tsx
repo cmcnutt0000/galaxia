@@ -562,7 +562,7 @@ export default function TaskBoard({
       cell: ({ row }) => {
         const links = row.original.links || [];
         if (links.length === 0) {
-          return <span className="text-[10px] text-muted/40">{"—"}</span>;
+          return <span className="text-[10px] text-muted/40">{"-"}</span>;
         }
         return <TaskLinks links={links} />;
       },

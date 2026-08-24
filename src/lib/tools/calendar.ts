@@ -1,5 +1,5 @@
 /**
- * Google Calendar API client — uses the user's OAuth access token.
+ * Google Calendar API client - uses the user's OAuth access token.
  *
  * All operations hit the Google Calendar v3 REST API directly via fetch.
  */

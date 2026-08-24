@@ -5,8 +5,8 @@ import posthog from "posthog-js";
  * Call this once on the client side (e.g., in a provider useEffect).
  *
  * Env vars (set in .env.local):
- *   NEXT_PUBLIC_POSTHOG_KEY   — PostHog project API key
- *   NEXT_PUBLIC_POSTHOG_HOST  — PostHog instance URL (e.g. https://us.i.posthog.com)
+ *   NEXT_PUBLIC_POSTHOG_KEY   - PostHog project API key
+ *   NEXT_PUBLIC_POSTHOG_HOST  - PostHog instance URL (e.g. https://us.i.posthog.com)
  */
 export function initPostHog() {
   const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;

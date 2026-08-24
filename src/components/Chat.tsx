@@ -11,7 +11,7 @@ import ToolApprovalCard, {
 } from "./ToolApprovalCard";
 import { parseActionPlan, type PlannedAction } from "@/lib/action-plan";
 
-// Attachment limits — keep modest to fit in localStorage budget across a conversation.
+// Attachment limits - keep modest to fit in localStorage budget across a conversation.
 const MAX_ATTACHMENTS_PER_MESSAGE = 3;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;     // 5 MB
 const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024; // 10 MB
@@ -72,7 +72,7 @@ function nextId() {
 }
 
 /**
- * An agent message exactly as the server handed it back. Opaque on purpose —
+ * An agent message exactly as the server handed it back. Opaque on purpose -
  * a paused turn is resumed by posting this array verbatim, so reshaping it
  * here would desync the tool_use / tool_result pairing the API requires.
  */
@@ -204,7 +204,7 @@ const Chat = forwardRef<ChatHandle, ChatProps>(function Chat({ initialMessages, 
    * Run one turn against /api/chat and fold the SSE stream into the transcript.
    *
    * Shared by a fresh message and by the resume that follows an approval
-   * decision — the two differ only in the body, and a resumed turn streams back
+   * decision - the two differ only in the body, and a resumed turn streams back
    * exactly like any other.
    */
   const runTurn = useCallback(
@@ -258,7 +258,7 @@ const Chat = forwardRef<ChatHandle, ChatProps>(function Chat({ initialMessages, 
                   messages: event.messages ?? [],
                 };
                 // When the model reached for the tool without saying anything
-                // first, its bubble is empty — and an empty assistant bubble
+                // first, its bubble is empty - and an empty assistant bubble
                 // renders as a spinner that would never resolve. Drop it and
                 // hang the card off whatever precedes it.
                 const idx = current.findIndex((m) => m.id === currentAssistantId);
@@ -412,7 +412,7 @@ const Chat = forwardRef<ChatHandle, ChatProps>(function Chat({ initialMessages, 
 
   /**
    * Resume a paused turn: the same endpoint, the same history verbatim, plus
-   * the decision. The loop picks up where it stopped — approved calls run,
+   * the decision. The loop picks up where it stopped - approved calls run,
    * declined ones come back to the model as an error saying the user said no.
    */
   const resumeWithDecision = useCallback(

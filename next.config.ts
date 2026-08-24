@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
 
   headers: async () => [
     {
-      // Preview proxy is framed by the staging panel — allow same-origin framing only.
+      // Preview proxy is framed by the staging panel - allow same-origin framing only.
       source: "/api/preview-proxy/:path*",
       headers: [
         { key: "X-Frame-Options", value: "SAMEORIGIN" },

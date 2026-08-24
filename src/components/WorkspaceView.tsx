@@ -464,7 +464,7 @@ export default function WorkspaceView({ user }: WorkspaceViewProps) {
         </div>
 
         <nav className="flex-1 overflow-y-auto px-2 pb-3">
-          {/* Overview — all projects */}
+          {/* Overview - all projects */}
           <button
             onClick={() => setSelection({ type: "overview" })}
             className={`mb-2 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs font-medium transition-colors ${
@@ -481,7 +481,7 @@ export default function WorkspaceView({ user }: WorkspaceViewProps) {
             Overview
           </button>
 
-          {/* To-Dos — tasks assigned to current user */}
+          {/* To-Dos - tasks assigned to current user */}
           <button
             onClick={() => setSelection({ type: "todos" })}
             className={`mb-2 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs font-medium transition-colors ${
@@ -1266,7 +1266,7 @@ function StatCard({
 }
 
 // ---------------------------------------------------------------------------
-// Overview — all tasks across all projects (table + gantt)
+// Overview - all tasks across all projects (table + gantt)
 // ---------------------------------------------------------------------------
 
 function OverviewContent({
@@ -1317,7 +1317,7 @@ function OverviewContent({
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
-      {/* Content — the view toggle lives inside each view's own toolbar
+      {/* Content - the view toggle lives inside each view's own toolbar
           (left of the +Task button), so there's no separate header bar */}
       <div className="flex-1 overflow-hidden">
         {tab === "board" ? (
@@ -1347,7 +1347,7 @@ function OverviewContent({
 }
 
 // ---------------------------------------------------------------------------
-// To-Dos — tasks for the signed-in user
+// To-Dos - tasks for the signed-in user
 // ---------------------------------------------------------------------------
 
 function ToDosContent({
@@ -1393,7 +1393,7 @@ function ToDosContent({
 
   const today = new Date().toISOString().split("T")[0];
   const isOverdue = (t: PMTask) => !!t.targetDate && t.targetDate < today;
-  // Overdue tasks live ONLY in the Overdue section — exclude them from the
+  // Overdue tasks live ONLY in the Overdue section - exclude them from the
   // state-based sections so nothing is listed twice.
   const overdue = myTasks.filter(isOverdue);
   const inProgress = myTasks.filter((t) => !isOverdue(t) && t.stateGroup === "started");
@@ -1668,7 +1668,7 @@ function ToDosContent({
 }
 
 // ---------------------------------------------------------------------------
-// My Work — kanban board (drag a card to a column to change its status)
+// My Work - kanban board (drag a card to a column to change its status)
 // ---------------------------------------------------------------------------
 
 function MyWorkBoard({

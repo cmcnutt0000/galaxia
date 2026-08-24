@@ -2,7 +2,7 @@
 
 import { ExternalLink } from "lucide-react";
 
-// No links by default — an instance adds its own (GitHub, live sites, tools).
+// No links by default - an instance adds its own (GitHub, live sites, tools).
 const QUICK_LINKS: { label: string; href: string; color: string }[] = [];
 
 export default function QuickLinks() {

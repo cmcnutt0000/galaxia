@@ -1,8 +1,8 @@
 /**
  * Funding sources from Google Sheets + Haiku enrichment.
  *
- * GET  /api/budget/funding       — Read raw funding sources from spreadsheet
- * POST /api/budget/funding       — Enrich with Haiku (geocode, categorize, analyze)
+ * GET  /api/budget/funding       - Read raw funding sources from spreadsheet
+ * POST /api/budget/funding       - Enrich with Haiku (geocode, categorize, analyze)
  *
  * Looks for a sheet tab matching "funding" in the budget spreadsheet.
  * Columns: Name | Location | Amount | Description | Year(s)
@@ -68,7 +68,7 @@ let cache: { data: FundingSource[]; ts: number } | null = null;
 const CACHE_TTL = 5 * 60 * 1000;
 
 // ---------------------------------------------------------------------------
-// GET — raw sheet data
+// GET - raw sheet data
 // ---------------------------------------------------------------------------
 
 export async function GET(req: NextRequest) {
@@ -103,7 +103,7 @@ export async function GET(req: NextRequest) {
     }
 
     const sources: FundingSource[] = [];
-    // Skip header row(s) — Columns: Name | Location | Amount | Description | Year(s) | Status
+    // Skip header row(s) - Columns: Name | Location | Amount | Description | Year(s) | Status
     for (let i = 1; i < rows.length; i++) {
       const row = rows[i];
       if (!row || !row[0]) continue;
@@ -133,11 +133,11 @@ export async function GET(req: NextRequest) {
 }
 
 // ---------------------------------------------------------------------------
-// POST — Haiku enrichment
+// POST - Haiku enrichment
 // ---------------------------------------------------------------------------
 
 export async function POST(req: NextRequest) {
-  // Read-only AI analysis of funding sources — no mutation, so view access is
+  // Read-only AI analysis of funding sources - no mutation, so view access is
   // enough (not gated as a write).
   const gate = await requireView("budget");
   if (gate instanceof NextResponse) return gate;

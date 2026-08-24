@@ -1,5 +1,5 @@
 /**
- * Agent Suggest API — fast Haiku-powered suggestions from Galaxia events.
+ * Agent Suggest API - fast Haiku-powered suggestions from Galaxia events.
  *
  * POST /api/agent-suggest
  * Body: { event: HUDEvent }

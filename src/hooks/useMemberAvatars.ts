@@ -2,7 +2,7 @@
 
 /**
  * Avatar lookup by email, for the places that know who someone is but don't
- * hold their member row — presence dots on a note, the Admin tab's user list.
+ * hold their member row - presence dots on a note, the Admin tab's user list.
  *
  * The map is module-level and loaded once, because both callers render per
  * row: a hook that fetched on its own would fire a request per note on screen.
@@ -29,13 +29,13 @@ function loadMembers(): Promise<MemberMap> {
         for (const fn of [...listeners]) fn(cached);
         return cached;
       })
-      // A missing face is not worth an error state — the seeded default stands in.
+      // A missing face is not worth an error state - the seeded default stands in.
       .catch(() => new Map<string, PMMember>());
   }
   return inflight;
 }
 
-/** Drop the cache and reload — call after someone changes their avatar. */
+/** Drop the cache and reload - call after someone changes their avatar. */
 export function refreshMemberAvatars(): void {
   cached = null;
   inflight = null;

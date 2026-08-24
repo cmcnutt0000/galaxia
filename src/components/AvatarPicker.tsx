@@ -25,7 +25,7 @@ import {
  */
 
 interface AvatarPickerProps {
-  /** Email the picture is seeded from — the same seed every view uses. */
+  /** Email the picture is seeded from - the same seed every view uses. */
   seed: string;
   name: string;
   variant: number;
@@ -80,7 +80,7 @@ export default function AvatarPicker({
   const [picked, setPicked] = useState<Required<AvatarChoice>>(initial);
   const [saving, setSaving] = useState(false);
 
-  // A page of thumbs at a time — every thumbnail is its own request to
+  // A page of thumbs at a time - every thumbnail is its own request to
   // DiceBear, so all 200 at once would be 200 of them. Opens on the page
   // holding whatever is already picked.
   const PER_PAGE = 24;

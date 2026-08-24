@@ -2,10 +2,10 @@
  * Google Drive receipt source for the reconciliation tool.
  *
  * Two-stage, cache-friendly design so re-scans are cheap:
- *   1. extractReceiptFields — vision read of a file → {vendor, amount, date}.
+ *   1. extractReceiptFields - vision read of a file → {vendor, amount, date}.
  *      This is the expensive step, so the result is cached in `drive_receipts`
  *      keyed by Drive file id + modifiedTime. Unchanged files are never re-read.
- *   2. matchFieldsToRows — cheap text-only match of the cached fields against
+ *   2. matchFieldsToRows - cheap text-only match of the cached fields against
  *      the selected year's budget rows. Re-run every scan (rows change as
  *      receipts get linked), but uses Haiku, not vision.
  *
@@ -60,7 +60,7 @@ interface ClaudeContentBlock {
 }
 
 // ---------------------------------------------------------------------------
-// Stage 1 — vision extraction (cached)
+// Stage 1 - vision extraction (cached)
 // ---------------------------------------------------------------------------
 
 const EXTRACT_TOOL = {
@@ -79,13 +79,13 @@ const EXTRACT_TOOL = {
 
 /**
  * Read one receipt file (image or PDF) and extract its vendor/total/date.
- * No budget context — this is the cacheable, file-only step.
+ * No budget context - this is the cacheable, file-only step.
  */
 export async function extractReceiptFields(buf: Buffer, mediaType: string): Promise<DriveExtract> {
   const apiKey = env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set");
 
-  // Downscale oversized images so they fit the vision input (one time per file —
+  // Downscale oversized images so they fit the vision input (one time per file -
   // the result is cached, so an unchanged file is never re-read or re-downscaled).
   const fitted = await fitImageForVision(buf, mediaType);
   const isPdf = fitted.mediaType === "application/pdf";
@@ -137,7 +137,7 @@ export async function extractReceiptFields(buf: Buffer, mediaType: string): Prom
 }
 
 // ---------------------------------------------------------------------------
-// Stage 2 — text match against budget rows (cheap, per-scan)
+// Stage 2 - text match against budget rows (cheap, per-scan)
 // ---------------------------------------------------------------------------
 
 const DRIVE_MATCH_TOOL = {
@@ -347,7 +347,7 @@ export async function upsertDriveExtract(opts: {
 }
 
 /**
- * Mark a Drive receipt as linked to a budget row — drops it from future scans.
+ * Mark a Drive receipt as linked to a budget row - drops it from future scans.
  * Upserts so it records the link even if the file was approved without a prior
  * scan (e.g. a stale cache).
  */

@@ -3,7 +3,7 @@
 /**
  * client-side access context. HUDLayout puts the signed-in user's role and
  * view/edit grants here so any view can ask `useCanEdit("budget")` to decide
- * whether to show its edit controls. this is the UX layer only — the real
+ * whether to show its edit controls. this is the UX layer only - the real
  * boundary is the server guard `requireView(view, { write: true })`; a view
  * that skips this check is not a security hole, just a stray disabled button.
  */

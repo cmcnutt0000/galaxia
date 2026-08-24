@@ -6,7 +6,7 @@
  * Scans the signed-in user's sent mail (last 12 months), extracts everyone they
  * emailed, drops automated/internal/low-signal addresses plus anyone already in
  * the CRM or previously rejected, and returns enriched candidate contacts
- * (best-guess organization + type). Nothing is written — the user approves or
+ * (best-guess organization + type). Nothing is written - the user approves or
  * rejects each candidate from the CRM UI.
  *
  * Returns: { candidates: SyncCandidate[], scanned: number, totalFound: number }

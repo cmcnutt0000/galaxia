@@ -1,7 +1,7 @@
 /**
  * Public impact log API.
  *
- * GET /api/impact-log — returns recent impact entries (no auth required).
+ * GET /api/impact-log - returns recent impact entries (no auth required).
  * This is intentionally public so the Astro site can fetch it client-side.
  */
 

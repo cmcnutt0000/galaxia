@@ -147,7 +147,7 @@ function exportGoogleContactsCsv(contacts: CRMContact[]): void {
   URL.revokeObjectURL(url);
 }
 
-// The fields a contact row actually edits — dirty is measured over these only,
+// The fields a contact row actually edits - dirty is measured over these only,
 // so realtime-bumped server fields (updatedAt, version) don't look like edits.
 const EDITABLE_CONTACT_KEYS: (keyof CRMContact)[] = [
   "name", "organization", "role", "email", "phone", "type", "aliases",
@@ -176,14 +176,14 @@ export default function CRMView() {
   // Refs mirror the editing state so the `columns` memo below never has to
   // depend on it. If `columns` were rebuilt on every keystroke, react-table
   // would hand `flexRender` a brand-new cell function each time and React would
-  // remount the cell — blurring the input after a single character.
+  // remount the cell - blurring the input after a single character.
   const editingIdRef = useRef<string | null>(null);
   editingIdRef.current = editingId;
   const editFormRef = useRef<CRMContact | null>(null);
   editFormRef.current = editForm;
 
   // Warn before an in-progress row edit is lost (cancel, row switch, tab
-  // switch, browser unload) — only when the form actually differs. Mirrored
+  // switch, browser unload) - only when the form actually differs. Mirrored
   // into a ref so cancelEdit stays referentially stable (see comment above).
   const editedContact = editingId ? contacts.find((c) => c.id === editingId) : null;
   const editDirty = Boolean(
@@ -206,7 +206,7 @@ export default function CRMView() {
 
   useEffect(() => { loadRefData(); }, [loadRefData]);
 
-  // Create a project inline (shared across Galaxia — Gantt, Wiki, CRM). Derives
+  // Create a project inline (shared across Galaxia - Gantt, Wiki, CRM). Derives
   // a unique identifier from the name and picks the next palette color.
   const handleCreateProject = useCallback(async (name: string): Promise<PMProject | null> => {
     const trimmed = name.trim();
@@ -595,7 +595,7 @@ export default function CRMView() {
       },
       meta: { className: "w-10" },
     },
-    // NB: intentionally does NOT depend on editingId/editForm — cells read those
+    // NB: intentionally does NOT depend on editingId/editForm - cells read those
     // from refs so the columns (and thus each cell's identity) stay stable while
     // typing, preserving input focus. See editingIdRef/editFormRef above.
   ], [projects, members, saveEdit, cancelEdit, handleDelete, handleCreateProject]);
@@ -605,7 +605,7 @@ export default function CRMView() {
   return (
     <div className="flex h-full flex-col overflow-hidden">
       <div className="flex w-full flex-1 flex-col overflow-hidden px-6">
-      {/* Filters + actions — single row */}
+      {/* Filters + actions - single row */}
       <div className="flex items-center gap-2 border-b border-border py-3">
         <div className="flex items-center gap-1.5 rounded-md border border-border-light bg-surface px-2.5 py-1">
           <Search className="h-3.5 w-3.5 text-muted" />
@@ -990,7 +990,7 @@ function ProjectMultiSelect({
 }
 
 // ---------------------------------------------------------------------------
-// Gmail sync — discover people you email who aren't in the CRM, approve/reject
+// Gmail sync - discover people you email who aren't in the CRM, approve/reject
 // ---------------------------------------------------------------------------
 
 interface SyncCandidate {
@@ -1068,7 +1068,7 @@ function GmailSyncModal({
       );
       setScanned(data.scanned || 0);
       setUpdatedCount(data.updated || 0);
-      // Existing contacts were refreshed server-side — pull the new dates in.
+      // Existing contacts were refreshed server-side - pull the new dates in.
       if ((data.updated || 0) > 0) await onChanged();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Sync failed");
@@ -1132,7 +1132,7 @@ function GmailSyncModal({
 
   // Cascade this row's domain-level fields (org, type, projects, state, cohort)
   // to every row from the same domain, and persist them as a standing rule so
-  // future syncs auto-apply it. Phone + last contact are per-person — not here.
+  // future syncs auto-apply it. Phone + last contact are per-person - not here.
   const applyDomainRule = async (row: SyncCandidate) => {
     const domain = domainOf(row.email);
     if (!domain) return;

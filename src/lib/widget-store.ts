@@ -1,5 +1,5 @@
 /**
- * Widget dashboard store — types, registry, localStorage persistence,
+ * Widget dashboard store - types, registry, localStorage persistence,
  * and layout algorithms for a freeform dot-grid dashboard.
  *
  * Grid: 12 columns, unlimited rows. Each cell is square (cellSize = containerWidth / 12).

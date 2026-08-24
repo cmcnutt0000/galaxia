@@ -23,11 +23,11 @@ import { ALL_MANAGEABLE_VIEW_IDS, type ViewMode } from "@/types/views";
 /**
  * How much damage a tool can do.
  *
- * - `read`        — no writes. Always safe to run unattended.
- * - `write`       — creates or edits something recoverable (a task, a draft,
+ * - `read`        - no writes. Always safe to run unattended.
+ * - `write`       - creates or edits something recoverable (a task, a draft,
  *                   a wiki page). Runs without confirmation; wrong output is
  *                   editable after the fact.
- * - `destructive` — deletes data, merges code, spends money, or sends something
+ * - `destructive` - deletes data, merges code, spends money, or sends something
  *                   outside the org. Pauses for explicit approval.
  *
  * When unsure, pick the more cautious level. A needless confirmation prompt is
@@ -41,7 +41,7 @@ export interface ToolContext {
   accessToken?: string;
   /** Caller's display name, stamped into createdBy / updatedBy fields. */
   userName: string;
-  /** Caller's email — the hud_users primary key. */
+  /** Caller's email - the hud_users primary key. */
   userEmail: string;
   /** Images attached to this conversation, keyed by short id ("img1", "img2"). */
   images?: Array<{ id: string; name: string; mediaType: string; data: string }>;
@@ -52,7 +52,7 @@ export interface ToolDef<I = Record<string, unknown>> {
   name: string;
   /**
    * What the tool does AND when to reach for it. Tool search ranks on this
-   * text, and the model decides from it alone whether a tool fits — so state
+   * text, and the model decides from it alone whether a tool fits - so state
    * the trigger condition, not just the capability.
    */
   description: string;
@@ -69,7 +69,7 @@ export interface ToolDef<I = Record<string, unknown>> {
   handler: (input: I, ctx: ToolContext) => Promise<unknown>;
 }
 
-/** Access shape from hud_users — same one HUDLayout already threads through. */
+/** Access shape from hud_users - same one HUDLayout already threads through. */
 export interface AgentAccess {
   role: "admin" | "member";
   allowedViews: ViewMode[];
@@ -102,7 +102,7 @@ const VALID_RISKS: ToolRisk[] = ["read", "write", "destructive"];
  * Structural checks that TypeScript can't make.
  *
  * These are authoring mistakes, not runtime conditions, so they throw at
- * import time — a tool with a bad `view` would otherwise be silently
+ * import time - a tool with a bad `view` would otherwise be silently
  * unreachable for every non-admin, and nobody would notice until someone
  * asked why the agent "doesn't know how to" do something.
  */
@@ -133,7 +133,7 @@ function validate(def: ToolDef): void {
 }
 
 /**
- * Register a group of tools. Throws on duplicate names — two tools answering
+ * Register a group of tools. Throws on duplicate names - two tools answering
  * to one name would make dispatch depend on module import order.
  */
 export function register(defs: ToolDef[]): void {
@@ -167,7 +167,7 @@ export function canUseTool(access: AgentAccess, def: ToolDef): boolean {
   if (access.role === "admin") return true;
   if (def.view === null) return true;
   if (!access.allowedViews.includes(def.view)) return false;
-  // A write/destructive tool needs edit rights on its view, not just access —
+  // A write/destructive tool needs edit rights on its view, not just access -
   // otherwise a view-only member could mutate through the agent what the UI and
   // the write-gated routes won't let them touch directly.
   if (def.risk !== "read" && !access.editableViews.includes(def.view)) return false;
@@ -185,7 +185,7 @@ export function toolsFor(access: AgentAccess): ToolDef[] {
 
 export interface ToolSurfaceOptions {
   /**
-   * Restrict to the tools belonging to these tabs — how an orchestrator
+   * Restrict to the tools belonging to these tabs - how an orchestrator
    * persona narrows to its own domain without maintaining a list of tool
    * names that drifts every time a tool is added.
    *
@@ -216,7 +216,7 @@ export const TOOL_SEARCH_THRESHOLD = 20;
  * predates them. The API accepts both (verified against claude-sonnet-4-6);
  * only the TypeScript types lag. Drop these once the SDK is upgraded.
  *
- * Nothing here reaches the SDK at runtime anyway — the routes call
+ * Nothing here reaches the SDK at runtime anyway - the routes call
  * /v1/messages with raw fetch and import the SDK purely for types.
  */
 type DeferredTool = Anthropic.Tool & { defer_loading?: boolean };
@@ -238,7 +238,7 @@ export function toolSurfaceFor(
   let defs = toolsFor(access);
 
   // Scope before permission filtering has already happened above, so a persona
-  // can never widen a user's reach — it only ever narrows it further.
+  // can never widen a user's reach - it only ever narrows it further.
   if (only || views) {
     const wantedNames = new Set(only ?? []);
     const wantedViews = new Set<ViewMode | null>(views ?? []);
@@ -247,7 +247,7 @@ export function toolSurfaceFor(
     );
   }
 
-  // Sort by name so the rendered prefix is byte-stable across requests —
+  // Sort by name so the rendered prefix is byte-stable across requests -
   // Map iteration order would otherwise follow import order and silently
   // invalidate the prompt cache on an unrelated refactor.
   defs.sort((a, b) => a.name.localeCompare(b.name));

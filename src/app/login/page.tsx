@@ -1,5 +1,5 @@
 /**
- * Login page — Google sign-in, gated by the optional allowed domain + the
+ * Login page - Google sign-in, gated by the optional allowed domain + the
  * hud_users allowlist.
  */
 

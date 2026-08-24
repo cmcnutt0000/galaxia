@@ -3,7 +3,7 @@
 import { Fragment } from "react";
 import type { TaskLink } from "@/types/pm";
 
-/** Clean display label for a link — its fetched title, else the hostname. */
+/** Clean display label for a link - its fetched title, else the hostname. */
 export function linkLabel(link: TaskLink): string {
   if (link.title) return link.title;
   try {

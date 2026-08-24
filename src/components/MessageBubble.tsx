@@ -13,7 +13,7 @@ function avatarUrl(seed: string, size = 32): string {
 interface MessageBubbleProps {
   message: ChatMessage;
   onNavigate?: (view: ViewMode) => void;
-  /** Persona ID for assistant avatar — uses DiceBear thumb */
+  /** Persona ID for assistant avatar - uses DiceBear thumb */
   personaId?: string;
 }
 
@@ -96,7 +96,7 @@ export default function MessageBubble({ message, onNavigate, personaId }: Messag
         </div>
       )}
 
-      {/* Tool calls — shown as compact inline pills between text segments */}
+      {/* Tool calls - shown as compact inline pills between text segments */}
       {!isUser && hasTools && (
         <div className="flex items-center gap-2 pl-10">
           <div className="flex flex-wrap gap-1">

@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * DateInput — wraps a native date input so clicking anywhere opens the picker.
+ * DateInput - wraps a native date input so clicking anywhere opens the picker.
  * Drop-in replacement for <input type="date" />.
  */
 const DateInput = React.forwardRef<

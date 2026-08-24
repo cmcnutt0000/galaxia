@@ -3,7 +3,7 @@
  *
  * ─── basis of accounting ───────────────────────────────────────────────────
  * the spreadsheet is a cash book. it records money moving in and out of bank
- * accounts and nothing else — no receivables, payables, prepaid expenses,
+ * accounts and nothing else - no receivables, payables, prepaid expenses,
  * fixed assets, or depreciation. everything below is therefore the **cash
  * basis**, and every document says so in its header. these are management
  * reports and audit-prep schedules; they are not GAAP financial statements and
@@ -29,7 +29,7 @@ import { programFnMap, type ProgramConfig } from "./programs";
 import { naturalLineLabel, naturalLineFromCode, sheetFunction, NATURAL_LINES } from "./classify";
 
 // ---------------------------------------------------------------------------
-// document model — the renderer knows only this shape
+// document model - the renderer knows only this shape
 // ---------------------------------------------------------------------------
 
 export type RowKind = "normal" | "subtotal" | "total" | "section" | "spacer";
@@ -87,7 +87,7 @@ export interface Derived {
   closingBalance: number | null;
   /**
    * spend by org line (Ledger column D), each split across the grant buckets.
-   * `program: null` is the unassigned remainder — 2025 rows, which have no such
+   * `program: null` is the unassigned remainder - 2025 rows, which have no such
    * column, and any 2026 row whose D is blank. it is reported, never spread.
    */
   expenseByProgram: ProgramRow[];
@@ -108,14 +108,14 @@ export interface ProgramRow {
 }
 
 export interface ReviewCoverage {
-  /** rows the layout can answer for — expense rows on a Ledger-based book. */
+  /** rows the layout can answer for - expense rows on a Ledger-based book. */
   applicable: number;
   applicableAmount: number;
   a: number;
   aAmount: number;
   b: number;
   bAmount: number;
-  /** signed off by both — the only state that counts as reviewed. */
+  /** signed off by both - the only state that counts as reviewed. */
   both: number;
   bothAmount: number;
 }
@@ -327,7 +327,7 @@ export interface BuildContext {
   reviewers: { a: string; b: string };
 }
 
-/** `[current, prior]` or `[current]` — every statement uses the same shape. */
+/** `[current, prior]` or `[current]` - every statement uses the same shape. */
 function cols(ctx: BuildContext, suffix = ""): string[] {
   const c = `${ctx.current.year}${suffix}`;
   return ctx.prior ? [c, `${ctx.prior.year}${suffix}`] : [c];
@@ -1187,7 +1187,7 @@ function pct(part: number, whole: number): number {
 //
 // every statement above answers one fixed question, because a printed document
 // has to. "Technology across every program" is a different fixed question, and
-// so is the next one — hardcoding each is how you end up with
+// so is the next one - hardcoding each is how you end up with
 // twenty tables and still not the cross somebody wants.
 //
 // so the year's expenses also ship as a flat fact table, one row per expense

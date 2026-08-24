@@ -1,5 +1,5 @@
 /**
- * Registry assembly — the one place that knows every tool the agent has.
+ * Registry assembly - the one place that knows every tool the agent has.
  *
  * Import this module (not `./registry`) from routes: importing it is what
  * populates the registry, and a route that pulled from `./registry` directly
@@ -28,7 +28,7 @@ let registered = false;
 
 /**
  * Idempotent because Next.js re-evaluates modules across route bundles and
- * `register()` throws on duplicate names — without this guard the second
+ * `register()` throws on duplicate names - without this guard the second
  * bundle to import would crash on every tool at once.
  */
 function ensureRegistered(): void {

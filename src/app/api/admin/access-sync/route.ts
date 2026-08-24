@@ -1,19 +1,19 @@
 /**
  * Sync the Galaxia allowlist from the access Google Sheet.
  *
- * GET  /api/admin/access-sync   — preview the diff (admin). Nothing is changed.
- * POST /api/admin/access-sync   — apply the diff (admin "Apply" button, or the
+ * GET  /api/admin/access-sync   - preview the diff (admin). Nothing is changed.
+ * POST /api/admin/access-sync   - apply the diff (admin "Apply" button, or the
  *                                 daily Vercel Cron).
  *
  * Auth mirrors the backup route: Vercel Cron's `Authorization: Bearer
  * <CRON_SECRET>`, an `x-cron-secret: <ACCESS_SYNC_CRON_SECRET>` header, or a
- * signed-in Galaxia admin. The preview (GET) is admin-only — it reads the whole
- * allowlist — so a leaked cron secret can trigger a sync but never read the
+ * signed-in Galaxia admin. The preview (GET) is admin-only - it reads the whole
+ * allowlist - so a leaked cron secret can trigger a sync but never read the
  * roster back.
  *
  * The cron path applies automatically (that is what makes revocation "auto"),
  * but a mass-revoke circuit breaker refuses a run that would remove an
- * implausible share of the members — the usual signature of a sheet that was
+ * implausible share of the members - the usual signature of a sheet that was
  * emptied, re-shared, or broken. An admin who has just eyeballed the preview can
  * still apply a large change by clicking Apply.
  */
@@ -96,7 +96,7 @@ export async function GET(req: NextRequest) {
 /**
  * Refuse an automatic run that would delete more than half the members (and at
  * least 4), the fingerprint of a sheet that lost its data rather than a genuine
- * off-boarding. Manual applies skip this — the admin saw the preview.
+ * off-boarding. Manual applies skip this - the admin saw the preview.
  */
 function trippedMassRevoke(diff: AccessDiff): boolean {
   const threshold = Math.max(4, Math.ceil(diff.memberCount * 0.5));

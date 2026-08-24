@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * useYjsText — syncs a Y.Text field with React state using y-websocket.
+ * useYjsText - syncs a Y.Text field with React state using y-websocket.
  *
  * Uses the official WebsocketProvider for proper sync + awareness protocol.
  */

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Content Calendar — one year of a project's dated work, one row per stream.
+ * Content Calendar - one year of a project's dated work, one row per stream.
  *
  * Rows are the project's user-defined streams (e.g. Instagram / Newsletter /
  * Blog), the year is a plain calendar year, and terms are four even quarters.

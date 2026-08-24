@@ -59,7 +59,7 @@ interface HUDLayoutProps {
     email?: string | null;
     image?: string | null;
   };
-  /** Per-user access from hud_users — controls which views render at all. */
+  /** Per-user access from hud_users - controls which views render at all. */
   access: {
     role: "admin" | "member";
     allowedViews: ViewMode[];
@@ -71,7 +71,7 @@ interface HUDLayoutProps {
 import type { ViewMode } from "@/types/views";
 import { AccessProvider } from "@/lib/access-context";
 
-// Single source of truth for the navigable views — used by both the desktop
+// Single source of truth for the navigable views - used by both the desktop
 // left sidebar and the mobile top-bar selector overlay.
 const NAV_ITEMS: { id: ViewMode; icon: typeof LayoutDashboard; label: string; desc: string }[] = [
   { id: "dashboard", icon: LayoutDashboard, label: "Dashboard", desc: "Widgets & overview" },
@@ -110,7 +110,7 @@ function viewLabel(mode: ViewMode): string {
 
 export default function HUDLayout({ user, access }: HUDLayoutProps) {
   const org = readOrgConfig();
-  // No view is implicit (not even Dashboard) — land on the first view this
+  // No view is implicit (not even Dashboard) - land on the first view this
   // user has access to, in sidebar order. Admins land on Dashboard.
   const [viewMode, setViewModeState] = useState<ViewMode>(() => {
     if (access.role === "admin") return "dashboard";
@@ -139,7 +139,7 @@ export default function HUDLayout({ user, access }: HUDLayoutProps) {
         const row = members.find((m) => m.email.toLowerCase() === email.toLowerCase());
         if (row) setMe(row);
       })
-      // The header is not worth an error state — the default avatar stands in.
+      // The header is not worth an error state - the default avatar stands in.
       .catch(() => {});
     return () => {
       cancelled = true;
@@ -188,7 +188,7 @@ export default function HUDLayout({ user, access }: HUDLayoutProps) {
 
   const setViewMode = useCallback((mode: ViewMode) => {
     if (!canView(mode)) return;
-    // A CRM/Contacts form has unsaved input — switching views would silently
+    // A CRM/Contacts form has unsaved input - switching views would silently
     // discard it.
     if (hasUnsavedChanges() && !confirmDiscardUnsaved()) return;
     setViewModeState(mode);
@@ -211,7 +211,7 @@ export default function HUDLayout({ user, access }: HUDLayoutProps) {
         const data = await res.json();
         if (!cancelled && Array.isArray(data)) setReviewCount(data.length);
       } catch {
-        // ignore — the dot just won't show
+        // ignore - the dot just won't show
       }
     };
     check();
@@ -280,7 +280,7 @@ export default function HUDLayout({ user, access }: HUDLayoutProps) {
       info: { title: string; files?: { path: string; action: string }[] },
       currentMessages: ChatMessage[]
     ) => {
-      // Save messages synchronously before switching views —
+      // Save messages synchronously before switching views -
       // this ensures the conversation exists and has the latest messages
       // so StagingView's Chat component can pick them up.
       saveMessages(currentMessages);
@@ -491,7 +491,7 @@ export default function HUDLayout({ user, access }: HUDLayoutProps) {
             await store.setMemberAvatar(choice);
             // The header reads its own row and everything else reads the
             // shared member map, so both are refreshed here. Other people's
-            // open tabs pick it up on their next read of the member list —
+            // open tabs pick it up on their next read of the member list -
             // a face is not worth a socket of its own.
             setMeVersion((v) => v + 1);
             refreshMemberAvatars();
@@ -504,7 +504,7 @@ export default function HUDLayout({ user, access }: HUDLayoutProps) {
     </div>
   );
 
-  // Approved user with zero tabs granted — nothing to show yet.
+  // Approved user with zero tabs granted - nothing to show yet.
   if (!isAdmin && navItems.length === 0) {
     return (
       <div className="flex h-dvh items-center justify-center bg-background p-6">
@@ -555,7 +555,7 @@ export default function HUDLayout({ user, access }: HUDLayoutProps) {
   if (viewMode === "receipts") return viewShell(gated("receipts", <ReceiptsView />));
   if (viewMode === "admin") return viewShell(<AdminView selfEmail={user.email || ""} />);
 
-  // Staging has its own internal chat — no sidebar chat
+  // Staging has its own internal chat - no sidebar chat
   if (viewMode === "staging") {
     return viewShell(
       gated(

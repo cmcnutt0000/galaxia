@@ -2,7 +2,7 @@
  * GET /api/financials/render
  *
  * The printable document itself. `format=html` (default) returns a standalone
- * page with a print button — open it in a tab and use the browser's own dialog,
+ * page with a print button - open it in a tab and use the browser's own dialog,
  * which is the most reliable route to a PDF. `format=pdf` renders the same HTML
  * through headless Chromium and returns the file.
  *

@@ -1,13 +1,13 @@
 /**
- * Discord notifications — server-side only.
+ * Discord notifications - server-side only.
  *
  * Posts to incoming webhooks for task completions (Gantt/PM board, My Tasks)
  * and website PR events (Staging tab "Send for Review"). Separate from the
  * Feed → Zotero challenge bot in discord.ts (which uses a bot token); these
  * only need webhook URLs with no bot permissions.
  *
- * Env: DISCORD_TASK_WEBHOOK_URL — task completions
- *      DISCORD_PR_WEBHOOK_URL   — PR submitted/merged
+ * Env: DISCORD_TASK_WEBHOOK_URL - task completions
+ *      DISCORD_PR_WEBHOOK_URL   - PR submitted/merged
  * Both are optional; each notifier no-ops when its webhook URL isn't set.
  */
 
@@ -18,7 +18,7 @@ const USER_AGENT = "DiscordBot (Galaxia, 1.0)";
 // U+2705 WHITE HEAVY CHECK MARK. Built from its codepoint so the source stays
 // pure ASCII and the bytes can't be corrupted by an editor/tool re-encoding.
 const CHECK = String.fromCodePoint(0x2705);
-// U+1F4EC OPEN MAILBOX WITH RAISED FLAG — new PR submitted.
+// U+1F4EC OPEN MAILBOX WITH RAISED FLAG - new PR submitted.
 const MAILBOX = String.fromCodePoint(0x1f4ec);
 
 function prWebhookUrl(): string {
@@ -29,7 +29,7 @@ export function isNotifyConfigured(): boolean {
   return Boolean(process.env.DISCORD_TASK_WEBHOOK_URL);
 }
 
-/** "Ada" / "Ada & Bo" / "Ada, Bo & Cy" — null if no names. */
+/** "Ada" / "Ada & Bo" / "Ada, Bo & Cy" - null if no names. */
 function joinNames(names: string[]): string | null {
   const clean = names.map((n) => n.trim()).filter(Boolean);
   if (clean.length === 0) return null;
@@ -76,7 +76,7 @@ export async function notifyTaskCompletion(
 
 /**
  * Announce a PR submitted from the website (Staging → "Send for Review"),
- * e.g. an embed titled "#42 — Update homepage hero" with who submitted it.
+ * e.g. an embed titled "#42 - Update homepage hero" with who submitted it.
  * Non-fatal: logs and returns on any failure so it never blocks PR creation.
  * (Merge/"live" announcements come from the discord-pr-notify GitHub Action,
  * which sees every merge regardless of where it happened.)

@@ -1,5 +1,5 @@
 /**
- * AI spending audit — flags oddities in indirect and general fund expenses.
+ * AI spending audit - flags oddities in indirect and general fund expenses.
  *
  * POST /api/budget/audit
  * Body: { transactions }

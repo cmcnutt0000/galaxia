@@ -1,5 +1,5 @@
 /**
- * Preview server client — calls the remote preview server API on the droplet.
+ * Preview server client - calls the remote preview server API on the droplet.
  *
  * This replaces direct filesystem access (local-site.ts) for production use.
  * The preview server manages:
@@ -119,7 +119,7 @@ export async function approveSession(
   pr_url: string;
   branch: string;
   merged: boolean;
-  /** Staged deletes dropped from the PR — the file wasn't on the base branch. */
+  /** Staged deletes dropped from the PR - the file wasn't on the base branch. */
   skipped: string[];
   message: string;
 }> {

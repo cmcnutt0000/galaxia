@@ -1,5 +1,5 @@
 /**
- * Preview proxy — fetches pages from the Astro dev server on the droplet
+ * Preview proxy - fetches pages from the Astro dev server on the droplet
  * and returns them. This solves the mixed content (HTTPS Galaxia → HTTP preview).
  *
  * Astro 5.x + Vite inline CSS as <style data-vite-dev-id="..."> tags in HTML,
@@ -141,7 +141,7 @@ export async function GET(
 
       // Only inline LOCAL stylesheet links (from the dev server).
       // External CDN links (Google Fonts, Fontshare, unpkg, etc.) must be
-      // left as-is — the browser loads them directly over HTTPS.
+      // left as-is - the browser loads them directly over HTTPS.
       const localLinks = linkTags.filter(({ href }) => !href.startsWith("http"));
 
       const linkResults = await Promise.all(
@@ -156,7 +156,7 @@ export async function GET(
         if (css) {
           html = html.replace(fullTag, `<style>${css}</style>`);
         }
-        // Keep the link tag if fetch failed — browser might still load it via proxy
+        // Keep the link tag if fetch failed - browser might still load it via proxy
       }
 
       // 2. Inline Vite CSS module script tags (all patterns)

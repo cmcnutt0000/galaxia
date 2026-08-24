@@ -61,7 +61,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Heading fonts — all OFL, loaded via next/font (self-hosted, no external CDN).
+// Heading fonts - all OFL, loaded via next/font (self-hosted, no external CDN).
 // Space Grotesk is the default (preloaded); the others are offered in Admin →
 // Appearance with preload off, so unused choices only cost a @font-face rule
 // and are fetched when actually selected. Keep in sync with HEADING_FONTS in
@@ -123,7 +123,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * flash of wrong theme.
  *
  * This must always set a class. The stylesheet no longer carries a
- * prefers-color-scheme fallback — Tailwind's `dark:` variant is class-only, so
+ * prefers-color-scheme fallback - Tailwind's `dark:` variant is class-only, so
  * a media-query fallback would flip the CSS variables to dark while leaving
  * every `dark:` utility on its light value.
  */

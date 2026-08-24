@@ -4,7 +4,7 @@
  *
  * Server-only. The matching strategy: pass each receipt image plus the year's
  * expense rows to Sonnet, which extracts {vendor, amount, date} and picks the
- * best-matching row — disambiguating same-amount rows (e.g. subscriptions) by
+ * best-matching row - disambiguating same-amount rows (e.g. subscriptions) by
  * date and vendor context, and flagging rows that already have a receipt.
  */
 
@@ -192,7 +192,7 @@ export async function getExpenseRows(year: number | string): Promise<ExpenseRow[
     MONTH_NAMES.some((m) => n.toLowerCase() === m.toLowerCase())
   );
 
-  // One batchGet for every month tab instead of a read per tab — a per-tab loop
+  // One batchGet for every month tab instead of a read per tab - a per-tab loop
   // trips the Sheets "read requests per minute per user" quota (HTTP 429).
   const valuesByTab = await readTabsByName(sheetId, monthlySheets, "A:G");
 
@@ -242,7 +242,7 @@ export async function getMissingExpenseRows(
 }
 
 // ---------------------------------------------------------------------------
-// Internal controls — per-reviewer sign-off on receipts
+// Internal controls - per-reviewer sign-off on receipts
 // ---------------------------------------------------------------------------
 //
 // Each reviewer owns a 3-column block: "Authorized Use" (checkbox), "Receipt"
@@ -295,7 +295,7 @@ export interface ICRow {
 /**
  * Receipts (receipt column populated) in a year that the given reviewer hasn't signed
  * off yet (their Date column is empty). Receipt URLs are resolved from any link
- * type — including Drive/Docs smart-chips, not just =HYPERLINK formulas.
+ * type - including Drive/Docs smart-chips, not just =HYPERLINK formulas.
  */
 export async function getInternalControlRows(
   year: number | string,
@@ -433,7 +433,7 @@ export async function reviewInternalControl(opts: {
     return;
   }
 
-  // reject — append reason to Notes (preserving anything already there)
+  // reject - append reason to Notes (preserving anything already there)
   const nCol = notesCol(opts.sheet);
   const reason = (opts.reason || "").trim() || "no reason given";
   const existing = String(
@@ -569,7 +569,7 @@ export async function verifyReceiptEmail(
 // ---------------------------------------------------------------------------
 //
 // Gusto (payroll) debits each contractor individually and around the same time,
-// but sends ONE email listing every line — there's no per-payment email and no
+// but sends ONE email listing every line - there's no per-payment email and no
 // single "total" email. The amount-based Gmail search therefore misses them, so
 // we read the one email, extract each person's payment line, and match each to
 // its budget row by amount + the contractor's name in the row description.
@@ -683,7 +683,7 @@ function normName(s: string): string {
 /**
  * Match Gusto line items to missing budget rows by cent-exact amount. Each row
  * is used at most once. A contractor-name overlap with the row description is
- * the strongest signal when the bank happens to carry the name — but the bank
+ * the strongest signal when the bank happens to carry the name - but the bank
  * descriptor is usually just "GUSTO …" with no name, and a payroll run repeats
  * amounts (identical stipends), so same-amount rows whose description says
  * Gusto are interchangeable: they assign in row order rather than being
@@ -728,7 +728,7 @@ export function matchGustoLinesToRows(
           a.r.row - b.r.row
       );
     const best = scored[0];
-    if (sameAmount.length > 1 && best.overlap === 0 && !best.gusto) continue; // ambiguous — leave for manual
+    if (sameAmount.length > 1 && best.overlap === 0 && !best.gusto) continue; // ambiguous - leave for manual
     used.add(`${best.r.sheet}:${best.r.row}`);
     out.push({ line, row: best.r });
   }
@@ -966,7 +966,7 @@ export async function writeReceiptLink(
 /**
  * The single point where a receipt becomes permanent: upload to Blob (unless an
  * identical file is already on file), write the HYPERLINK into the receipt column, and
- * record an approved receipt. Called only on approval — nothing is persisted
+ * record an approved receipt. Called only on approval - nothing is persisted
  * before this. Returns { needsForce } if the row already has a receipt.
  */
 export interface CommitOpts {

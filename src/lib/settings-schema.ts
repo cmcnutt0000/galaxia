@@ -1,13 +1,13 @@
 /**
- * Integration settings schema — the single list of configurable keys.
+ * Integration settings schema - the single list of configurable keys.
  *
  * Client-safe: metadata only, never values. Both the Admin → Integrations UI
  * and the server-side settings store import this so they can't drift. A key
  * here is stored in the `app_settings` table and, once set, overrides the
  * matching environment variable at runtime (see `settings-store.ts` + `env.ts`).
  *
- * Bootstrap variables that must exist BEFORE the database/auth do — TURSO_*,
- * GOOGLE_CLIENT_ID/SECRET, NEXTAUTH_* — are deliberately NOT here; they stay
+ * Bootstrap variables that must exist BEFORE the database/auth do - TURSO_*,
+ * GOOGLE_CLIENT_ID/SECRET, NEXTAUTH_* - are deliberately NOT here; they stay
  * environment-only. Per-year budget sheet ids (GOOGLE_SHEETS_BUDGET_ID_<year>)
  * also stay env-only for now (dynamic keys).
  */
@@ -27,7 +27,7 @@ export interface SettingDef {
   key: string;
   label: string;
   group: SettingGroup;
-  /** Secret values are never returned to the client — the UI shows only whether one is set. */
+  /** Secret values are never returned to the client - the UI shows only whether one is set. */
   secret: boolean;
   placeholder?: string;
   help?: string;
@@ -164,7 +164,7 @@ export const SETTING_DEFS: SettingDef[] = [
     label: "Budget spreadsheet ID",
     group: "Google & Finance",
     secret: false,
-    help: "The long id from the sheet URL. Powers the Budget and Paperwork tabs. You don't need to structure it yourself: link a blank sheet, then click Generate template on the Budget tab to create the starter Ledger.",
+    help: "The long id from the sheet URL. Powers the Budget and Paperwork tabs. Link a blank sheet, then click Generate template on the Budget tab to create the starter Ledger.",
   },
   {
     key: "GOOGLE_DRIVE_RECEIPTS_FOLDER_ID",
@@ -251,7 +251,7 @@ export const SETTING_DEFS: SettingDef[] = [
     label: "Access sheet ID",
     group: "Access",
     secret: false,
-    help: "The sheet that lists who can open each tab. This is a separate spreadsheet from the budget one. You don't need to structure it yourself: link a blank sheet, then use Admin → Users → Sync from Google Sheet to generate the template tabs.",
+    help: "The sheet that lists who can open each tab (a separate spreadsheet from the budget one). Link a blank sheet, then use Admin → Users → Sync from Google Sheet to generate the template tabs.",
   },
 ];
 

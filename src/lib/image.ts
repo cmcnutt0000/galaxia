@@ -6,7 +6,7 @@
  * `fitImageForVision` downscales an oversized image to Anthropic's recommended
  * long-edge cap and re-encodes it as JPEG so it always fits.
  *
- * This is only ever applied to the bytes SENT to the model — the original file
+ * This is only ever applied to the bytes SENT to the model - the original file
  * is what gets stored on approval, so receipts keep their full resolution. The
  * Drive scanner caches extraction results per file, so a given image is only
  * ever downscaled once (and never again unless it changes in Drive).
@@ -18,7 +18,7 @@
 import sharp from "sharp";
 
 // Anthropic downsizes anything past ~1568px on the long edge anyway, so there's
-// no benefit to sending larger — this both fits the limit and cuts tokens/cost.
+// no benefit to sending larger - this both fits the limit and cuts tokens/cost.
 const MAX_EDGE = 1568;
 // Re-encode even non-oversized images once they're this big, to stay well under
 // the per-image payload limit (e.g. a 1200px-wide but 5MB PNG screenshot).

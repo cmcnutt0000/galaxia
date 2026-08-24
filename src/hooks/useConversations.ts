@@ -40,7 +40,7 @@ function saveConversations(conversations: Conversation[]) {
       .slice(0, MAX_CONVERSATIONS);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
   } catch {
-    // localStorage might be full — silently fail
+    // localStorage might be full - silently fail
   }
 }
 

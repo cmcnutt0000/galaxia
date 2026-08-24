@@ -115,7 +115,7 @@ Columns C–F are ignored (put whatever you like, "available balance", etc.). Ad
 
 1. **Create a blank sheet** and **share it with the service account** (`GOOGLE_SERVICE_ACCOUNT_EMAIL`) as Editor (Receipts writes receipt links back to it, and the generator writes the template into it).
 2. **Paste the sheet id into Admin → Appearance & integrations** as `GOOGLE_SHEETS_BUDGET_ID` (the long string in the sheet URL: `docs.google.com/spreadsheets/d/<THIS>/edit`). For prior-year comparative columns, add `GOOGLE_SHEETS_BUDGET_ID_<year>` per year (these stay environment variables).
-3. **Generate the layout:** on the **Budget** tab, an admin clicks **Generate template** (shown until the sheet has data) to create the `Ledger` tab with the layout below and example rows. Or build it by hand from the [importable starter](#importable-starter-ledger-tab). Add a `BSA_Balances` tab (and the optional tabs) yourself if you want bank balances and projections.
+3. **Generate the layout:** on the **Budget** tab, an admin clicks **Generate template** (shown until the sheet has data) to create the `Ledger` tab with the layout below and example rows. Use the generator rather than building the layout by hand; the rest of this doc is the reference for what it creates. Add a `BSA_Balances` tab (and the optional tabs) if you want bank balances and projections.
 4. **Configure your programs** in Paperwork → Classify, add each program and pick its 990 function, and set the two **reviewer names** there.
 5. Fill in the org profile (name, EIN, address) in the same panel; it prints on every statement header.
 

@@ -1,9 +1,9 @@
 /**
- * Dev server management API — proxies to the preview server on the droplet.
+ * Dev server management API - proxies to the preview server on the droplet.
  *
- * GET  /api/dev-server         — status check
- * POST /api/dev-server?action=start  — start the Astro dev server
- * POST /api/dev-server?action=stop   — stop the Astro dev server
+ * GET  /api/dev-server         - status check
+ * POST /api/dev-server?action=start  - start the Astro dev server
+ * POST /api/dev-server?action=stop   - stop the Astro dev server
  */
 
 import { NextResponse } from "next/server";

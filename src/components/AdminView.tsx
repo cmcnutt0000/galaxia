@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Admin tab — manage who can sign in to Galaxia and which tabs they see.
+ * Admin tab - manage who can sign in to Galaxia and which tabs they see.
  *
  * Backed by /api/admin/users (admin-only). Sign-in is allowlist-based: an
  * an allowed-domain account can only log in once it has a row
@@ -408,7 +408,7 @@ export default function AdminView({ selfEmail }: { selfEmail: string }) {
           </div>
         )}
 
-        {/* Integrations — API keys and service config */}
+        {/* Integrations - API keys and service config */}
         <IntegrationsSettings />
       </div>
     </div>

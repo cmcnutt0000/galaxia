@@ -3,7 +3,7 @@
  *
  * GET  /api/financials/classifications?year=2026
  *      Each Form 990 line in the year with its amount, the functions it lands
- *      in, and any rows the ledger can't classify. Derived, not stored — the
+ *      in, and any rows the ledger can't classify. Derived, not stored - the
  *      sheet's own columns decide both the natural line and the function, so
  *      there is nothing here to edit.
  * POST /api/financials/classifications   body: { org: {...} }
@@ -63,8 +63,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ org });
   }
 
-  // The program taxonomy — which programs the book records and how each maps to
-  // a 990 functional column — IS stored here. (The per-row natural line and
+  // The program taxonomy - which programs the book records and how each maps to
+  // a 990 functional column - IS stored here. (The per-row natural line and
   // fund still come from the ledger's own columns and aren't editable.)
   if (Array.isArray(body.programs)) {
     const programs = await savePrograms(body.programs as ProgramConfig[]);

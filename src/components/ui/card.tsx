@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils"
 
 /*
  * `default` is the flat container used for the bulk of the dashboard.
- * `raised` and `interactive` carry the site's signature — 2px near-black
- * border plus a hard offset shadow — and are meant for things that read as
+ * `raised` and `interactive` carry the site's signature - 2px near-black
+ * border plus a hard offset shadow - and are meant for things that read as
  * objects: dashboard widgets, feature cards, modals. `interactive` adds the
  * press effect, so use it only where the whole card is clickable.
  */

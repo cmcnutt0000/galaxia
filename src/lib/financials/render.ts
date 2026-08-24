@@ -3,7 +3,7 @@
  *
  * The output is a standalone page: no external stylesheets, fonts, or scripts,
  * so it prints identically from the browser's own dialog and from headless
- * Chromium. Screen and print styles are the same on purpose — what you preview
+ * Chromium. Screen and print styles are the same on purpose - what you preview
  * in the tab is what lands in the PDF.
  *
  * Deliberately plain. These pages go to an accountant and a board, and Galaxia's
@@ -24,7 +24,7 @@ export function escapeHtml(s: string): string {
 
 /**
  * Accounting-style currency: parentheses for negatives, em dash for zero.
- * Zeros as "—" is the convention on a printed statement; a page of "$0.00"
+ * Zeros as "-" is the convention on a printed statement; a page of "$0.00"
  * reads as noise and hides the numbers that matter.
  */
 function money(n: number): string {
@@ -51,7 +51,7 @@ function renderRow(row: StatementRow, table: StatementTable): string {
   const label =
     escapeHtml(row.label) + (row.marker ? `<sup>${escapeHtml(row.marker)}</sup>` : "");
 
-  // Section headers span the table — they label what follows, they don't hold data.
+  // Section headers span the table - they label what follows, they don't hold data.
   if (row.kind === "section" && row.values.length === 0) {
     return `<tr class="${cls}"><td colspan="${table.columns.length + 1}">${label}</td></tr>`;
   }

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * useDebouncedCallback — debounce a callback and expose `trigger`, `flush`, `cancel`.
+ * useDebouncedCallback - debounce a callback and expose `trigger`, `flush`, `cancel`.
  * The latest `fn` and latest arguments are always used, so it's safe to pass an inline
  * closure that captures changing state.
  *

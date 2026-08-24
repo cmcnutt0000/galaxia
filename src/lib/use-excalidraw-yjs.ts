@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * useExcalidrawYjs — real-time collaborative sync for an Excalidraw canvas over
+ * useExcalidrawYjs - real-time collaborative sync for an Excalidraw canvas over
  * the shared y-websocket server (same infra as Notes/Wiki/presence).
  *
- * Model: one Yjs room per board (`whiteboard-<id>`) holding two maps —
+ * Model: one Yjs room per board (`whiteboard-<id>`) holding two maps -
  *   • "elements" : element.id → OrderedExcalidrawElement
  *   • "files"    : fileId     → BinaryFileData   (embedded images)
  *

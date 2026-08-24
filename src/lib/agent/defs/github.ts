@@ -1,5 +1,5 @@
 /**
- * Pull requests — the Review tab.
+ * Pull requests - the Review tab.
  *
  * Reads are cheap; the merge is the one call in this module that reaches
  * production, so it carries `destructive` risk and pauses for approval.

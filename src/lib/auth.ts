@@ -35,7 +35,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         },
       },
     }),
-    // Local development bypass only — never present in a production build.
+    // Local development bypass only - never present in a production build.
     ...(DEV_AUTH_BYPASS
       ? [
           Credentials({
@@ -72,7 +72,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         .filter(Boolean);
       if (emergency.includes(email.toLowerCase())) {
         // Make sure this account has an admin row so it can actually manage the
-        // allowlist. Best-effort — a DB outage must not block the escape hatch.
+        // allowlist. Best-effort - a DB outage must not block the escape hatch.
         try {
           await ensureAdminUser(email, profile?.name ?? undefined);
         } catch (err) {
@@ -87,7 +87,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         return false;
       }
 
-      // Domain isn't enough — the email must be in the hud_users allowlist. On a
+      // Domain isn't enough - the email must be in the hud_users allowlist. On a
       // fresh install the first domain-valid sign-in bootstraps itself as admin.
       try {
         const hudUser = await getOrBootstrapUser(email, profile?.name ?? undefined);

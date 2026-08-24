@@ -8,7 +8,7 @@
  * sheet starts as a faithful mirror of live access and shows the format by
  * example.
  *
- * Only MISSING tabs are created and seeded — an existing tab is never
+ * Only MISSING tabs are created and seeded - an existing tab is never
  * overwritten, so re-running this to pick up a new Galaxia section is safe and
  * won't clobber a team's edits.
  */

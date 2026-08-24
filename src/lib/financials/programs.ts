@@ -1,5 +1,5 @@
 /**
- * program taxonomy — the configurable list of programs a book records, and how
+ * program taxonomy - the configurable list of programs a book records, and how
  * each one maps to a Form 990 functional column.
  *
  * this replaces the old hardcoded program list so any org can name its own
@@ -8,7 +8,7 @@
  * (`fetchBudgetYear`) so the pure statement builders never touch the database.
  *
  * default is an empty list: until an org configures its programs, every row is
- * reported as unclassified rather than guessed — the statements already have a
+ * reported as unclassified rather than guessed - the statements already have a
  * valid unclassified path.
  *
  * stored in the `financial_settings` key/value table (same store as the org

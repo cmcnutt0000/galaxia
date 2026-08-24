@@ -85,8 +85,8 @@ export interface RunAgentTurnOptions {
 
 export interface AgentTurnResult {
   /**
-   * `complete` — the model finished.
-   * `awaiting_approval` — paused on a destructive call; re-invoke with the
+   * `complete` - the model finished.
+   * `awaiting_approval` - paused on a destructive call; re-invoke with the
    *   returned `messages` plus the user's decision.
    */
   status: "complete" | "awaiting_approval";
@@ -121,7 +121,7 @@ async function callClaude(
     system,
     messages,
   };
-  // An empty `tools` array is not the same as no tools — send the key only
+  // An empty `tools` array is not the same as no tools - send the key only
   // when there is something in it (the Suggestions persona has none).
   if (tools.length > 0) body.tools = tools;
 
@@ -153,7 +153,7 @@ const toolUsesIn = (content: string | ContentBlock[]): ContentBlock[] =>
 /**
  * When the history ends on an assistant turn whose tool calls were never
  * answered, that's a paused turn coming back for approval. Resume from those
- * calls instead of asking the model to speak again — re-prompting here would
+ * calls instead of asking the model to speak again - re-prompting here would
  * desync the tool_use / tool_result pairing the API requires.
  */
 function trailingUnfulfilled(messages: AgentMessage[]): ContentBlock[] | null {
@@ -165,7 +165,7 @@ function trailingUnfulfilled(messages: AgentMessage[]): ContentBlock[] | null {
 
 /**
  * Image reads come back as an `__imageResult` marker so the raw base64 never
- * rides the SSE wire to the browser — it goes to the model as a real image
+ * rides the SSE wire to the browser - it goes to the model as a real image
  * block instead.
  */
 function isImageResult(result: unknown): result is {
@@ -248,7 +248,7 @@ export async function runAgentTurn(
       if (toolUses.length === 0) {
         // `pause_turn` means the server hit its own iteration limit mid-turn
         // and wants the conversation sent back to resume. There's nothing for
-        // us to execute, but the turn is not finished — echo the assistant
+        // us to execute, but the turn is not finished - echo the assistant
         // content back and go round again. Treating this as "done" would cut
         // the answer off silently right after a tool search.
         if (lastStopReason === "pause_turn") {

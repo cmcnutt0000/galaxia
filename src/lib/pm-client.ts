@@ -1,5 +1,5 @@
 /**
- * PM client — browser-safe API wrapper.
+ * PM client - browser-safe API wrapper.
  *
  * Mirrors every function in pm-store.ts but uses fetch() calls
  * to /api/pm-data instead of direct database access.
@@ -52,7 +52,7 @@ export interface UserSettings {
   theme: string;
   /** JSON string of Record<tableId, Record<columnId, widthPx>>. */
   tableLayouts?: string;
-  /** JSON string of Record<viewId, unknown> — small per-view UI state. */
+  /** JSON string of Record<viewId, unknown> - small per-view UI state. */
   viewState?: string;
 }
 
@@ -66,8 +66,8 @@ const API_BASE = "/api/pm-data";
 // Stale-while-revalidate cache for GET reads.
 //
 // On revisit a GET returns its cached value instantly (so switching Galaxia tabs is
-// snappy instead of re-hitting Turso), then revalidates in the background and —
-// if the server data changed — notifies subscribers so the open view can refresh.
+// snappy instead of re-hitting Turso), then revalidates in the background and -
+// if the server data changed - notifies subscribers so the open view can refresh.
 // Any mutation (POST) clears the cache so the next read is fresh.
 // ---------------------------------------------------------------------------
 
@@ -80,7 +80,7 @@ export function onPmDataRevalidated(fn: () => void): () => void {
   return () => { revalidateListeners.delete(fn); };
 }
 
-/** Drop all cached reads — call before a refetch that must be fresh (e.g. a
+/** Drop all cached reads - call before a refetch that must be fresh (e.g. a
  *  remote real-time change), since another client's mutation can't clear this
  *  client's cache. */
 export function invalidatePmCache(): void {
@@ -135,7 +135,7 @@ async function fetchPost<T>(action: string, data?: Record<string, unknown>): Pro
     const body = await res.json().catch(() => ({ error: res.statusText }));
     throw new Error(body.error || `POST ${action} failed: ${res.status}`);
   }
-  // A mutation may have changed any read — drop the cache so reads refetch.
+  // A mutation may have changed any read - drop the cache so reads refetch.
   getCache.clear();
   return res.json();
 }
@@ -691,7 +691,7 @@ export async function saveUserSettings(
 }
 
 // ---------------------------------------------------------------------------
-// Seeding (no-op on client — happens server-side automatically)
+// Seeding (no-op on client - happens server-side automatically)
 // ---------------------------------------------------------------------------
 
 export async function seedDemoData(): Promise<void> {

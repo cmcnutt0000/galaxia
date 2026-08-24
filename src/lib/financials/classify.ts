@@ -14,8 +14,8 @@
  * the old `expense_classifications` rows are left in place but no longer read;
  * the sheet is the book of record and the book now answers the question.
  *
- * because column D varies *within* a 990 code — one code (e.g. technology) can
- * be charged to several programs in the same year — the function has to be
+ * because column D varies *within* a 990 code - one code (e.g. technology) can
+ * be charged to several programs in the same year - the function has to be
  * resolved per transaction, not per category. `allocateFunctional` walks
  * transactions for exactly that reason.
  *
@@ -40,13 +40,13 @@ export interface FunctionalSplit {
  *
  * codes are ours and are stored in the database, so they never change once
  * issued; the labels and line numbers come from the form itself. every line is
- * listed even where you will never use it — an incomplete list makes the gaps
+ * listed even where you will never use it - an incomplete list makes the gaps
  * look like a bug, and worse, invites mapping a cost onto a near-enough line
  * because the right one isn't offered. a preparer should be able to read a
  * number off this worksheet and type it onto the matching line of the return.
  *
  * lines 24a–24f are free-text rows the preparer names, so they collapse into a
- * single "24 — Other expenses" here. lines 25 (total) and 26 (joint costs) are
+ * single "24 - Other expenses" here. lines 25 (total) and 26 (joint costs) are
  * computed on the return, not classifications, so they are absent.
  */
 export const NATURAL_LINES: { code: string; label: string }[] = [
@@ -107,7 +107,7 @@ export function naturalLineFromCode(category: string): string | null {
 /**
  * which Part IX column a cost lands in, decided by the sheet alone.
  *
- * purpose decides function on a 990, not funding source — so this is *not*
+ * purpose decides function on a 990, not funding source - so this is *not*
  * "grant money is program". the rules, in order:
  *
  *   1. a fundraising natural line (990 11e) is fundraising whatever paid it.
@@ -116,12 +116,12 @@ export function naturalLineFromCode(category: string): string | null {
  *   3. otherwise the program's own configured function decides: each program is
  *      mapped to program services / management & general / fundraising in
  *      Admin → Financials → Classify (`programs.ts`). a program can understate
- *      itself — e.g. a catch-all "general" line that folds program delivery in
- *      with administration — but that is the org's classification to make, not
+ *      itself - e.g. a catch-all "general" line that folds program delivery in
+ *      with administration - but that is the org's classification to make, not
  *      this function's to guess.
  *
- * a row the sheet can't answer for — no program recorded, or a program not in
- * the configured list — comes back unclassified. it is reported on its own line
+ * a row the sheet can't answer for - no program recorded, or a program not in
+ * the configured list - comes back unclassified. it is reported on its own line
  * and never spread across the three columns.
  */
 export function sheetFunction(
@@ -141,7 +141,7 @@ export function sheetFunction(
 }
 
 // ---------------------------------------------------------------------------
-// organization profile — printed in every statement header
+// organization profile - printed in every statement header
 // ---------------------------------------------------------------------------
 
 export interface OrgProfile {

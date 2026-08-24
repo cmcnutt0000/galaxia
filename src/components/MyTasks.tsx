@@ -42,7 +42,7 @@ function formatDate(date: string | null): string | null {
 
 interface MyTasksProps {
   onNavigateToProjects?: () => void;
-  /** Email of the signed-in user — used to show only their assigned tasks */
+  /** Email of the signed-in user - used to show only their assigned tasks */
   userEmail?: string;
 }
 

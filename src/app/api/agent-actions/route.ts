@@ -1,10 +1,10 @@
 /**
- * Agent Actions API — executes approved follow-up actions from ACTION_PLANs.
+ * Agent Actions API - executes approved follow-up actions from ACTION_PLANs.
  *
  * POST /api/agent-actions
  * Body: { system, action, params }
  *
- * Dispatches to existing pm-store functions. Site edits are NOT handled here —
+ * Dispatches to existing pm-store functions. Site edits are NOT handled here -
  * they go through the staging system.
  */
 
@@ -17,7 +17,7 @@ import type { ViewMode } from "@/types/views";
 
 /**
  * The tab each action system writes into. An action is only allowed if the
- * caller has that tab enabled in hud_users. Calendar has no tab of its own —
+ * caller has that tab enabled in hud_users. Calendar has no tab of its own -
  * it's gated by the Google access token instead.
  */
 const SYSTEM_VIEW: Record<ActionSystem, ViewMode | null> = {
@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Gate on the target tab, not just on being signed in — an approved action
+  // Gate on the target tab, not just on being signed in - an approved action
   // must not reach a system the user can't otherwise open.
   const view = SYSTEM_VIEW[system] ?? null;
   // agent-actions mutates (create/update task, wiki, newsletter), so a view maps

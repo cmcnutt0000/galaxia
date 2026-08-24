@@ -1,6 +1,6 @@
 /**
  * Google Sheets API client using service account JWT auth.
- * Server-side only — no external dependencies.
+ * Server-side only - no external dependencies.
  */
 
 import { createSign } from "crypto";
@@ -27,7 +27,7 @@ async function getAccessToken(): Promise<string> {
   const payload = base64url(
     JSON.stringify({
       iss: env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-      // Read/write — the receipt tool writes HYPERLINK formulas into column G.
+      // Read/write - the receipt tool writes HYPERLINK formulas into column G.
       scope: "https://www.googleapis.com/auth/spreadsheets",
       aud: "https://oauth2.googleapis.com/token",
       iat: now,
@@ -234,7 +234,7 @@ export async function updateSheetCell(
 }
 
 /**
- * Read a range with FORMULA rendering — cells return their formula text (e.g.
+ * Read a range with FORMULA rendering - cells return their formula text (e.g.
  * `=HYPERLINK("url","label")`) rather than the computed value. Used to recover
  * the real URL behind a receipt hyperlink in column G.
  */
@@ -307,7 +307,7 @@ function parseLinkRowData(
 /**
  * Like getCellLinks, but resolves several single-column ranges (one per tab) in
  * ONE spreadsheets.get request, keyed by tab name. Pass at most one range per
- * tab — results are grouped by sheet, so a second range on the same tab would be
+ * tab - results are grouped by sheet, so a second range on the same tab would be
  * dropped. Used to avoid firing a separate link read per month tab (Sheets
  * "read requests per minute" quota).
  */

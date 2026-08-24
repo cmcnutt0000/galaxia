@@ -38,7 +38,7 @@ import type { ViewMode } from "@/types/views";
 
 export interface WidgetGridContext {
   onNavigate: (view: ViewMode) => void;
-  /** Email of the signed-in user — lets widgets scope to "me" (e.g. My Tasks) */
+  /** Email of the signed-in user - lets widgets scope to "me" (e.g. My Tasks) */
   userEmail?: string;
   activeConversation?: { messages: ChatMessage[] } | null;
   onMessagesChange: (messages: ChatMessage[]) => void;
@@ -58,7 +58,7 @@ interface WidgetGridProps {
 const GAP = 8;
 const PADDING = 24;
 const EXTRA_ROWS = 1;
-/** Row height as a fraction of column width — makes cells rectangular (wider than tall) */
+/** Row height as a fraction of column width - makes cells rectangular (wider than tall) */
 const ROW_HEIGHT_RATIO = 0.7;
 
 export default function WidgetGrid({ context, pickerOpen, setPickerOpen }: WidgetGridProps) {

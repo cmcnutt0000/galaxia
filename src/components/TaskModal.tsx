@@ -17,7 +17,7 @@ interface TaskModalProps {
   members: PMMember[];
   /** Assignees to pre-fill in create mode (ignored when editing an existing task). */
   defaultAssignees?: string[];
-  /** Start/target dates to pre-fill in create mode — YYYY-MM-DD (ignored when editing). */
+  /** Start/target dates to pre-fill in create mode - YYYY-MM-DD (ignored when editing). */
   defaultStartDate?: string;
   defaultTargetDate?: string;
   /** Project to pre-fill in create mode, when the caller knows which one. */
@@ -190,7 +190,7 @@ export default function TaskModal({
         }));
       }
     } catch {
-      // ignore — user can type a label manually
+      // ignore - user can type a label manually
     } finally {
       setFetchingLink(false);
     }
@@ -264,7 +264,7 @@ export default function TaskModal({
         onClick={requestClose}
       />
 
-      {/* Modal — header and footer stay put, the form scrolls between them */}
+      {/* Modal - header and footer stay put, the form scrolls between them */}
       <div className="relative mx-4 flex max-h-[85vh] w-full max-w-lg flex-col rounded-xl border-2 border-border-strong bg-surface shadow-xl">
         {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-border px-5 py-3">
@@ -334,7 +334,7 @@ export default function TaskModal({
             </div>
           </div>
 
-          {/* State row — color-coded to match the task table */}
+          {/* State row - color-coded to match the task table */}
           <div>
             <label className="mb-1 block text-xs font-medium text-muted">
               Status

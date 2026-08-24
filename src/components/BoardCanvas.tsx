@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * BoardCanvas — a single collaborative Excalidraw board.
+ * BoardCanvas - a single collaborative Excalidraw board.
  *
  * Loaded client-only (via next/dynamic in WhiteboardView) so Excalidraw and its
  * Yjs binding never touch the server. Loads the durable scene from Turso as
@@ -67,7 +67,7 @@ export default function BoardCanvas({ boardId, user }: BoardCanvasProps) {
     return () => { cancelled = true; };
   }, [boardId]);
 
-  // Debounced snapshot persistence — the DB is the source of truth between sessions.
+  // Debounced snapshot persistence - the DB is the source of truth between sessions.
   const persist = useDebouncedCallback(() => {
     if (!api) return;
     const scene = JSON.stringify({ elements: api.getSceneElements(), files: api.getFiles() });

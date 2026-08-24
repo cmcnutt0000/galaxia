@@ -1,6 +1,6 @@
 /**
  * Google Drive API client using the same service-account identity as the Sheets
- * client (separate token — Drive needs its own scope). Lists a receipts folder
+ * client (separate token - Drive needs its own scope). Lists a receipts folder
  * recursively and downloads file bytes for the receipt scanner, and uploads the
  * nightly database backup.
  *
@@ -13,7 +13,7 @@
  * read-write scope, and it asks for its own token. Tokens are cached per
  * scope, so a bug in a read path can't reach a write credential.
  *
- * Server-only — no external dependencies (raw REST, mirroring google-sheets.ts).
+ * Server-only - no external dependencies (raw REST, mirroring google-sheets.ts).
  */
 
 import { createSign } from "crypto";
@@ -24,7 +24,7 @@ const UPLOAD_BASE = "https://www.googleapis.com/upload/drive/v3";
 const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.readonly";
 /**
  * Write scope for backups. `drive.file` would be tighter, but it only grants
- * access to files the app itself created — it cannot see a destination folder
+ * access to files the app itself created - it cannot see a destination folder
  * a human created and shared, which is exactly how the backup folder is set
  * up. A service account's reach is bounded by what's shared with it either way.
  */
@@ -231,7 +231,7 @@ export async function downloadDriveFile(fileId: string): Promise<Buffer> {
 }
 
 // ---------------------------------------------------------------------------
-// Write (backups only — see DRIVE_RW_SCOPE)
+// Write (backups only - see DRIVE_RW_SCOPE)
 // ---------------------------------------------------------------------------
 
 /**
@@ -254,7 +254,7 @@ export async function listFolderFiles(folderId: string): Promise<DriveFile[]> {
 
 /**
  * Upload bytes as a new file in `folderId`. Multipart (metadata + content in
- * one request) — backups are single-digit megabytes, well under the 5 MB
+ * one request) - backups are single-digit megabytes, well under the 5 MB
  * threshold where a resumable upload would start to earn its complexity.
  */
 export async function uploadDriveFile(input: {
@@ -291,7 +291,7 @@ export async function uploadDriveFile(input: {
  * Move a file to the Drive trash. Only ever called with ids we uploaded.
  *
  * Trash rather than `DELETE` for two reasons. A Shared Drive **Contributor**
- * can trash but cannot permanently delete — only a Content manager can — so a
+ * can trash but cannot permanently delete - only a Content manager can - so a
  * permanent delete makes retention fail on the perfectly reasonable permission
  * level the folder is likely to be shared at. And an automated pruner that can
  * only ever move backups to a 30-day trash is the version of this you want when

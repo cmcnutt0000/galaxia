@@ -123,14 +123,14 @@ function extractAddedContent(diff: string): string {
 
 /**
  * Guess a preview path from the changed files in a diff, using the configured
- * staging site map (generic Astro conventions — see lib/staging-sites.ts).
+ * staging site map (generic Astro conventions - see lib/staging-sites.ts).
  * Returns the first changed file that maps to a URL, or "/" if none do.
  */
 function guessPreviewPath(diff: string, sites: StagingSite[]): string {
   const lines = diff.split("\n");
   for (const line of lines) {
     if (!line.startsWith("diff --git")) continue;
-    // "diff --git a/<path> b/<path>" — take the post-image path after " b/".
+    // "diff --git a/<path> b/<path>" - take the post-image path after " b/".
     const match = line.match(/ b\/(.+)$/);
     if (!match) continue;
     const url = urlForPath(match[1].trim(), sites);
@@ -256,7 +256,7 @@ export default function ReviewView() {
     setPreviewDeploymentLoading(true);
 
     // Kick off the Vercel preview lookup in parallel with the diff fetch.
-    // Look up by branch name — more reliable than PR id, since every preview
+    // Look up by branch name - more reliable than PR id, since every preview
     // deployment carries meta-githubCommitRef but meta-githubPrId is only
     // tagged when Vercel sees the PR open event in real time.
     // Poll while Vercel is BUILDING/QUEUED/INITIALIZING up to ~2 minutes.
@@ -410,7 +410,7 @@ export default function ReviewView() {
   }, [selectedPR, changeComment, fetchPRs]);
 
   // -------------------------------------------------------------------------
-  // Render: Left panel — PR list
+  // Render: Left panel - PR list
   // -------------------------------------------------------------------------
 
   const productionUrl = "";

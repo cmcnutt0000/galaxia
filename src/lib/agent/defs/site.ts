@@ -1,5 +1,5 @@
 /**
- * The public sites — the Staging tab.
+ * The public sites - the Staging tab.
  *
  * These tools read and write the working copy of the site repository on the
  * preview server, not GitHub. Every write lands in a staging session that the user
@@ -14,7 +14,7 @@ import { getSetting } from "@/lib/settings-store";
 import { parseStagingSites } from "@/lib/staging-sites";
 import { defineTools, type ToolDef } from "../registry";
 
-/** The content root the deprecated create-content tools write under — the first
+/** The content root the deprecated create-content tools write under - the first
  * configured staging site's contentDir (default "src/content/"). */
 async function firstContentDir(): Promise<string> {
   const sites = parseStagingSites(await getSetting("STAGING_SITES"));
@@ -112,7 +112,7 @@ export const siteTools: ToolDef[] = defineTools([
       const img = await previewServer.readBinaryFile(path);
       // Marker the chat route turns into an image content block so the model
       // can actually SEE the file, rather than a base64 string it can't parse.
-      // The route matches on `__imageResult` — keep this shape.
+      // The route matches on `__imageResult` - keep this shape.
       return {
         __imageResult: true,
         path: img.path,
@@ -159,7 +159,7 @@ export const siteTools: ToolDef[] = defineTools([
         images.find((im) => im.name === id) ||
         (images.length === 1 && !id ? images[0] : undefined);
       if (!img) {
-        // List what's actually there — the model guesses ids otherwise.
+        // List what's actually there - the model guesses ids otherwise.
         throw new Error(
           `No uploaded image matches "${id}". Available image ids: ${images
             .map((im) => `${im.id} (${im.name})`)
@@ -280,7 +280,7 @@ export const siteTools: ToolDef[] = defineTools([
         }
       }
 
-      // Write files via the preview server — the Astro dev server hot-reloads.
+      // Write files via the preview server - the Astro dev server hot-reloads.
       const result = await previewServer.writeFiles(operations);
 
       // --- Post-edit validation ---
@@ -332,7 +332,7 @@ export const siteTools: ToolDef[] = defineTools([
         }
       }
 
-      // 3. Server still responding, but pass the warnings along anyway — a
+      // 3. Server still responding, but pass the warnings along anyway - a
       //    warning that didn't break dev can still break the production build.
       const warningText =
         importWarnings.length > 0

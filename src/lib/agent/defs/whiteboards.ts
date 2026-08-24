@@ -1,5 +1,5 @@
 /**
- * Whiteboards — the Whiteboard tab (Excalidraw canvases).
+ * Whiteboards - the Whiteboard tab (Excalidraw canvases).
  *
  * Deliberately a thin surface: list, create, delete. The agent manages boards,
  * it does not draw on them.
@@ -8,7 +8,7 @@
  * `scene` is a JSON Excalidraw document whose live state converges over Yjs
  * between whoever has the board open. A model generating or overwriting that
  * blob would produce elements the editor can't reconcile and would clobber the
- * in-flight CRDT state of everyone drawing — corrupting the board rather than
+ * in-flight CRDT state of everyone drawing - corrupting the board rather than
  * editing it. Creating a named empty board for a human to fill in is the useful
  * thing to automate here.
  */

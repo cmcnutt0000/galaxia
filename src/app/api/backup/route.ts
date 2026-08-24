@@ -1,10 +1,10 @@
 /**
  * Nightly backup of the whole Turso database to Google Drive.
  *
- * GET  /api/backup              — run a backup (Vercel Cron, or an admin)
- * GET  /api/backup?download=1   — download the dump straight to the browser (admin)
- * GET  /api/backup?list=1       — list what's currently stored (admin)
- * POST /api/backup              — run a backup now (admin, "Back up now" button)
+ * GET  /api/backup              - run a backup (Vercel Cron, or an admin)
+ * GET  /api/backup?download=1   - download the dump straight to the browser (admin)
+ * GET  /api/backup?list=1       - list what's currently stored (admin)
+ * POST /api/backup              - run a backup now (admin, "Back up now" button)
  *
  * Auth mirrors the Discord cron route: Vercel Cron's `Authorization: Bearer
  * <CRON_SECRET>`, or `x-cron-secret: <BACKUP_CRON_SECRET>`, or a signed-in Galaxia
@@ -90,7 +90,7 @@ async function runBackup(who: string): Promise<NextResponse> {
     pruned: [],
   };
 
-  // A dump that can't be stored is a failed backup, not a warning — the whole
+  // A dump that can't be stored is a failed backup, not a warning - the whole
   // point is the second copy. Report it as an error the cron will surface.
   if (!folderId) {
     return NextResponse.json(
@@ -114,7 +114,7 @@ async function runBackup(who: string): Promise<NextResponse> {
   });
   summary.uploaded = true;
 
-  // Retention runs after a successful upload, never before — a failed upload
+  // Retention runs after a successful upload, never before - a failed upload
   // must not also cost us the old copies. Pruning failures are reported but
   // don't fail the run: the backup itself is already safely stored, and a
   // folder that grows too big is a much smaller problem than a red cron
@@ -167,7 +167,7 @@ async function listBackups(): Promise<NextResponse> {
   });
 }
 
-/** The dump as a plain .json download — the Drive-independent escape hatch. */
+/** The dump as a plain .json download - the Drive-independent escape hatch. */
 async function downloadBackup(): Promise<NextResponse> {
   const dump = await dumpDatabase();
   const name = backupFileName(new Date()).replace(/\.gz$/, "");
@@ -192,7 +192,7 @@ export async function GET(req: NextRequest) {
   if (who instanceof NextResponse) return who;
 
   const params = new URL(req.url).searchParams;
-  // download/list return the entire dataset, so they need an admin session — a
+  // download/list return the entire dataset, so they need an admin session - a
   // leaked cron secret may trigger a backup RUN, but must never exfiltrate data.
   if ((params.get("download") || params.get("list")) && who.who === "cron") {
     return NextResponse.json({ error: "Admin session required" }, { status: 403 });

@@ -1,8 +1,8 @@
 /**
  * Calendar event API routes.
  *
- * PATCH /api/calendar/[id]   — Update an event
- * DELETE /api/calendar/[id]  — Delete an event
+ * PATCH /api/calendar/[id]   - Update an event
+ * DELETE /api/calendar/[id]  - Delete an event
  */
 
 import { NextRequest, NextResponse } from "next/server";

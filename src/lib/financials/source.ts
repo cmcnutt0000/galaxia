@@ -35,8 +35,8 @@ import { getPrograms, matchProgram, type ProgramConfig } from "./programs";
  */
 export function budgetSheetForYear(year: number): { id: string; explicit: boolean } {
   // looked up by name rather than from a hand-maintained list. a year that was
-  // set in the environment but missing from the list read the default sheet —
-  // the current year's book — under that year's heading, and nothing said so.
+  // set in the environment but missing from the list read the default sheet -
+  // the current year's book - under that year's heading, and nothing said so.
   const explicit = (env as unknown as Record<string, string | undefined>)[
     `GOOGLE_SHEETS_BUDGET_ID_${year}`
   ];
@@ -47,7 +47,7 @@ export function budgetSheetForYear(year: number): { id: string; explicit: boolea
 export type Bucket = "direct" | "indirect" | "general";
 
 /**
- * the org line a row is charged to — the Ledger's "Program Category" (column D).
+ * the org line a row is charged to - the Ledger's "Program Category" (column D).
  *
  * this is a different question from `Bucket`. Bucket answers *which pot of grant
  * money* (direct / indirect / general, derived from the Grant Category in E);
@@ -55,7 +55,7 @@ export type Bucket = "direct" | "indirect" | "general";
  * indirect and tied to a program at the same time.
  *
  * a program is just its configured name. the set of programs (and how each maps
- * to a 990 functional column) is admin-configured — see `programs.ts`. a row
+ * to a 990 functional column) is admin-configured - see `programs.ts`. a row
  * whose Program Category is blank or matches nothing configured resolves to
  * `null` rather than being guessed.
  */
@@ -72,7 +72,7 @@ export interface Transaction {
   /** Ledger column D (the configured program). null when it matches nothing. */
   program: Program | null;
   /**
-   * Ledger column F — the 990-numbered expense code, e.g. "14: Technology".
+   * Ledger column F - the 990-numbered expense code, e.g. "14: Technology".
    * this is what decides the natural line now; "" when the row has no code.
    */
   code: string;
@@ -167,7 +167,7 @@ export function parseDate(val: unknown): string {
  * "DOE Transfer" credits), and blank means general-fund activity. direct
  * categories keep the sheet's own category names ("Payroll", "Project Funds",
  * …) so classifications match.
- * indirect and general rows categorize by the numbered expense/revenue codes —
+ * indirect and general rows categorize by the numbered expense/revenue codes -
  * the Ledger dropped the old ad-hoc subcategories (Techstack, Misc Expenses)
  * in favor of those codes, so the codes are the categories now.
  */
@@ -192,7 +192,7 @@ export function ledgerBucketCategory(r: LedgerRow): { bucket: Bucket; category: 
 export interface FetchOptions {
   /** calendar year the sheet covers. tags the returned data. */
   year: number;
-  /** spreadsheet to read. caller resolves this — see the note at the top. */
+  /** spreadsheet to read. caller resolves this - see the note at the top. */
   sheetId: string;
 }
 
@@ -208,7 +208,7 @@ export async function fetchBudgetYear(opts: FetchOptions): Promise<YearData | nu
   const transactions: Transaction[] = [];
   let txId = 0;
 
-  // the Ledger tab is the whole register — one read.
+  // the Ledger tab is the whole register - one read.
   for (const r of await getLedgerRows(sheetId)) {
     if (r.amount === 0 || !r.description) continue;
     const { bucket, category } = ledgerBucketCategory(r);

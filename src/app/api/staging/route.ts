@@ -1,10 +1,10 @@
 /**
- * Staging session management API — proxies to the preview server on the droplet.
+ * Staging session management API - proxies to the preview server on the droplet.
  *
- * GET    /api/staging              — get current staging session (changes list)
- * POST   /api/staging?action=approve  — approve all changes → create PR, merge, deploy
- * POST   /api/staging?action=reject   — reject all changes → revert files
- * POST   /api/staging?action=clear    — clear session without reverting
+ * GET    /api/staging              - get current staging session (changes list)
+ * POST   /api/staging?action=approve  - approve all changes → create PR, merge, deploy
+ * POST   /api/staging?action=reject   - reject all changes → revert files
+ * POST   /api/staging?action=clear    - clear session without reverting
  */
 
 import { NextResponse } from "next/server";

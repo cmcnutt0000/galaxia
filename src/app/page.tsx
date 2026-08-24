@@ -1,5 +1,5 @@
 /**
- * Galaxia main page — chat-first interface with activity sidebar.
+ * Galaxia main page - chat-first interface with activity sidebar.
  * Protected: redirects to /login if not authenticated, and to
  * /login?error=AccessDenied if the account has no hud_users row
  * (e.g. access was revoked after sign-in).
@@ -23,7 +23,7 @@ export default async function Home() {
   try {
     hudUser = await getHudUser(session.user.email);
   } catch (err) {
-    // Access DB unreachable — fail open (same policy as the signIn callback)
+    // Access DB unreachable - fail open (same policy as the signIn callback)
     // rather than locking the team out during a Turso outage.
     console.error("[page] hud_users lookup failed, allowing session:", err);
     lookupFailed = true;

@@ -1,7 +1,7 @@
 /**
  * PR Review management.
- * GET  /api/pr/[id]/review — get latest review state
- * POST /api/pr/[id]/review — submit a review (REQUEST_CHANGES or APPROVE)
+ * GET  /api/pr/[id]/review - get latest review state
+ * POST /api/pr/[id]/review - submit a review (REQUEST_CHANGES or APPROVE)
  */
 
 import { NextRequest, NextResponse } from "next/server";

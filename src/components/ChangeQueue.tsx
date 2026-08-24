@@ -68,7 +68,7 @@ function timeAgo(timestamp: number): string {
 }
 
 /**
- * Failures come back wrapped by whoever caught them last — typically
+ * Failures come back wrapped by whoever caught them last - typically
  * `Preview server 500: {"error":"..."}`. Peel the envelope off so the banner
  * shows the sentence rather than a line of JSON.
  */
@@ -78,7 +78,7 @@ function friendlyError(message: string): string {
     const parsed = JSON.parse(out);
     if (parsed && typeof parsed.error === "string") out = parsed.error;
   } catch {
-    // Not JSON — the message was already plain text.
+    // Not JSON - the message was already plain text.
   }
   return out.trim() || message;
 }

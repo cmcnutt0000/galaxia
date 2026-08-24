@@ -95,7 +95,7 @@ export async function GET(req: Request) {
   }
 
   try {
-    // Follow redirects manually, re-validating every hop — otherwise a public
+    // Follow redirects manually, re-validating every hop - otherwise a public
     // host could 302 to a private/metadata address that `redirect: "follow"`
     // would chase past the initial host check.
     let res: Response | null = null;

@@ -3,8 +3,8 @@
  *
  * Client-safe. A tab listed here shows a setup prompt (SetupCard) instead of
  * its own broken/empty state until every key is configured (in Admin →
- * Integrations or the environment). Tabs that only need the database — Gantt,
- * Notes, Wiki, Contacts, Whiteboard, Newsletter, Dashboard — are not listed and
+ * Integrations or the environment). Tabs that only need the database - Gantt,
+ * Notes, Wiki, Contacts, Whiteboard, Newsletter, Dashboard - are not listed and
  * always render. AI (Anthropic) and transcription (Deepgram) are enhancements
  * that individual tabs degrade without, not whole-tab gates.
  */

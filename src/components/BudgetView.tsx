@@ -69,7 +69,7 @@ interface GeneralFundDetail {
 }
 
 // ---------------------------------------------------------------------------
-// Mock data — will be replaced with Google Sheets API
+// Mock data - will be replaced with Google Sheets API
 // ---------------------------------------------------------------------------
 
 // Empty fallbacks when Google Sheets isn't connected
@@ -130,7 +130,7 @@ function fmtExact(n: number): string {
 //   - subtract general-fund BURN (general bucket expenses only), spread evenly
 //     as a flat 1/12 of the annual total each month,
 //   - add dated confirmed items (sheet Confirmed Projected + awarded grants + won deals).
-// Recurring general income is intentionally NOT assumed — this is a drain-down
+// Recurring general income is intentionally NOT assumed - this is a drain-down
 // view ("how fast does the general fund deplete at our spending rate?").
 // ---------------------------------------------------------------------------
 
@@ -183,7 +183,7 @@ function projectGeneralFund(
 }
 
 // ---------------------------------------------------------------------------
-// General fund card — balance-oriented (current → confirmed → burn → projected).
+// General fund card - balance-oriented (current → confirmed → burn → projected).
 // The headline "projected balance" is the 12-month forward figure, so it bakes
 // in the general-fund burn rate, not just confirmed one-off items.
 // ---------------------------------------------------------------------------
@@ -257,7 +257,7 @@ function GeneralFundSection({ transactions, confirmedProjections = [] }: { trans
   // Confirmed upcoming outflows from the "Confirmed Projected" tab (one-off known expenses).
   const confirmedDebit = confirmedProjections.reduce((s, p) => s + p.debit, 0);
 
-  // Group by month — only valid YYYY-MM dates
+  // Group by month - only valid YYYY-MM dates
   const byMonth = useMemo(() => {
     const map = new Map<string, { income: number; expense: number }>();
     for (const t of general) {
@@ -435,7 +435,7 @@ function MiniStat({ label, value, color }: { label: string; value: string; color
 }
 
 // ---------------------------------------------------------------------------
-// Confirmed projections — why the General Funds "projected" number differs
+// Confirmed projections - why the General Funds "projected" number differs
 // ---------------------------------------------------------------------------
 
 function ConfirmedProjectionsPanel({ items, currentBalance }: { items: ConfirmedProjection[]; currentBalance: number }) {
@@ -506,7 +506,7 @@ function ConfirmedProjectionsPanel({ items, currentBalance }: { items: Confirmed
 }
 
 // ---------------------------------------------------------------------------
-// General fund projection — forward balance trajectory from today's balance,
+// General fund projection - forward balance trajectory from today's balance,
 // applying average monthly general cash flow + dated confirmed items. Answers
 // "how long does the general fund last at our current spending?"
 // ---------------------------------------------------------------------------
@@ -572,7 +572,7 @@ function GeneralFundProjection({ transactions, generalBucket, confirmedProjectio
 }
 
 // ---------------------------------------------------------------------------
-// Balance history — total bank balance over time (from BSA_Balances)
+// Balance history - total bank balance over time (from BSA_Balances)
 // ---------------------------------------------------------------------------
 
 function BalanceHistoryChart({ history }: { history: BalanceHistoryPoint[] }) {
@@ -633,7 +633,7 @@ function BalanceHistoryChart({ history }: { history: BalanceHistoryPoint[] }) {
 }
 
 // ---------------------------------------------------------------------------
-// Funding Explorer — map + revenue projections
+// Funding Explorer - map + revenue projections
 // ---------------------------------------------------------------------------
 
 interface FundingSource {
@@ -835,7 +835,7 @@ function FundingExplorer() {
         </div>
       )}
 
-      {/* Main content — only when analyzed */}
+      {/* Main content - only when analyzed */}
       {analysis && (
         <div className="p-5">
           {/* At-a-glance confidence level cards */}
@@ -902,7 +902,7 @@ function FundingExplorer() {
                   const likelyByYear = new Map<string, number>();
                   const exploratoryByYear = new Map<string, number>();
                   for (const s of sources) {
-                    // Parse years from the source — split ranges like "2026-2028"
+                    // Parse years from the source - split ranges like "2026-2028"
                     const yearMatch = s.years?.match(/\d{4}/g) || [];
                     const firstYr = yearMatch[0] || "";
                     const lastYr = yearMatch[yearMatch.length - 1] || firstYr;
@@ -1266,7 +1266,7 @@ function BudgetReport({
 }
 
 // ---------------------------------------------------------------------------
-// Spending Audit — AI oddity detector for indirect + general expenses
+// Spending Audit - AI oddity detector for indirect + general expenses
 // ---------------------------------------------------------------------------
 
 interface AuditItem {
@@ -1615,7 +1615,7 @@ export default function BudgetView({ isAdmin = false }: { isAdmin?: boolean }) {
                 <BalanceHistoryChart history={balanceHistory} />
               </div>
 
-              {/* Confirmed projections — explains the General Funds projected figure */}
+              {/* Confirmed projections - explains the General Funds projected figure */}
               <div className="mb-6">
                 <ConfirmedProjectionsPanel
                   items={confirmedProjections}
@@ -1623,7 +1623,7 @@ export default function BudgetView({ isAdmin = false }: { isAdmin?: boolean }) {
                 />
               </div>
 
-              {/* General fund forward projection — balance trajectory & runway */}
+              {/* General fund forward projection - balance trajectory & runway */}
               <div className="mb-6">
                 <GeneralFundProjection
                   transactions={transactions}

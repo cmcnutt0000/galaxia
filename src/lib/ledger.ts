@@ -7,17 +7,17 @@
  * live. Prior-year sheets (2025) never grew a Ledger tab, so every consumer
  * first asks `hasLedgerTab()` and falls back to its month-tab path.
  *
- * Columns are read by POSITION, not header text — the header labels below are
+ * Columns are read by POSITION, not header text - the header labels below are
  * how the reference sheet names them, but yours can differ. See docs/FINANCE.md
  * for the full layout contract and how to adapt it.
  *
  * Layout (headers on sheet row 3, data from row 4):
  *   A date · B amount (debits negative) · C transaction description
- *   D Program/org bucket — e.g. "General / PD", "TCLC", "Floop", "Polaris"
- *   E Fund/grant category — e.g. "Project Funds", "Indirect Funds"; blank on
+ *   D Program/org bucket - e.g. "General / PD", "TCLC", "Floop", "Polaris"
+ *   E Fund/grant category - e.g. "Project Funds", "Indirect Funds"; blank on
  *     general-fund activity
- *   F Expense code — numbered 990 Part IX line, e.g. "14: Technology"
- *   G Revenue code — numbered line on credits, e.g. "1e: Federal Grants"
+ *   F Expense code - numbered 990 Part IX line, e.g. "14: Technology"
+ *   G Revenue code - numbered line on credits, e.g. "1e: Federal Grants"
  *   H Receipt (hyperlink) · I Transfer # · J Invoice #
  *   K unused · L-N reviewer A · O-Q reviewer B · R Notes
  */
@@ -35,15 +35,15 @@ export interface LedgerRow {
   date: string; // YYYY-MM-DD
   amount: number; // negative for debits (matches sheet sign)
   description: string;
-  bucket: string; // D — Program Category
+  bucket: string; // D - Program Category
   grantCategory: string; // E
   expenseCode: string; // F
   revenueCode: string; // G
   receipt: string; // H display text ("" when no receipt)
   transfer: string; // I
   invoice: string; // J
-  aDate: string; // N — reviewer A's sign-off date ("" = unreviewed)
-  bDate: string; // Q — reviewer B's sign-off date
+  aDate: string; // N - reviewer A's sign-off date ("" = unreviewed)
+  bDate: string; // Q - reviewer B's sign-off date
   notes: string; // R
 }
 
@@ -66,7 +66,7 @@ export async function hasLedgerTab(spreadsheetId: string): Promise<boolean> {
 }
 
 // ---------------------------------------------------------------------------
-// Parsing (tolerant, mirrors receipts.ts helpers without importing them —
+// Parsing (tolerant, mirrors receipts.ts helpers without importing them -
 // receipts.ts imports from here)
 // ---------------------------------------------------------------------------
 

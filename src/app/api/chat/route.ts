@@ -1,5 +1,5 @@
 /**
- * Chat API route — streaming endpoint that calls Claude with tool_use.
+ * Chat API route - streaming endpoint that calls Claude with tool_use.
  *
  * POST /api/chat
  * Body: { messages: ChatMessage[] }
@@ -28,7 +28,7 @@ import {
 
 // Tool-heavy exploration turns (read many files, list many dirs) can run a
 // dozen+ sequential Claude rounds. 120s was too tight and Vercel would kill the
-// function mid-stream — the chat appeared to "just stop". 300s is the Vercel Pro
+// function mid-stream - the chat appeared to "just stop". 300s is the Vercel Pro
 // ceiling; pair it with the MAX_ITERATIONS cap + the exhaustion message below.
 export const maxDuration = 300;
 
@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Resumed history: recover the bytes from the expanded image blocks. The
-    // original filename isn't carried on the block, so synthesize one — only
+    // original filename isn't carried on the block, so synthesize one - only
     // the id is load-bearing for site_save_image / receipts_approve.
     if (Array.isArray(m.content)) {
       for (const block of m.content as ContentBlock[]) {
@@ -206,7 +206,7 @@ export async function POST(req: NextRequest) {
           : "";
         const enrichedPrompt = SYSTEM_PROMPT + userBlock + contextBlock + imagesBlock;
 
-        // The staging chat gets the caller's whole permitted surface — it's the
+        // The staging chat gets the caller's whole permitted surface - it's the
         // general-purpose agent, unlike the orchestrator's scoped personas. Well
         // past the tool-search threshold, so schemas load on demand rather than
         // all sixty-odd riding every request.
@@ -237,7 +237,7 @@ export async function POST(req: NextRequest) {
 
         // A destructive tool is waiting on the user. Hand the history back so
         // the client can resend it with the decision attached, and stop here
-        // rather than emitting "done" — the turn isn't finished.
+        // rather than emitting "done" - the turn isn't finished.
         if (result.status === "awaiting_approval") {
           send({
             type: "awaiting_approval",

@@ -77,7 +77,7 @@ export default function PreviewPanel({
   const pollRef = useRef<NodeJS.Timeout | null>(null);
   // The URL the preview iframe is actually mounted with. Decoupled from `path`
   // so that updating `path` from *in-iframe* navigation (link clicks) doesn't
-  // force a redundant reload — only intentional loads (toolbar, refresh,
+  // force a redundant reload - only intentional loads (toolbar, refresh,
   // initialPath, base-url resolve) bump iframeKey and re-point this.
   const mountedSrcRef = useRef<string>(`/api/preview-proxy${initialPath}`);
   // Latest path, readable inside stable callbacks without re-subscribing.
@@ -177,7 +177,7 @@ export default function PreviewPanel({
   // Path navigation
   // -------------------------------------------------------------------------
 
-  // Intentional navigation (toolbar) — point the iframe at a new path and load.
+  // Intentional navigation (toolbar) - point the iframe at a new path and load.
   const navigateToPath = useCallback(
     (newPath: string) => {
       const normalized = newPath.startsWith("/") ? newPath : `/${newPath}`;
@@ -207,7 +207,7 @@ export default function PreviewPanel({
   }, [previewBaseUrl]);
 
   // When the user navigates *inside* the iframe (clicks a link in the preview),
-  // read its real location — the proxied content is same-origin — and sync the
+  // read its real location - the proxied content is same-origin - and sync the
   // toolbar path so refresh/open-in-new-tab/split track the right page. Does
   // NOT bump iframeKey, so it never triggers a reload.
   const handleIframeLoad = useCallback(() => {
@@ -225,7 +225,7 @@ export default function PreviewPanel({
         setPathInput(current);
       }
     } catch {
-      // Cross-origin (non-proxy preview config) — location not readable.
+      // Cross-origin (non-proxy preview config) - location not readable.
     }
   }, []);
 
@@ -311,7 +311,7 @@ export default function PreviewPanel({
   };
 
   // -------------------------------------------------------------------------
-  // Server not running — show start prompt
+  // Server not running - show start prompt
   // -------------------------------------------------------------------------
 
   if (serverStatus === "stopped" || serverStatus === "error") {
@@ -344,7 +344,7 @@ export default function PreviewPanel({
   }
 
   // -------------------------------------------------------------------------
-  // Server starting — show spinner
+  // Server starting - show spinner
   // -------------------------------------------------------------------------
 
   if (serverStatus === "starting") {
@@ -366,7 +366,7 @@ export default function PreviewPanel({
   }
 
   // -------------------------------------------------------------------------
-  // Server running — show iframe
+  // Server running - show iframe
   // -------------------------------------------------------------------------
 
   const previewUrl = `${previewBaseUrl}${path}`;

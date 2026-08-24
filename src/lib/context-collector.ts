@@ -1,11 +1,11 @@
 /**
- * Context Collector — gathers cross-system state before each Claude call.
+ * Context Collector - gathers cross-system state before each Claude call.
  *
  * 1. Haiku classifies the user's intent into system domains
  * 2. Relevant state is fetched from Turso (tasks, newsletters, etc.)
  * 3. A concise text block is returned to append to the system prompt
  *
- * This is server-side only — imported by the chat API route.
+ * This is server-side only - imported by the chat API route.
  */
 
 import { env } from "@/lib/env";
@@ -14,7 +14,7 @@ import * as store from "@/lib/pm-store";
 import type { TaskOutput } from "@/types/pm";
 
 // ---------------------------------------------------------------------------
-// Intent Classification (Haiku — fast, cheap)
+// Intent Classification (Haiku - fast, cheap)
 // ---------------------------------------------------------------------------
 
 const VALID_DOMAINS: TaskOutput[] = [
@@ -106,7 +106,7 @@ interface HUDContext {
 
 /**
  * Fetch relevant Galaxia state based on classified domains.
- * Keeps queries light — only names, states, and output fields.
+ * Keeps queries light - only names, states, and output fields.
  */
 async function fetchContext(domains: TaskOutput[]): Promise<HUDContext> {
   const context: HUDContext = {
@@ -171,11 +171,11 @@ async function fetchContext(domains: TaskOutput[]): Promise<HUDContext> {
           context.openPRCount = Array.isArray(data) ? data.length : 0;
         }
       } catch {
-        // Non-critical — just skip PR count
+        // Non-critical - just skip PR count
       }
     }
   } catch {
-    // If context gathering fails, return empty context — chat still works
+    // If context gathering fails, return empty context - chat still works
   }
 
   return context;

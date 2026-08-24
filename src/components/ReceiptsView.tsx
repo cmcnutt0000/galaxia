@@ -24,7 +24,7 @@ import {
 import ReceiptsInternalControls from "./ReceiptsInternalControls";
 
 // ---------------------------------------------------------------------------
-// Types — a unified match "candidate" from either source. NOTHING is stored
+// Types - a unified match "candidate" from either source. NOTHING is stored
 // server-side until the user approves; manual files live in the browser, Gmail
 // matches are descriptors the server re-fetches on approval.
 // ---------------------------------------------------------------------------
@@ -53,7 +53,7 @@ interface Candidate {
   messageId?: string;
   mode?: "attachment" | "body";
   attachmentId?: string | null;
-  // Gusto payroll: one email covering many rows — approving links them all.
+  // Gusto payroll: one email covering many rows - approving links them all.
   group?: { sheet: string; row: number; date: string; amount: number; name: string }[];
   // drive-only descriptor
   fileId?: string;
@@ -424,7 +424,7 @@ export default function ReceiptsView() {
   };
 
   const reject = (it: ResultItem) => {
-    // Nothing was stored — just drop it from the list.
+    // Nothing was stored - just drop it from the list.
     filesById.current.delete(it.id);
     setItems((prev) => prev.filter((x) => x.id !== it.id));
   };
@@ -460,7 +460,7 @@ export default function ReceiptsView() {
   };
 
   const approveAll = async () => {
-    // Skip vendor-mismatch matches — those need a deliberate individual approve.
+    // Skip vendor-mismatch matches - those need a deliberate individual approve.
     const pending = items.filter(
       (it) =>
         it.status === "idle" && !it.error && it.targetSheet && it.targetRow &&
@@ -783,7 +783,7 @@ export default function ReceiptsView() {
       </div>
       </div>
 
-      {/* Preview panel — docked beside the list, swaps when you click another card */}
+      {/* Preview panel - docked beside the list, swaps when you click another card */}
       {previewItem && previewItem.previewUrl && (
         <aside className="flex h-[60dvh] min-h-[28rem] w-full max-w-none shrink-0 flex-col border-t border-border bg-surface xl:h-auto xl:min-h-0 xl:w-[44%] xl:min-w-[400px] xl:max-w-[680px] xl:border-l xl:border-t-0">
           <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2.5">
@@ -900,7 +900,7 @@ function ResultCard({
         </div>
       </div>
 
-      {/* Gusto payroll group — every line this one email pays for */}
+      {/* Gusto payroll group - every line this one email pays for */}
       {it.group && it.group.length > 0 && !done && (
         <div className="mt-1.5 rounded-md border border-border bg-surface-alt/40 px-2.5 py-1.5">
           {it.group.map((g) => (
@@ -966,7 +966,7 @@ function ResultCard({
             <XCircle className="h-3.5 w-3.5" /> Reject
           </button>
 
-          {/* A payroll group's targets are its listed rows — no single retarget */}
+          {/* A payroll group's targets are its listed rows - no single retarget */}
           {!it.group?.length && (
             <>
               <span className="mx-1 h-4 w-px bg-border" />

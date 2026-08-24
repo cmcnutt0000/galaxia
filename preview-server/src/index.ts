@@ -12,14 +12,14 @@
  * This Express API runs on API_PORT.
  *
  * Environment variables:
- *   PREVIEW_SECRET       — shared secret for authenticating Galaxia requests
- *   REPO_PATH            — path to the git repo clone (default: ./repo)
- *   API_PORT             — port for this API server (default: 3100)
- *   ASTRO_PORT           — port for Astro dev server (default: 4321)
- *   GITHUB_TOKEN         — GitHub PAT for creating PRs on approve
- *   GITHUB_OWNER         — GitHub repo owner (required)
- *   GITHUB_REPO          — GitHub repo name (required)
- *   GITHUB_WEBHOOK_SECRET — secret for verifying GitHub webhook signatures
+ *   PREVIEW_SECRET       - shared secret for authenticating Galaxia requests
+ *   REPO_PATH            - path to the git repo clone (default: ./repo)
+ *   API_PORT             - port for this API server (default: 3100)
+ *   ASTRO_PORT           - port for Astro dev server (default: 4321)
+ *   GITHUB_TOKEN         - GitHub PAT for creating PRs on approve
+ *   GITHUB_OWNER         - GitHub repo owner (required)
+ *   GITHUB_REPO          - GitHub repo name (required)
+ *   GITHUB_WEBHOOK_SECRET - secret for verifying GitHub webhook signatures
  */
 
 import express from "express";
@@ -89,7 +89,7 @@ function addLog(line: string) {
 }
 
 // ---------------------------------------------------------------------------
-// Git sync — make the local clone an exact mirror of origin/<branch>.
+// Git sync - make the local clone an exact mirror of origin/<branch>.
 //
 // Uses `fetch` + `reset --hard` instead of `pull --ff-only`. The clone is a
 // disposable mirror, never a source of truth, so a stray local commit or a
@@ -97,7 +97,7 @@ function addLog(line: string) {
 // could (and did) freeze the clone ~170 commits behind: a one-off commit made
 // directly on the droplet diverged the branch, and every webhook pull after
 // that failed with "not possible to fast-forward". `reset --hard` is
-// idempotent and self-healing — it always converges on origin regardless of
+// idempotent and self-healing - it always converges on origin regardless of
 // local state.
 // ---------------------------------------------------------------------------
 
@@ -149,7 +149,7 @@ function mediaTypeForPath(p: string): string {
 /** True for extensions we treat as binary (base64) rather than utf-8 text. */
 function isBinaryPath(p: string): boolean {
   const ext = p.slice(p.lastIndexOf(".")).toLowerCase();
-  // SVG is XML text, so exclude it — it round-trips fine as utf-8.
+  // SVG is XML text, so exclude it - it round-trips fine as utf-8.
   return ext in IMAGE_MEDIA_TYPES && ext !== ".svg";
 }
 
@@ -183,7 +183,7 @@ const app = express();
 app.use(cors());
 
 // -------------------------------------------------------------------------
-// GitHub webhook — must be before express.json() to get raw body for HMAC
+// GitHub webhook - must be before express.json() to get raw body for HMAC
 // -------------------------------------------------------------------------
 
 app.post("/webhook/github", express.raw({ type: "application/json" }), (req, res) => {
@@ -383,7 +383,7 @@ app.post("/files/write", async (req, res) => {
         });
       } else if (op.action === "create_binary") {
         // Write a binary file (image) from base64. Bytes are decoded and
-        // written verbatim — no utf-8 round-trip that would corrupt them.
+        // written verbatim - no utf-8 round-trip that would corrupt them.
         if (!op.content_base64) {
           res.status(400).json({ error: `create_binary requires 'content_base64' for ${op.path}` });
           return;
@@ -706,7 +706,7 @@ app.post("/dev-server/stop", (_req, res) => {
 });
 
 // -------------------------------------------------------------------------
-// GitHub API helpers (minimal — just what we need for approve flow)
+// GitHub API helpers (minimal - just what we need for approve flow)
 // -------------------------------------------------------------------------
 
 const ghHeaders = {
@@ -747,7 +747,7 @@ async function ghFetch<T>(path: string, init?: RequestInit): Promise<T> {
 
 /**
  * Is this path on the base branch? A staged delete can point at a file that
- * only ever existed inside the session — created and then removed by the AI,
+ * only ever existed inside the session - created and then removed by the AI,
  * or left behind by an earlier session. Passing that path to the tree API as a
  * deletion fails the whole request with `GitRPC::BadObjectState`, taking every
  * other change in the PR down with it.

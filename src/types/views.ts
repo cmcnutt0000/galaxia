@@ -1,4 +1,4 @@
-/** All available Galaxia view modes — single source of truth. */
+/** All available Galaxia view modes - single source of truth. */
 export type ViewMode =
   | "dashboard"
   | "staging"
@@ -17,8 +17,8 @@ export type ViewMode =
 
 /**
  * Views whose access is managed per-user in the Admin tab.
- * "admin" is admin-role only, so it doesn't appear here. Everything else —
- * including Dashboard — is opt-in per user. Client-safe (no icons).
+ * "admin" is admin-role only, so it doesn't appear here. Everything else -
+ * including Dashboard - is opt-in per user. Client-safe (no icons).
  */
 export const MANAGEABLE_VIEWS: { id: ViewMode; label: string; group: string }[] = [
   { id: "dashboard", label: "Dashboard", group: "General" },

@@ -4,7 +4,7 @@
  * The model reasons in the vocabulary the team uses (a project identifier, a
  * person's name), not in
  * database ids. These translate, and fail loudly with the valid options when
- * they can't — a tool error is recoverable, since the agent loop feeds it back
+ * they can't - a tool error is recoverable, since the agent loop feeds it back
  * and lets the model retry. Silently resolving to "" is not: it produces an
  * orphaned row nobody notices.
  */
@@ -14,7 +14,7 @@ import * as store from "@/lib/pm-store";
 /**
  * Resolve a project identifier ("ops") to its id.
  *
- * Throws when there's no match. The previous behavior returned "" — which made
+ * Throws when there's no match. The previous behavior returned "" - which made
  * `pm_create_task` with a typo'd identifier create a task attached to no
  * project, invisible in every project view.
  */
@@ -44,7 +44,7 @@ export async function resolveOptionalProjectId(
 /**
  * Resolve member names to ids, tolerating how people actually refer to each
  * other: full name, first name, then prefix. Unmatched names are dropped
- * rather than thrown — assigning to a departed teammate shouldn't fail the
+ * rather than thrown - assigning to a departed teammate shouldn't fail the
  * whole task creation.
  */
 export async function resolveAssignees(names?: string[]): Promise<string[]> {

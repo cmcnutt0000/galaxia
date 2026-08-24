@@ -1,12 +1,12 @@
 /**
- * Galaxia access control — server-only.
+ * Galaxia access control - server-only.
  *
  * `hud_users` is the allowlist: signing in with an allowed-domain
- * Google account is NOT enough — the email must also have a row here (added by
+ * Google account is NOT enough - the email must also have a row here (added by
  * an admin in the Admin tab). Each row carries a role and the set of views the
  * user can open. Admins implicitly get every view plus the Admin tab.
  *
- * Never import from "use client" components — go through /api/admin/users.
+ * Never import from "use client" components - go through /api/admin/users.
  */
 
 import { getDb } from "./db";
@@ -30,7 +30,7 @@ export interface HudUser {
 /**
  * The Google Workspace domain sign-in is restricted to, from Admin →
  * Integrations (or the ALLOWED_DOMAIN env var). Blank means any Google account
- * is allowed in — the hud_users allowlist is then the only gate.
+ * is allowed in - the hud_users allowlist is then the only gate.
  */
 export function allowedDomain(): string {
   return env.ALLOWED_DOMAIN.trim().toLowerCase();
@@ -71,7 +71,7 @@ async function ensureTable(): Promise<void> {
     });
     await db.execute({ sql: `UPDATE hud_users SET editable_views = allowed_views`, args: [] });
   } catch {
-    // column already exists — nothing to migrate
+    // column already exists - nothing to migrate
   }
 
   // No users are seeded: on a fresh install the first person to sign in becomes
@@ -298,7 +298,7 @@ export async function updateHudUser(
   }
 
   // Keep the invariant editable ⊆ allowed. If either list is touched, recompute
-  // both against the resulting allowed set — so narrowing access also drops the
+  // both against the resulting allowed set - so narrowing access also drops the
   // matching edit rights, and no write can leave an orphaned edit grant.
   if (patch.allowedViews !== undefined || patch.editableViews !== undefined) {
     const allowed = (patch.allowedViews ?? current?.allowedViews ?? []).filter((v) =>

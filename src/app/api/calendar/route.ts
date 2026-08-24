@@ -1,8 +1,8 @@
 /**
  * Calendar API routes.
  *
- * GET /api/calendar         — List upcoming events
- * POST /api/calendar        — Create a new event
+ * GET /api/calendar         - List upcoming events
+ * POST /api/calendar        - Create a new event
  */
 
 import { NextRequest, NextResponse } from "next/server";

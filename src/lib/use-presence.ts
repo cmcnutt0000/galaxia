@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * usePresence — global presence awareness via Yjs.
+ * usePresence - global presence awareness via Yjs.
  *
  * Broadcasts what the current user is doing (which view, which item they're
  * editing) and returns what all other users are doing.

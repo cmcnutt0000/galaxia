@@ -138,7 +138,7 @@ export default function NotesView({ user }: NotesViewProps) {
     }
   }, [editing, selectedId, setMyPresence]);
 
-  // Static lists rarely change while the Notes tab is open — load them once.
+  // Static lists rarely change while the Notes tab is open - load them once.
   const loadStatic = useCallback(async () => {
     const [t, p, m] = await Promise.all([
       store.listNoteTemplates(),
@@ -150,7 +150,7 @@ export default function NotesView({ user }: NotesViewProps) {
     setMembers(m);
   }, []);
 
-  // Notes + trash are what mutate — reload just these after a change.
+  // Notes + trash are what mutate - reload just these after a change.
   // The main list uses lightweight summaries (no full bodies).
   const reloadNotes = useCallback(async () => {
     const [n, tr] = await Promise.all([store.listNoteSummaries(), store.listTrashedNotes()]);
@@ -192,7 +192,7 @@ export default function NotesView({ user }: NotesViewProps) {
   });
 
   // Flatten pinned/unpinned (with section headers) into a single row list for
-  // virtualization — the list can be 600+ rows.
+  // virtualization - the list can be 600+ rows.
   const listRows = useMemo<ListRow[]>(() => {
     const cmp = sortBy === "meeting"
       ? (a: Note, b: Note) => (b.noteDate || "").localeCompare(a.noteDate || "")
@@ -653,7 +653,7 @@ function NoteDetail({
   const [suggestions, setSuggestions] = useState<ExtractedTaskSuggestion[]>([]);
   const [creatingIndex, setCreatingIndex] = useState<number | null>(null);
   const [creatingAll, setCreatingAll] = useState(false);
-  // Keys ("projectId::lowercased name") of existing active tasks — used to flag
+  // Keys ("projectId::lowercased name") of existing active tasks - used to flag
   // likely duplicates among extracted-task suggestions.
   const [existingTaskKeys, setExistingTaskKeys] = useState<Set<string>>(new Set());
 
@@ -821,7 +821,7 @@ function NoteDetail({
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data?.error) throw new Error(data?.error || `Request failed (${res.status})`);
       // The summarize route wrote to the DB directly (not via pm-data), so the
-      // read cache is stale — drop it before refreshing so the summary shows now.
+      // read cache is stale - drop it before refreshing so the summary shows now.
       store.invalidatePmCache();
       onSummarized();
       toast.success("Summary generated");
@@ -1043,7 +1043,7 @@ function NoteDetail({
         </div>
       </div>
 
-      {/* Live recording bar — shows the streaming transcript as it comes in */}
+      {/* Live recording bar - shows the streaming transcript as it comes in */}
       {(transcriber.state === "recording" || transcriber.state === "finalizing") && (
         <div className="flex items-center gap-2 border-b border-danger/30 bg-danger-light/60 px-20 py-1.5">
           <span className="flex h-2 w-2 shrink-0 animate-pulse rounded-full bg-danger" />
@@ -1179,7 +1179,7 @@ function NoteDetail({
                 <input type="time" value={noteTime} onChange={(e) => setNoteTime(e.target.value)} className="w-full rounded border border-border-light bg-surface px-2 py-1 text-xs focus:border-hblue-300 focus:outline-none" />
               </div>
 
-              {/* Categories — projects + note types combined */}
+              {/* Categories - projects + note types combined */}
               <div>
                 <label className="mb-1 block text-[10px] font-semibold text-muted">Categories</label>
                 <div className="space-y-0.5">

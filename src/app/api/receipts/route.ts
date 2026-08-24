@@ -2,11 +2,11 @@
  * Receipt reconciliation API (match-only).
  *
  * GET  /api/receipts?year=2026
- *   → { receipts } — previously approved receipts for that year.
+ *   → { receipts } - previously approved receipts for that year.
  *
  * POST /api/receipts   (multipart/form-data)
  *   fields: year, files[] (up to 20), optional hint (single-file re-match)
- *   → { results } — per file: a match candidate. NOTHING is uploaded or stored
+ *   → { results } - per file: a match candidate. NOTHING is uploaded or stored
  *      here; the file stays in the browser and is sent again on approval.
  */
 

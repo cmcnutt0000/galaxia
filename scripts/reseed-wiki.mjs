@@ -13,7 +13,7 @@
  * Modes:
  *   --dry-run    Print the plan; write nothing. (default if no mode given)
  *   --additive   Upsert every seed page by id. Existing non-seed pages are left
- *                untouched — new docs appear ALONGSIDE the old wiki for review.
+ *                untouched - new docs appear ALONGSIDE the old wiki for review.
  *   --replace    Upsert every seed page, AND move every other currently-active
  *                page to the trash (soft delete via deleted_at). Recoverable.
  *

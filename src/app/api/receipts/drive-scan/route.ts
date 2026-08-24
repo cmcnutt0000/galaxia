@@ -1,11 +1,11 @@
 /**
- * Bulk Google Drive receipt scan for a year — streams progress as SSE.
+ * Bulk Google Drive receipt scan for a year - streams progress as SSE.
  *
  * POST /api/receipts/drive-scan  { year }
  *
  * Lists the receipts folder (the year-named subfolder when present, else the
  * whole folder) recursively, reads each file's vendor/amount/date with Claude
- * vision — caching the result so unchanged files are never re-read — and
+ * vision - caching the result so unchanged files are never re-read - and
  * suggests a budget row for each. Already-linked files are skipped. Nothing is
  * uploaded or written until the user approves (see /api/receipts/approve).
  *
@@ -128,7 +128,7 @@ export async function POST(req: NextRequest) {
             cached: isCached,
           });
 
-          // Resolve the extracted fields — reuse the cache when the file is
+          // Resolve the extracted fields - reuse the cache when the file is
           // unchanged, otherwise download + read it once and cache the result.
           let fields: DriveExtract;
           let note = "";
@@ -165,7 +165,7 @@ export async function POST(req: NextRequest) {
           }
 
           // If the matched budget row already has a receipt, this receipt was
-          // approved before (here or via Gmail/manual) — don't surface it again.
+          // approved before (here or via Gmail/manual) - don't surface it again.
           if (match.bestMatch && match.alreadyLinked) {
             linkedCount++;
             continue;

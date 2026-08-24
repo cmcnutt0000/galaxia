@@ -1,5 +1,5 @@
 /**
- * staging site map — the admin-configured description of the sub-areas within
+ * staging site map - the admin-configured description of the sub-areas within
  * the single repository the staging/preview server clones.
  *
  * staging stages one git repo, so a "site" here is a sub-area *inside* that
@@ -32,7 +32,7 @@ export const DEFAULT_STAGING_SITES: StagingSite[] = [
 
 /**
  * parse the stored JSON site list. on empty, malformed, or a list with no valid
- * entries, fall back to the single-site default rather than throwing — a bad
+ * entries, fall back to the single-site default rather than throwing - a bad
  * setting must never take the staging UI down.
  */
 export function parseStagingSites(raw: string | undefined | null): StagingSite[] {
@@ -88,7 +88,7 @@ function joinUrl(urlBase: string, rest: string): string {
  *  - `<contentDir>/<rest>.md|.mdx` → `<urlBase>/<rest>/`.
  *
  * when several sites' dirs would match (overlapping roots), the longest
- * matching dir wins — the more specific site.
+ * matching dir wins - the more specific site.
  */
 export function urlForPath(path: string, sites: StagingSite[]): string | null {
   if (typeof path !== "string" || path === "") return null;
@@ -99,7 +99,7 @@ export function urlForPath(path: string, sites: StagingSite[]): string | null {
       .sort((a, b) => b.pagesDir.length - a.pagesDir.length)[0];
     if (!site) return null;
     let rest = path.slice(site.pagesDir.length, path.length - ".astro".length);
-    if (rest.includes("[")) return null; // dynamic route — no single URL
+    if (rest.includes("[")) return null; // dynamic route - no single URL
     rest = rest.replace(/(?:^|\/)index$/, ""); // whole or trailing index → root
     return joinUrl(site.urlBase, rest);
   }

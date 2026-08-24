@@ -1,8 +1,8 @@
 /**
  * Surveys API route.
  *
- * GET  /api/surveys         — List all surveys with response counts
- * POST /api/surveys         — Create a new survey
+ * GET  /api/surveys         - List all surveys with response counts
+ * POST /api/surveys         - Create a new survey
  */
 
 import { NextRequest, NextResponse } from "next/server";

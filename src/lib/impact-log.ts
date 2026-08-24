@@ -1,5 +1,5 @@
 /**
- * Impact Log — auto-generates public-facing activity entries
+ * Impact Log - auto-generates public-facing activity entries
  * when tasks are marked complete in the Gantt.
  *
  * Uses Claude Haiku to sanitize task names into neutral,

@@ -5,7 +5,7 @@
  * stored in the database (app_settings) so they take effect without a redeploy.
  *
  * Backed by /api/admin/settings (admin-only). Secret values are never sent to
- * the browser — a secret field only shows whether one is saved; typing a new
+ * the browser - a secret field only shows whether one is saved; typing a new
  * value overwrites it, and Clear removes the saved override (falling back to
  * the environment variable or default).
  */

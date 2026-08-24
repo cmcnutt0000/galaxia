@@ -1,5 +1,5 @@
 /**
- * Meeting notes — the Notes tab.
+ * Meeting notes - the Notes tab.
  *
  * Notes differ from wiki pages in one way that shapes every tool here: they are
  * edited live over Yjs while people are in the meeting. Two humans and the agent
@@ -223,7 +223,7 @@ export const noteTools: ToolDef[] = defineTools([
 
       if (conflict) {
         // Fail loudly with the current version so the model can re-read and
-        // re-apply its edit on top of the newer text. Errors are recoverable —
+        // re-apply its edit on top of the newer text. Errors are recoverable -
         // the agent loop hands this back and lets it retry.
         throw new Error(
           `Note ${noteId} changed while you were working on it (it is now version ${note?.version}, you passed ${input.version}). Someone else edited it, possibly right now. Call notes_get again, re-apply your change on top of the current body, and retry with the new version. Do not resend the body you already had.`,

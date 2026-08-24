@@ -4,7 +4,7 @@
  * GET /api/agent-tools
  *
  * Returns the tool surface as *this* caller would receive it, which is the
- * quickest way to answer "why won't the agent do X for me" — a tool missing
+ * quickest way to answer "why won't the agent do X for me" - a tool missing
  * here means the caller lacks that tab, not that the tool is broken.
  *
  * Importing the registry also runs its structural validation, so a bad tool

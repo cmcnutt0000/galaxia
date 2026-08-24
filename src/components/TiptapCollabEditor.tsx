@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * TiptapCollabEditor — Tiptap (rich WYSIWYG) + Yjs real-time collaboration.
+ * TiptapCollabEditor - Tiptap (rich WYSIWYG) + Yjs real-time collaboration.
  *
  * Same drop-in props as the old CodeMirror CollabEditor, but keeps full
  * formatting (headings, bold/italic, lists, checkboxes, code, quotes…) AND

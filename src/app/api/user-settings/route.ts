@@ -1,8 +1,8 @@
 /**
  * User settings API route.
  *
- * GET  /api/user-settings — Get current user's settings
- * POST /api/user-settings — Save settings
+ * GET  /api/user-settings - Get current user's settings
+ * POST /api/user-settings - Save settings
  */
 
 import { NextRequest, NextResponse } from "next/server";

@@ -1,5 +1,5 @@
 /**
- * Edit validator — checks Astro file edits for common mistakes before they
+ * Edit validator - checks Astro file edits for common mistakes before they
  * break the preview server.
  *
  * The #1 failure mode: Claude adds a component to the template but forgets

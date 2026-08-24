@@ -1,5 +1,5 @@
 /**
- * GET /api/config-status — for any signed-in user, which integration settings
+ * GET /api/config-status - for any signed-in user, which integration settings
  * are configured (booleans only, never values). The client uses this to show a
  * setup prompt on a tab whose integration isn't set up yet.
  */

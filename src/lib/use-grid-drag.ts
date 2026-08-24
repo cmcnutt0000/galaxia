@@ -1,5 +1,5 @@
 /**
- * useGridDrag — custom hook for pointer-based drag-to-move and resize
+ * useGridDrag - custom hook for pointer-based drag-to-move and resize
  * on a freeform dot-grid widget dashboard.
  */
 
@@ -257,7 +257,7 @@ export function useGridDrag({
       document.removeEventListener("pointerup", onPointerUp);
       cancelAnimationFrame(rafId.current);
     };
-    // ghostRect is used in onPointerUp — we need it fresh.
+    // ghostRect is used in onPointerUp - we need it fresh.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cellUnitX, cellUnitY, onPlacementsChange, ghostRect]);
 

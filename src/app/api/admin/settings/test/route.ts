@@ -1,5 +1,5 @@
 /**
- * POST /api/admin/settings/test — admin-only. Runs a lightweight authenticated
+ * POST /api/admin/settings/test - admin-only. Runs a lightweight authenticated
  * call against one integration using the currently-saved settings and reports
  * whether it works. Body: { test: "anthropic" | "deepgram" | "posthog" |
  * "google" | "github" | "preview" }.

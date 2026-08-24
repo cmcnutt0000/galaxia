@@ -12,7 +12,7 @@
 import type { StreamTexture, CalendarStream } from "@/types/pm";
 
 // ---------------------------------------------------------------------------
-// Dates (day-granular, local — YYYY-MM-DD parsed as local midnight)
+// Dates (day-granular, local - YYYY-MM-DD parsed as local midnight)
 // ---------------------------------------------------------------------------
 
 const MS_PER_DAY = 86_400_000;
@@ -46,7 +46,7 @@ export interface YearBounds {
   startMonth: number;
   start: Date;
   end: Date;
-  /** Inclusive day count — the denominator for every position. */
+  /** Inclusive day count - the denominator for every position. */
   totalDays: number;
 }
 

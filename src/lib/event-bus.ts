@@ -1,5 +1,5 @@
 /**
- * Galaxia Event Bus — lightweight client-side event system for cross-system awareness.
+ * Galaxia Event Bus - lightweight client-side event system for cross-system awareness.
  *
  * When things happen in Galaxia (task completed, PR merged, etc.), components emit
  * events that can trigger proactive AI suggestions.

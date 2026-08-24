@@ -72,7 +72,7 @@ export const env = {
     return cfg("PREVIEW_SITE_URL");
   },
 
-  // --- Turso (bootstrap — environment only) ---
+  // --- Turso (bootstrap - environment only) ---
   get TURSO_DATABASE_URL() {
     return process.env.TURSO_DATABASE_URL || "";
   },

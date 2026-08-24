@@ -748,7 +748,7 @@ function GlancePanel({ glance, loading, onReview }: {
 }
 
 // ---------------------------------------------------------------------------
-// Breakdown — pivot the year's expenses on any two dimensions
+// Breakdown - pivot the year's expenses on any two dimensions
 // ---------------------------------------------------------------------------
 
 const SERIES_COLORS = [
@@ -1061,7 +1061,7 @@ function ClassifyPanel({ year, onSaved }: { year: number; onSaved: () => void })
           You have view-only access to Paperwork — editing is disabled.
         </div>
       )}
-      {/* Organization details — still ours to set; nothing in the sheet holds them */}
+      {/* Organization details - still ours to set; nothing in the sheet holds them */}
       <section className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4">
         <h2 className="flex items-center gap-2 text-sm font-semibold">
           <Building2 className="h-4 w-4 text-[var(--muted-foreground)]" />
@@ -1102,7 +1102,7 @@ function ClassifyPanel({ year, onSaved }: { year: number; onSaved: () => void })
         )}
       </section>
 
-      {/* Programs — the taxonomy, editable here */}
+      {/* Programs - the taxonomy, editable here */}
       <section className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4">
         <h2 className="flex items-center gap-2 text-sm font-semibold">
           <Building2 className="h-4 w-4 text-[var(--muted-foreground)]" />
@@ -1181,7 +1181,7 @@ function ClassifyPanel({ year, onSaved }: { year: number; onSaved: () => void })
         </div>
       </section>
 
-      {/* How the ledger classifies — natural line derived, function from Programs above */}
+      {/* How the ledger classifies - natural line derived, function from Programs above */}
       <section className="rounded-lg border border-[var(--border)] bg-[var(--surface)]">
         <div className="border-b border-[var(--border)] p-4">
           <h2 className="text-sm font-semibold">Functional classification — {year}</h2>

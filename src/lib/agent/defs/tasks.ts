@@ -1,5 +1,5 @@
 /**
- * Projects and tasks — the Gantt tab.
+ * Projects and tasks - the Gantt tab.
  *
  * Reference implementation for the other def modules: schema and handler live
  * together, `view` decides who may call it, `risk` decides whether it pauses
@@ -207,7 +207,7 @@ export const taskTools: ToolDef[] = defineTools([
       // `updateTask` turns each key it receives into a column via
       // `fieldMap[key] || key`, so any key that isn't a real column lands in
       // the SQL verbatim. Forwarding the raw input therefore emitted
-      // `SET task_id = ?, state = ?` — neither is a column on `tasks`, so
+      // `SET task_id = ?, state = ?` - neither is a column on `tasks`, so
       // every call failed with "no such column: task_id".
       const patch: Parameters<typeof store.updateTask>[1] = {};
 

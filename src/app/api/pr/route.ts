@@ -4,10 +4,10 @@
  *
  * Each PR includes:
  *   reviewState: "CHANGES_REQUESTED" | "APPROVED" | null
- *   reviewComment: string | null   — body of the latest actionable review
- *   reviewer: string | null        — who left the review
- *   reviewedAt: string | null      — when the review was submitted
- *   hasNewCommits: boolean         — true if PR was updated after the latest review
+ *   reviewComment: string | null   - body of the latest actionable review
+ *   reviewer: string | null        - who left the review
+ *   reviewedAt: string | null      - when the review was submitted
+ *   hasNewCommits: boolean         - true if PR was updated after the latest review
  */
 
 import { NextResponse } from "next/server";

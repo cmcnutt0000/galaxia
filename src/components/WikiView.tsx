@@ -797,7 +797,7 @@ export default function WikiView({ projects }: WikiViewProps) {
                 )}
               </div>
 
-              {/* Edit — pinned bottom-left of the page panel */}
+              {/* Edit - pinned bottom-left of the page panel */}
               {!editing && (
                 <button
                   onClick={startEdit}

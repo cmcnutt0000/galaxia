@@ -2,7 +2,7 @@
  * The staging agent's system prompt.
  *
  * Tool definitions used to live here too, in a `TOOLS` array whose handlers sat
- * in a separate switch in `tool-executor.ts`. The two drifted — schemas without
+ * in a separate switch in `tool-executor.ts`. The two drifted - schemas without
  * handlers, handlers reading fields no schema offered. Each tool's schema and
  * handler now live together in one object under `lib/agent/defs/`.
  */

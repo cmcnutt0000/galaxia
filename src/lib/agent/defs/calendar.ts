@@ -1,8 +1,8 @@
 /**
- * Google Calendar — the caller's primary calendar.
+ * Google Calendar - the caller's primary calendar.
  *
  * `view` is null throughout: calendar has no Galaxia tab of its own, so there is no
- * tab permission to check. The gate is the Google OAuth token on the context —
+ * tab permission to check. The gate is the Google OAuth token on the context -
  * a user who signed in without it simply can't run these.
  */
 
@@ -172,7 +172,7 @@ export const calendarTools: ToolDef[] = defineTools([
     risk: "destructive",
     handler: async (input, ctx) => {
       const id = eventId(input.eventId);
-      // deleteEvent resolves to void — return the id so the model gets a
+      // deleteEvent resolves to void - return the id so the model gets a
       // confirmable result rather than an empty tool response.
       await calendar.deleteEvent(requireToken(ctx), id);
       return { deleted: true, eventId: id };

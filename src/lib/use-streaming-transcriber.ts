@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * useStreamingTranscriber — capture mic + computer/system audio and stream it
+ * useStreamingTranscriber - capture mic + computer/system audio and stream it
  * live to Deepgram's WebSocket for unbounded-length, speaker-labeled transcription.
  *
  * Why streaming (vs. uploading a finished recording): a serverless upload caps
@@ -139,7 +139,7 @@ export function useStreamingTranscriber(): UseStreamingTranscriber {
       return { started: false, systemAudio: false };
     }
 
-    // 1. Mic — required. Surface *why* it failed so a silent auto-deny is
+    // 1. Mic - required. Surface *why* it failed so a silent auto-deny is
     //    actionable (blocked permission vs. OS privacy vs. no device).
     let micStream: MediaStream;
     try {
@@ -154,14 +154,14 @@ export function useStreamingTranscriber(): UseStreamingTranscriber {
           ? "No microphone found. Connect/enable a mic and try again."
           : name === "NotReadableError" || name === "TrackStartError"
             ? "Your microphone is in use by another app. Close it and try again."
-            : // NotAllowedError / SecurityError — blocked by the browser or the OS.
+            : // NotAllowedError / SecurityError - blocked by the browser or the OS.
               "Microphone access is blocked. Click the mic/camera icon at the left of the address bar → Allow, and check Windows: Settings → Privacy & security → Microphone → let desktop apps access your microphone. Then reload.",
       );
       return { started: false, systemAudio: false };
     }
     streamsRef.current.push(micStream);
 
-    // 2. Computer/system audio — optional ("Share audio" in the picker).
+    // 2. Computer/system audio - optional ("Share audio" in the picker).
     let systemAudio = false;
     let displayStream: MediaStream | null = null;
     try {

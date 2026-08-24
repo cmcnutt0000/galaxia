@@ -10,7 +10,7 @@ import chromium from "@sparticuz/chromium";
 import puppeteer, { type Browser } from "puppeteer-core";
 
 // @sparticuz/chromium only runs on Linux (where Vercel executes). Key off the
-// platform, not env vars — `.env.local` may carry a stale VERCEL=1 from an
+// platform, not env vars - `.env.local` may carry a stale VERCEL=1 from an
 // earlier `vercel env pull`, which would wrongly route local dev to the Linux
 // binary. PUPPETEER_EXECUTABLE_PATH always wins if set.
 const isServerless = process.platform === "linux";

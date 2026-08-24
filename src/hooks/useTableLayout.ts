@@ -47,7 +47,7 @@ function scheduleSave() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ tableLayouts: JSON.stringify(layouts) }),
     }).catch(() => {
-      // Widths are a convenience — a failed save shouldn't surface an error.
+      // Widths are a convenience - a failed save shouldn't surface an error.
     });
   }, SAVE_DEBOUNCE_MS);
 }

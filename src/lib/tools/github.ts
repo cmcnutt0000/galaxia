@@ -1,5 +1,5 @@
 /**
- * GitHub API client — ported from worker/src/github.ts
+ * GitHub API client - ported from worker/src/github.ts
  *
  * Creates branches, commits, and pull requests via the GitHub REST API.
  */
@@ -255,7 +255,7 @@ export interface GitHubReview {
 }
 
 /**
- * List reviews on a PR — returns all reviews in chronological order.
+ * List reviews on a PR - returns all reviews in chronological order.
  */
 export async function listPRReviews(prNumber: number): Promise<GitHubReview[]> {
   return ghFetch<GitHubReview[]>(`/pulls/${prNumber}/reviews`);
@@ -326,7 +326,7 @@ export async function getRecentEvents(): Promise<GitHubEvent[]> {
 }
 
 // ---------------------------------------------------------------------------
-// Content changes — recent commits touching content directories
+// Content changes - recent commits touching content directories
 // ---------------------------------------------------------------------------
 
 export interface ContentCommit {
@@ -463,7 +463,7 @@ export async function createPRWithOperations(opts: {
 }): Promise<{ pr_url: string; pr_number: number; branch: string }> {
   const baseSha = await createBranch(opts.branchName);
 
-  // Build tree items — deletions use sha: null
+  // Build tree items - deletions use sha: null
   const treeItems = [];
   for (const op of opts.operations) {
     if (op.action === "delete") {
@@ -474,7 +474,7 @@ export async function createPRWithOperations(opts: {
         sha: null,
       });
     } else {
-      // create or modify — upload blob first
+      // create or modify - upload blob first
       const blob = await ghFetch<GitHubBlob>("/git/blobs", {
         method: "POST",
         body: JSON.stringify({ content: op.content || "", encoding: "utf-8" }),

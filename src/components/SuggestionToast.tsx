@@ -68,7 +68,7 @@ export default function SuggestionToast() {
       };
       setToasts((prev) => [...prev.slice(-2), toast]); // Keep max 3
     } catch {
-      // Silently fail — suggestions are non-critical
+      // Silently fail - suggestions are non-critical
     }
   }, []);
 

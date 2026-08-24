@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * useRealtimeData — real-time row sync for table-based data via Yjs.
+ * useRealtimeData - real-time row sync for table-based data via Yjs.
  *
  * Uses a Y.Map to broadcast a version counter. When any client writes
  * (add/edit/delete), it bumps the version. All other clients observe
@@ -103,7 +103,7 @@ export function useRealtimeData<T>(
     fetchData();
 
     const entry = getTableProvider(table);
-    if (!entry) return; // No WS URL — polling only, no realtime
+    if (!entry) return; // No WS URL - polling only, no realtime
     entryRef.current = entry;
     const versionMap = entry.doc.getMap("meta");
 

@@ -99,7 +99,7 @@ export default function WidgetCard({
         onPointerDown={(e) => onResizeStart({ bottom: true, right: true }, e)}
       />
 
-      {/* Visible resize grip — bottom right corner */}
+      {/* Visible resize grip - bottom right corner */}
       <div className="pointer-events-none absolute bottom-1 right-1 z-50 text-muted/30">
         <svg width="10" height="10" viewBox="0 0 10 10">
           <line x1="9" y1="1" x2="1" y2="9" stroke="currentColor" strokeWidth="1.5" />

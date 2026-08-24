@@ -19,7 +19,7 @@ import type { Session } from "next-auth";
 
 /**
  * A session that has cleared the gate. `user.email` is non-null by
- * construction — `gate()` returns 401 before this type is ever produced — so
+ * construction - `gate()` returns 401 before this type is ever produced - so
  * callers can read it without re-narrowing.
  */
 export type GatedSession = Session & {

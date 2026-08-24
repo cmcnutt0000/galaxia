@@ -6,7 +6,7 @@
  * - Fast (Haiku): Classification, routing, quick lookups
  *
  * Token budgets below are larger than they look. Opus 5 thinks by default, and
- * `max_tokens` caps thinking AND the visible response together — a ceiling
+ * `max_tokens` caps thinking AND the visible response together - a ceiling
  * sized for Sonnet's answer alone gets spent on reasoning and truncates
  * mid-sentence. Every primary-model budget was raised when we moved off Sonnet.
  */
@@ -14,7 +14,7 @@
 export const MODELS = {
   /** Complex reasoning, content creation, multi-tool conversations */
   primary: "claude-opus-5",
-  /** Classification, routing, simple suggestions — fast and cheap */
+  /** Classification, routing, simple suggestions - fast and cheap */
   fast: "claude-haiku-4-5-20251001",
 } as const;
 
@@ -34,7 +34,7 @@ export const MODEL_USAGE = {
   /** Orchestrator: route prompt to personas (~200ms) */
   /** Orchestrator: persona response (shorter than full chat).
    *  2048 was fine for a non-thinking Sonnet answer but is not a safe ceiling
-   *  once reasoning shares the budget — a persona could spend it all thinking
+   *  once reasoning shares the budget - a persona could spend it all thinking
    *  and return nothing. */
   /** Receipt reading + matching to budget rows (vision + reasoning) */
   receipt_match: { model: MODELS.primary, maxTokens: 4096 },
@@ -49,7 +49,7 @@ export const MODEL_USAGE = {
   /** Draft a CRM follow-up email from a template + deal/contact context */
   draft_followup_email: { model: MODELS.primary, maxTokens: 4096 },
   /** Describe each Zotero collection's scope so the router knows what each is
-   *  about — grounded in sample item titles; cached until collections change */
+   *  about - grounded in sample item titles; cached until collections change */
   /** Route the day's digest articles to Zotero collections in one batched call
-   *  (~$0.001) — pre-selects the Feed collection dropdown, user confirms */
+   *  (~$0.001) - pre-selects the Feed collection dropdown, user confirms */
 } as const;

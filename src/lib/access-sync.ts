@@ -1,5 +1,5 @@
 /**
- * Sync the Galaxia allowlist (`hud_users`) from a Google Sheet — server-only.
+ * Sync the Galaxia allowlist (`hud_users`) from a Google Sheet - server-only.
  *
  * The sheet's TABS map to Galaxia views: a tab named "Budget" (or "budget")
  * lists the people who should have Budget access. An email is read as "should
@@ -141,7 +141,7 @@ export interface AccessDiff {
   creates: { email: string; views: ViewMode[] }[];
   updates: { email: string; from: ViewMode[]; to: ViewMode[] }[];
   deletes: { email: string; views: ViewMode[] }[];
-  /** Emails in the sheet that are currently admins — left untouched. */
+  /** Emails in the sheet that are currently admins - left untouched. */
   skippedAdmins: string[];
   recognizedTabs: SheetAccess["recognizedTabs"];
   unknownTabs: string[];

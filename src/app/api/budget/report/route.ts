@@ -135,7 +135,7 @@ export async function POST(req: NextRequest) {
       }
     }
   } catch {
-    // Non-critical — continue without projected data
+    // Non-critical - continue without projected data
   }
 
   // Bucket summary
@@ -270,7 +270,7 @@ Keep the summary to 1-2 sentences. Keep each bullet to one short sentence with a
     const text =
       aiData.content?.[0]?.type === "text" ? aiData.content[0].text : "";
 
-    // Parse the JSON response — handle potential truncation from token limits
+    // Parse the JSON response - handle potential truncation from token limits
     let cleaned = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
 
     // If the response was truncated, try to repair the JSON

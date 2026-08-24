@@ -2,7 +2,7 @@
  * Whole-database backup and restore for Galaxia's Turso (libSQL) database.
  *
  * The Turso database is the only copy of everything the team types into the
- * Galaxia — tasks, notes, wiki, contacts, calendar dates, avatars,
+ * Galaxia - tasks, notes, wiki, contacts, calendar dates, avatars,
  * settings. The budget sheet is the book of record for money and the sites are
  * in git, but nothing else here exists anywhere else.
  *
@@ -28,7 +28,7 @@ export const BACKUP_FORMAT = 1;
 /** Rows read per query. Keeps one big table from being a single huge response. */
 const PAGE_SIZE = 5_000;
 
-/** A `sqlite_master` entry — the DDL needed to rebuild one schema object. */
+/** A `sqlite_master` entry - the DDL needed to rebuild one schema object. */
 export interface SchemaObject {
   name: string;
   type: "table" | "index" | "trigger" | "view";
@@ -47,7 +47,7 @@ export interface BackupTable {
 export interface BackupFile {
   format: number;
   generatedAt: string;
-  /** Host only — never the auth token. */
+  /** Host only - never the auth token. */
   database: string;
   tableCount: number;
   rowCount: number;
@@ -88,7 +88,7 @@ export function backupDb(): Client {
  * a lossy stand-in.
  *
  * In bigint mode every integer arrives as a BigInt, so the ones that fit a JS
- * number are written as plain numbers — a backup someone may have to read by
+ * number are written as plain numbers - a backup someone may have to read by
  * eye at 2am shouldn't wrap every id in a tag to no purpose.
  */
 function encodeValue(v: unknown): unknown {
@@ -211,7 +211,7 @@ export interface RestoreResult {
  *
  * `replace` drops each table the backup carries before recreating it. Without
  * it, restoring onto a database that already has those tables fails rather
- * than silently merging two different states — a half-merged restore is worse
+ * than silently merging two different states - a half-merged restore is worse
  * than a failed one.
  *
  * Intended for a fresh database. The CLI wrapper requires an explicit flag.
@@ -267,7 +267,7 @@ export async function restoreDatabase(
 
 const NAME_RE = /^hud-backup-(\d{4}-\d{2}-\d{2})T(\d{2})(\d{2})(\d{2})Z\.json\.gz$/;
 
-/** `hud-backup-2026-08-09T031500Z.json.gz` — sorts chronologically by name. */
+/** `hud-backup-2026-08-09T031500Z.json.gz` - sorts chronologically by name. */
 export function backupFileName(at: Date): string {
   const iso = at.toISOString();
   return `hud-backup-${iso.slice(0, 10)}T${iso.slice(11, 13)}${iso.slice(14, 16)}${iso.slice(17, 19)}Z.json.gz`;
@@ -303,11 +303,11 @@ const DAY_MS = 86_400_000;
  *
  * Two passes: within a single UTC day only the newest run survives (a manual
  * run shouldn't cost a day of history), then the surviving days thin out with
- * age — everything for two weeks, Sundays for two months, first-of-month for
+ * age - everything for two weeks, Sundays for two months, first-of-month for
  * two years.
  *
  * Pure, so the policy is testable without touching Drive. Files whose names
- * aren't ours are never returned — this only ever deletes its own output.
+ * aren't ours are never returned - this only ever deletes its own output.
  */
 export function selectExpired(
   files: { id: string; name: string }[],
@@ -331,7 +331,7 @@ export function selectExpired(
 
   // The newest backup is never deleted, however old it is. If the cron has
   // been failing for a month, the last good copy is the one thing that must
-  // survive — an expiry rule that tidies it away has it exactly backwards.
+  // survive - an expiry rule that tidies it away has it exactly backwards.
   const newest = dated.reduce<{ id: string; at: Date } | null>(
     (best, f) => (!best || f.at > best.at ? f : best),
     null

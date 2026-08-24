@@ -1,5 +1,5 @@
 /**
- * Gmail API client — uses the user's OAuth access token (gmail.readonly scope).
+ * Gmail API client - uses the user's OAuth access token (gmail.readonly scope).
  * Direct REST calls to the Gmail v1 API, mirroring the calendar client.
  */
 
@@ -138,7 +138,7 @@ export async function searchMessages(
   );
   const ids = (list.messages || []).map((m) => m.id);
   // metadata format = headers + MIME structure (incl. attachment ids), no body
-  // payloads — far lighter than `full`. Fetched in parallel.
+  // payloads - far lighter than `full`. Fetched in parallel.
   const headers = "metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date";
   const summaries = await Promise.all(
     ids.map(async (id): Promise<EmailSummary> => {

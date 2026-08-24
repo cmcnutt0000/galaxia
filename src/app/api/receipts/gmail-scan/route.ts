@@ -1,11 +1,11 @@
 /**
- * Bulk Gmail receipt scan for a month — streams progress as SSE.
+ * Bulk Gmail receipt scan for a month - streams progress as SSE.
  *
  * POST /api/receipts/gmail-scan  { year, month }
  *
  * For each expense row in that month whose column G is empty, search the user's
  * Gmail for the exact amount within a date window and ask Claude which email is
- * the receipt. Returns a *descriptor* per match — nothing is uploaded or stored
+ * the receipt. Returns a *descriptor* per match - nothing is uploaded or stored
  * until the user approves (see /api/receipts/approve).
  *
  * Streams events (`data: {json}\n\n`):
@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
               const openRows = rows.filter((r) => !gustoMatched.has(`${r.sheet}:${r.row}`));
               // One Gusto email is one payroll run: every matched line shares
               // the email as its receipt, so the whole run is ONE candidate
-              // carrying a `group` — approving it links every row at once.
+              // carrying a `group` - approving it links every row at once.
               const matches = matchGustoLinesToRows(lines, openRows, iso || undefined);
               if (!matches.length) continue;
               const group = matches.map(({ line, row }) => {
@@ -160,7 +160,7 @@ export async function POST(req: NextRequest) {
             controller.close();
             return;
           }
-          // Non-fatal — continue with the normal per-row amount search.
+          // Non-fatal - continue with the normal per-row amount search.
           send({
             type: "progress",
             index: 0,
@@ -209,7 +209,7 @@ export async function POST(req: NextRequest) {
             }
 
             // Decide the source (attachment vs body) but DO NOT fetch/store it yet.
-            // Prefer a PDF attachment whenever the matched email carries one — an
+            // Prefer a PDF attachment whenever the matched email carries one - an
             // attached PDF invoice/receipt is always a better artifact than a
             // rendered email body. Otherwise fall back to Claude's pick (e.g. an
             // image receipt it flagged), and finally to the email body.

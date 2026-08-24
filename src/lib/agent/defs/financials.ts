@@ -1,5 +1,5 @@
 /**
- * Printable financial statements — the Financials tab.
+ * Printable financial statements - the Financials tab.
  *
  * These read the same cash book the Budget tab does, but shaped into the
  * documents an accountant, auditor, or 990 preparer asks for. The agent can
@@ -9,7 +9,7 @@
  *
  * Every tool here is read-only. The functional split used to be settable from
  * the agent, back when it lived in Turso; it now comes out of the ledger's own
- * fund and Program Category columns, so there is nothing to write — changing a
+ * fund and Program Category columns, so there is nothing to write - changing a
  * classification means changing the spreadsheet.
  */
 

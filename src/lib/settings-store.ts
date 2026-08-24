@@ -1,5 +1,5 @@
 /**
- * Runtime settings store — server-only.
+ * Runtime settings store - server-only.
  *
  * Integration secrets and config (see `settings-schema.ts`) live in the
  * `app_settings` table so they can be set from Admin → Integrations instead of
@@ -10,7 +10,7 @@
  * Resolution order (in `env.ts`): saved DB value → environment variable →
  * built-in default.
  *
- * Never import this from a "use client" component — it talks to the database
+ * Never import this from a "use client" component - it talks to the database
  * directly. The client uses `/api/admin/settings` (admin-only).
  */
 
@@ -65,7 +65,7 @@ export async function refreshSettings(): Promise<void> {
 
 /**
  * Synchronous best-effort read of the cache. Returns undefined when the cache
- * is cold (first request after boot) — callers fall back to process.env. A
+ * is cold (first request after boot) - callers fall back to process.env. A
  * cold read kicks off a background load so the next read is warm.
  */
 export function settingsCacheGet(key: string): string | undefined {

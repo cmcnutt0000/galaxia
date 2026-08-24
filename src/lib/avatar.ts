@@ -9,7 +9,7 @@
  *
  * "Which thumb" is a seed suffix rather than a set of feature switches. The
  * thumbs style has one body shape and draws the face from the seed, so varying
- * the seed is what actually produces a different-looking thumb — and variant 0
+ * the seed is what actually produces a different-looking thumb - and variant 0
  * is the bare email, which is exactly the picture everyone already has.
  *
  * Client-safe: pure string building, no database.
@@ -25,7 +25,7 @@ const API = "https://api.dicebear.com/9.x/thumbs/svg";
  * How many thumbs the picker offers. Variant 0 is the plain email seed.
  *
  * The set is this big because a thumb is a random draw from its seed, not a
- * menu of designed options — there is no shortlist worth curating, so the
+ * menu of designed options - there is no shortlist worth curating, so the
  * picker scrubs through them instead of laying them all out.
  */
 export const AVATAR_VARIANTS = 200;
@@ -33,7 +33,7 @@ export const AVATAR_VARIANTS = 200;
 /**
  * ROYGBIV, twice over. Both lists run in spectrum order and line up index for
  * index, but the thumb takes the saturated tone and the disc behind it the
- * tint of the same hue — picking red for both has to stay legible, and a red
+ * tint of the same hue - picking red for both has to stay legible, and a red
  * thumb on a red ground would not be.
  */
 export const AVATAR_SHAPE_COLORS: string[] = [
@@ -63,7 +63,7 @@ export const DEFAULT_BACKGROUND = AVATAR_COLORS[0];
 const SHAPE_SET = new Set(AVATAR_SHAPE_COLORS);
 const COLOR_SET = new Set(AVATAR_COLORS);
 
-/** The subset of a member this module needs — anything member-shaped fits. */
+/** The subset of a member this module needs - anything member-shaped fits. */
 export interface AvatarSubject {
   email?: string | null;
   name?: string | null;
@@ -103,7 +103,7 @@ export interface AvatarChoice {
   color?: string | null;
 }
 
-/** Avatar URL for an explicit choice — used by the picker's previews. */
+/** Avatar URL for an explicit choice - used by the picker's previews. */
 export function avatarUrl(base: string, choice: AvatarChoice, size = 24): string {
   const params = new URLSearchParams({
     seed: variantSeed(base || "user", choice.variant),
@@ -136,7 +136,7 @@ export function memberAvatar(subject: AvatarSubject, size = 24): string {
 }
 
 /**
- * Avatar for a bare seed — an email or id with no member row behind it. Always
+ * Avatar for a bare seed - an email or id with no member row behind it. Always
  * the default look, since there is no stored choice to honor.
  */
 export function seedAvatar(seed: string, size = 24): string {

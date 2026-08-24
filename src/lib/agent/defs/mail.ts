@@ -1,5 +1,5 @@
 /**
- * Gmail search — read-only.
+ * Gmail search - read-only.
  *
  * `view: null` for the same reason as calendar: there's no Mail tab in Galaxia,
  * so these are gated by the Google OAuth token rather than by a tab permission.
@@ -12,7 +12,7 @@
 import { extractBody, getMessage, searchMessages } from "@/lib/gmail";
 import { defineTools, type ToolContext, type ToolDef } from "../registry";
 
-/** Calendar and mail share this — both are Google-token-gated, not tab-gated. */
+/** Calendar and mail share this - both are Google-token-gated, not tab-gated. */
 function requireToken(ctx: ToolContext): string {
   if (!ctx.accessToken) {
     throw new Error("Gmail requires sign-in with Google. Please re-login.");

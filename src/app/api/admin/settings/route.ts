@@ -1,11 +1,11 @@
 /**
  * Integration settings API (Admin → Integrations). Admin-only.
  *
- * GET  /api/admin/settings — for each schema key: whether a value is saved in
+ * GET  /api/admin/settings - for each schema key: whether a value is saved in
  *      the database, whether one is present in the environment, and (for
  *      non-secret keys only) the current effective value. Secret values are
  *      never returned.
- * POST /api/admin/settings — save { key, value }. An empty value clears the
+ * POST /api/admin/settings - save { key, value }. An empty value clears the
  *      saved override (falling back to the environment/default).
  */
 

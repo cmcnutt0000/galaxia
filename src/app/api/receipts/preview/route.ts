@@ -1,5 +1,5 @@
 /**
- * View-only preview of a Gmail receipt candidate — re-fetches from Gmail and
+ * View-only preview of a Gmail receipt candidate - re-fetches from Gmail and
  * streams it inline. Persists nothing.
  *
  * GET /api/receipts/preview?messageId=…&mode=attachment&attachmentId=…
@@ -14,7 +14,7 @@ import { env } from "@/lib/env";
 
 /**
  * Headers for previewed content. The body can be attacker-supplied HTML (an
- * emailed "receipt"), served on our own origin — so a locked-down CSP with
+ * emailed "receipt"), served on our own origin - so a locked-down CSP with
  * `script-src 'none'` is required or it becomes stored XSS. `nosniff` stops a
  * mislabelled body being reinterpreted as HTML. Filenames are quote/newline
  * stripped so they can't break out of the header.
@@ -40,10 +40,10 @@ export async function GET(req: NextRequest) {
 
   const sp = req.nextUrl.searchParams;
 
-  // Drive receipt preview — streamed via the service account (no user OAuth).
+  // Drive receipt preview - streamed via the service account (no user OAuth).
   const driveFileId = sp.get("fileId") || "";
   if (sp.get("source") === "drive" && driveFileId) {
-    // Confine to the receipts folder tree — the service account can also read the
+    // Confine to the receipts folder tree - the service account can also read the
     // backup folder, so an arbitrary fileId must not be streamable from here.
     const receiptsFolder = env.GOOGLE_DRIVE_RECEIPTS_FOLDER_ID;
     if (!receiptsFolder || !(await isUnderFolder(driveFileId, receiptsFolder))) {

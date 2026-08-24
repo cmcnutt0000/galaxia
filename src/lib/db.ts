@@ -1,5 +1,5 @@
 /**
- * Database client — Turso (libSQL) for persistent shared storage.
+ * Database client - Turso (libSQL) for persistent shared storage.
  *
  * All Galaxia data (projects, tasks, wiki, contacts, newsletters, members,
  * user settings) lives here so it's shared across all team members.
@@ -133,7 +133,7 @@ export async function migrate(): Promise<void> {
       )`,
       args: [],
     },
-    // Contact suggestions the user rejected during a Gmail sync — kept so the
+    // Contact suggestions the user rejected during a Gmail sync - kept so the
     // same address is never surfaced again.
     {
       sql: `CREATE TABLE IF NOT EXISTS contact_rejections (
@@ -224,7 +224,7 @@ export async function migrate(): Promise<void> {
       )`,
       args: [],
     },
-    // Sent-newsletter archives — a titled snapshot of the queue at send time.
+    // Sent-newsletter archives - a titled snapshot of the queue at send time.
     // `items` is a JSON array of the archived queue items ({id,text,link,source,createdAt}).
     {
       sql: `CREATE TABLE IF NOT EXISTS newsletter_archives (
@@ -353,7 +353,7 @@ export async function migrate(): Promise<void> {
       args: [],
     },
     // Drive receipt scan cache. One row per Google Drive file the receipts
-    // scanner has read. `modified_time` is the Drive file's modifiedTime — if it
+    // scanner has read. `modified_time` is the Drive file's modifiedTime - if it
     // changes, the file is re-read; otherwise the cached vendor/amount/date are
     // reused so we never re-run vision on an unchanged file. `status` flips to
     // 'linked' once the file is attached to a budget row, which drops it from
@@ -380,7 +380,7 @@ export async function migrate(): Promise<void> {
       args: [],
     },
     // Functional expense classification (Financials tab). One row per
-    // (bucket, category) pair a human has reviewed — unreviewed pairs are
+    // (bucket, category) pair a human has reviewed - unreviewed pairs are
     // derived at read time and never written here, so `reviewed` is always 1
     // and the absence of a row is itself the signal. `scope` is a bucket or '*'.
     {
@@ -408,7 +408,7 @@ export async function migrate(): Promise<void> {
       )`,
       args: [],
     },
-    // Whiteboards (Excalidraw canvases — live collab via Yjs, durable snapshot here)
+    // Whiteboards (Excalidraw canvases - live collab via Yjs, durable snapshot here)
     {
       sql: `CREATE TABLE IF NOT EXISTS whiteboards (
         id TEXT PRIMARY KEY,
@@ -420,7 +420,7 @@ export async function migrate(): Promise<void> {
       )`,
       args: [],
     },
-    // TCLC calendar events — the date/time stream on the TCLC timeline.
+    // TCLC calendar events - the date/time stream on the TCLC timeline.
     // Deliberately thinner than a task: no assignee, no status, no project.
     // Anything that needs an owner or a done state should be a task instead.
     {
@@ -442,7 +442,7 @@ export async function migrate(): Promise<void> {
       )`,
       args: [],
     },
-    // TCLC activities — the recurring things a task's effective dates point
+    // TCLC activities - the recurring things a task's effective dates point
     // at ("Student Survey"). A name, not a date: the dates live on the tasks,
     // so a rename here reaches every one of them at once.
     {
@@ -486,13 +486,13 @@ export async function migrate(): Promise<void> {
     { sql: `CREATE INDEX IF NOT EXISTS idx_receipts_year ON receipts(year)`, args: [] },
   ]);
 
-  // Add version columns for optimistic locking (idempotent — ignores if already exists)
+  // Add version columns for optimistic locking (idempotent - ignores if already exists)
   const versionTables = ["projects", "tasks", "wiki_pages", "newsletters", "contacts", "notes", "note_templates", "grants", "deals", "whiteboards", "calendar_events", "tclc_activities", "calendar_streams"];
   for (const table of versionTables) {
     try {
       await db.execute({ sql: `ALTER TABLE ${table} ADD COLUMN version INTEGER NOT NULL DEFAULT 1`, args: [] });
     } catch {
-      // Column already exists — safe to ignore
+      // Column already exists - safe to ignore
     }
   }
 
@@ -500,32 +500,32 @@ export async function migrate(): Promise<void> {
   try {
     await db.execute({ sql: `ALTER TABLE user_settings ADD COLUMN table_layouts TEXT NOT NULL DEFAULT '{}'`, args: [] });
   } catch {
-    // Column already exists — safe to ignore
+    // Column already exists - safe to ignore
   }
 
-  // Per-user, per-view UI state, keyed by view id — small things a view should
+  // Per-user, per-view UI state, keyed by view id - small things a view should
   // reopen on, like the school year the TCLC board was last left on.
   try {
     await db.execute({ sql: `ALTER TABLE user_settings ADD COLUMN view_state TEXT NOT NULL DEFAULT '{}'`, args: [] });
   } catch {
-    // Column already exists — safe to ignore
+    // Column already exists - safe to ignore
   }
 
-  // Add cohort column to tasks (idempotent — TCLC program cohort)
+  // Add cohort column to tasks (idempotent - TCLC program cohort)
   try {
     await db.execute({ sql: `ALTER TABLE tasks ADD COLUMN cohort TEXT NOT NULL DEFAULT ''`, args: [] });
   } catch {
-    // Column already exists — safe to ignore
+    // Column already exists - safe to ignore
   }
 
-  // Add links column to tasks (idempotent — attached reference links, JSON array)
+  // Add links column to tasks (idempotent - attached reference links, JSON array)
   try {
     await db.execute({ sql: `ALTER TABLE tasks ADD COLUMN links TEXT NOT NULL DEFAULT '[]'`, args: [] });
   } catch {
-    // Column already exists — safe to ignore
+    // Column already exists - safe to ignore
   }
 
-  // Add the avatar choice to members (idempotent — which thumb, what color
+  // Add the avatar choice to members (idempotent - which thumb, what color
   // the thumb is, and the color behind it)
   for (const col of [
     "avatar_variant INTEGER NOT NULL DEFAULT 0",
@@ -535,25 +535,25 @@ export async function migrate(): Promise<void> {
     try {
       await db.execute({ sql: `ALTER TABLE members ADD COLUMN ${col}`, args: [] });
     } catch {
-      // Column already exists — safe to ignore
+      // Column already exists - safe to ignore
     }
   }
 
-  // Add effective_dates to tasks (idempotent — the days a TCLC task lands on
+  // Add effective_dates to tasks (idempotent - the days a TCLC task lands on
   // the cohort board, JSON array of YYYY-MM-DD)
   try {
     await db.execute({ sql: `ALTER TABLE tasks ADD COLUMN effective_dates TEXT NOT NULL DEFAULT '[]'`, args: [] });
   } catch {
-    // Column already exists — safe to ignore
+    // Column already exists - safe to ignore
   }
 
-  // Add link + source columns to ideas (idempotent — newsletter queue items
+  // Add link + source columns to ideas (idempotent - newsletter queue items
   // carry an optional URL and a provenance note)
   for (const col of ["link", "source"]) {
     try {
       await db.execute({ sql: `ALTER TABLE ideas ADD COLUMN ${col} TEXT`, args: [] });
     } catch {
-      // Column already exists — safe to ignore
+      // Column already exists - safe to ignore
     }
   }
 
@@ -561,14 +561,14 @@ export async function migrate(): Promise<void> {
   try {
     await db.execute({ sql: `ALTER TABLE notes ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0`, args: [] });
   } catch {
-    // Column already exists — safe to ignore
+    // Column already exists - safe to ignore
   }
 
   // Add deleted_at column to notes for soft delete (idempotent)
   try {
     await db.execute({ sql: `ALTER TABLE notes ADD COLUMN deleted_at TEXT`, args: [] });
   } catch {
-    // Column already exists — safe to ignore
+    // Column already exists - safe to ignore
   }
 
   // Add nickname + description + probability columns to deals (idempotent, TEXT)
@@ -576,7 +576,7 @@ export async function migrate(): Promise<void> {
     try {
       await db.execute({ sql: `ALTER TABLE deals ADD COLUMN ${col} TEXT NOT NULL DEFAULT ''`, args: [] });
     } catch {
-      // Column already exists — safe to ignore
+      // Column already exists - safe to ignore
     }
   }
   // Add fiscal-year prediction columns to deals (idempotent, numeric)
@@ -584,14 +584,14 @@ export async function migrate(): Promise<void> {
     try {
       await db.execute({ sql: `ALTER TABLE deals ADD COLUMN ${col} REAL NOT NULL DEFAULT 0`, args: [] });
     } catch {
-      // Column already exists — safe to ignore
+      // Column already exists - safe to ignore
     }
   }
   // Add deleted_at column to deals for soft delete + recovery (idempotent)
   try {
     await db.execute({ sql: `ALTER TABLE deals ADD COLUMN deleted_at TEXT`, args: [] });
   } catch {
-    // Column already exists — safe to ignore
+    // Column already exists - safe to ignore
   }
 
   // Add state + cohort columns to contacts (idempotent)
@@ -599,41 +599,41 @@ export async function migrate(): Promise<void> {
     try {
       await db.execute({ sql: `ALTER TABLE contacts ADD COLUMN ${col} TEXT NOT NULL DEFAULT ''`, args: [] });
     } catch {
-      // Column already exists — safe to ignore
+      // Column already exists - safe to ignore
     }
   }
 
-  // Add main-contact link + nickname columns to grants (idempotent) — mirrors
+  // Add main-contact link + nickname columns to grants (idempotent) - mirrors
   // the Deal → CRMContact pattern so Grants shares the CRM's contact machinery
   for (const col of ["contact_id", "nickname"]) {
     try {
       await db.execute({ sql: `ALTER TABLE grants ADD COLUMN ${col} TEXT NOT NULL DEFAULT ''`, args: [] });
     } catch {
-      // Column already exists — safe to ignore
+      // Column already exists - safe to ignore
     }
   }
 
-  // Add awarded_date to grants (idempotent, nullable) — the date an "awarded"
+  // Add awarded_date to grants (idempotent, nullable) - the date an "awarded"
   // grant was actually awarded, so budget projections can filter by grant year.
   try {
     await db.execute({ sql: `ALTER TABLE grants ADD COLUMN awarded_date TEXT`, args: [] });
   } catch {
-    // Column already exists — safe to ignore
+    // Column already exists - safe to ignore
   }
 
-  // Add submitted_date to grants (idempotent, nullable) — the date an application
+  // Add submitted_date to grants (idempotent, nullable) - the date an application
   // was submitted, shown next to the deadline.
   try {
     await db.execute({ sql: `ALTER TABLE grants ADD COLUMN submitted_date TEXT`, args: [] });
   } catch {
-    // Column already exists — safe to ignore
+    // Column already exists - safe to ignore
   }
 
   // Add aliases column to contacts (idempotent, JSON array)
   try {
     await db.execute({ sql: `ALTER TABLE contacts ADD COLUMN aliases TEXT NOT NULL DEFAULT '[]'`, args: [] });
   } catch {
-    // Column already exists — safe to ignore
+    // Column already exists - safe to ignore
   }
 
   // Add project_ids/state/cohort to domain rules (idempotent, nullable)
@@ -641,7 +641,7 @@ export async function migrate(): Promise<void> {
     try {
       await db.execute({ sql: `ALTER TABLE contact_domain_rules ADD COLUMN ${col} TEXT`, args: [] });
     } catch {
-      // Column already exists — safe to ignore
+      // Column already exists - safe to ignore
     }
   }
 }

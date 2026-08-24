@@ -1,12 +1,12 @@
 /**
- * CRM contacts — the Contacts tab.
+ * CRM contacts - the Contacts tab.
  *
  * The shared people/organization directory. Deals (`Deal.contactId`) and
  * grants (`Grant.contactId`) both point at rows created here, so this is the
  * table to reach for first when another tool wants a contact id.
  *
- * Gmail-side features of the tab — draft creation and the sync candidate
- * scanner — are deliberately not exposed: they read and write the caller's
+ * Gmail-side features of the tab - draft creation and the sync candidate
+ * scanner - are deliberately not exposed: they read and write the caller's
  * mailbox, which is a wider blast radius than a CRM edit.
  */
 
@@ -65,7 +65,7 @@ export const contactTools: ToolDef[] = defineTools([
     view: "crm",
     risk: "read",
     handler: async (input) => {
-      // The store has no filtered query — the directory is small enough to
+      // The store has no filtered query - the directory is small enough to
       // filter here, and the model needs *some* way to search by name.
       const contacts = await store.listContacts();
       const query = str(input.query)?.toLowerCase();
@@ -210,7 +210,7 @@ export const contactTools: ToolDef[] = defineTools([
       //
       // `updateContact` turns each key it receives into a column via
       // `fieldMap[key] || key`, so a key that isn't a real column lands in the
-      // SQL verbatim — forwarding raw input would emit
+      // SQL verbatim - forwarding raw input would emit
       // `SET contact_id = ?, project_identifiers = ?` and fail the whole call.
       const patch: Parameters<typeof store.updateContact>[1] = {};
 

@@ -46,7 +46,7 @@ type Choice = "approve" | "decline";
  * What each destructive tool actually does, in a person's terms.
  *
  * `consequence` is condensed from the tool's own description in
- * lib/agent/defs/*.ts — the model and the operator should be reading the same
+ * lib/agent/defs/*.ts - the model and the operator should be reading the same
  * warning. `reversible` splits the genuine one-way doors (hard deletes, a merge
  * to main, writes into the books) from the soft deletes that land in a trash
  * someone can dig them out of.

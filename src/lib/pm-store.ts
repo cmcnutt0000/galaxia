@@ -1,5 +1,5 @@
 /**
- * PM data store — Turso (libSQL) backed.
+ * PM data store - Turso (libSQL) backed.
  *
  * All data is shared across team members via the Turso database.
  * JSON arrays (assignees, labels, tags, etc.) are stored as TEXT columns.
@@ -357,7 +357,7 @@ export async function upsertMember(data: { name: string; email: string; avatarUr
   await ensureInit();
   const db = getDb();
   const id = generateId();
-  // Deliberately does not touch the avatar_* choice columns — this runs on
+  // Deliberately does not touch the avatar_* choice columns - this runs on
   // every sign-in, and a Google profile refresh must not undo someone's pick.
   await db.execute({
     sql: `INSERT INTO members (id, name, email, avatar_url) VALUES (?, ?, ?, ?)
@@ -372,7 +372,7 @@ export async function upsertMember(data: { name: string; email: string; avatarUr
 /**
  * Save the avatar someone picked. Keyed by email rather than id because the
  * caller is the signed-in user, and the session carries an email, not a member
- * id. Every value is validated here, not just in the picker — they end up in a
+ * id. Every value is validated here, not just in the picker - they end up in a
  * URL other people's browsers load.
  */
 export async function setMemberAvatar(
@@ -485,7 +485,7 @@ async function modifyNewsletterSections(
     const newSections = transform(nl.sections);
     const ts = now();
 
-    // Write back with version check — fails if another user modified between read and write
+    // Write back with version check - fails if another user modified between read and write
     const { rowsAffected } = await db.execute({
       sql: "UPDATE newsletters SET sections = ?, version = version + 1, updated_at = ? WHERE id = ? AND version = ?",
       args: [JSON.stringify(newSections), ts, newsletterId, currentVersion],
@@ -494,9 +494,9 @@ async function modifyNewsletterSections(
     if (rowsAffected > 0) {
       return getNewsletter(newsletterId);
     }
-    // Version mismatch — retry with fresh data
+    // Version mismatch - retry with fresh data
   }
-  // Both attempts failed — return current state
+  // Both attempts failed - return current state
   return getNewsletter(newsletterId);
 }
 
@@ -538,7 +538,7 @@ export interface NewsletterIdea {
   text: string;
   /** Optional URL attached to the item (e.g. the published article, PR, or doc). */
   link: string | null;
-  /** Where the item came from — e.g. "Task: Launch page", "PR #42". null if added by hand. */
+  /** Where the item came from - e.g. "Task: Launch page", "PR #42". null if added by hand. */
   source: string | null;
   createdAt: string;
 }
@@ -707,7 +707,7 @@ export async function deleteContact(id: string): Promise<boolean> {
 
 // --- Contact suggestion rejections (Gmail sync) ---
 
-/** Emails the user has dismissed from the Gmail sync — never suggest these again. */
+/** Emails the user has dismissed from the Gmail sync - never suggest these again. */
 export async function listContactRejections(): Promise<string[]> {
   await ensureInit();
   const db = getDb();
@@ -715,7 +715,7 @@ export async function listContactRejections(): Promise<string[]> {
   return rows.map((r) => String((r as Record<string, unknown>).email));
 }
 
-/** Record one or more rejected emails (idempotent — duplicates are ignored). */
+/** Record one or more rejected emails (idempotent - duplicates are ignored). */
 export async function addContactRejections(emails: string[], rejectedBy = ""): Promise<number> {
   await ensureInit();
   const db = getDb();
@@ -877,7 +877,7 @@ export async function listNotes(): Promise<Note[]> {
 }
 
 /**
- * Lightweight list for the Notes sidebar: every field EXCEPT the full body —
+ * Lightweight list for the Notes sidebar: every field EXCEPT the full body -
  * `content` is truncated to a short preview so the payload stays small (the full
  * 656-note list is ~1.4MB of body text otherwise). Fetch the full note with
  * getNote() when one is opened.
@@ -1060,7 +1060,7 @@ function rowToWhiteboard(r: Record<string, unknown>): Whiteboard {
   };
 }
 
-/** Board list — omits the (potentially large) scene blob for a lean sidebar. */
+/** Board list - omits the (potentially large) scene blob for a lean sidebar. */
 export async function listWhiteboards(): Promise<WhiteboardSummary[]> {
   await ensureInit();
   const db = getDb();
@@ -1128,7 +1128,7 @@ export interface UserSettings {
   theme: string;
   /** JSON string of Record<tableId, Record<columnId, widthPx>>. */
   tableLayouts: string;
-  /** JSON string of Record<viewId, unknown> — small per-view UI state. */
+  /** JSON string of Record<viewId, unknown> - small per-view UI state. */
   viewState: string;
 }
 
@@ -1328,7 +1328,7 @@ export async function updateTclcActivity(
 
 /**
  * Delete an activity and unlink it from every effective date pointing at it.
- * The dates themselves survive as unnamed points — losing a name should never
+ * The dates themselves survive as unnamed points - losing a name should never
  * quietly drop scheduled work off the board.
  */
 export async function deleteTclcActivity(id: string): Promise<boolean> {
@@ -1450,7 +1450,7 @@ export async function updateStream(
 
 /**
  * Delete a stream. Its dated items (tasks/events pointing at it) are not
- * deleted — they keep their stream id and fall back to a neutral row on the
+ * deleted - they keep their stream id and fall back to a neutral row on the
  * board, mirroring how deleting an activity leaves its dates in place.
  */
 export async function deleteStream(id: string): Promise<boolean> {

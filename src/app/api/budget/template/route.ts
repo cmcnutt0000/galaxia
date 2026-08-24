@@ -1,7 +1,7 @@
 /**
  * Generate the Budget spreadsheet template into the linked budget sheet.
  *
- * POST /api/budget/template — admin only. Creates the `Ledger` register tab (if
+ * POST /api/budget/template - admin only. Creates the `Ledger` register tab (if
  * missing) with the documented layout and example rows. Existing tabs are left
  * alone. Requires the service account to have EDIT access on the sheet.
  */

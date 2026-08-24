@@ -8,7 +8,7 @@ import { initPostHog, posthog } from "@/lib/posthog";
  * Wraps the app to initialize PostHog and track page views on route changes.
  *
  * Drop-in: add <PostHogProvider /> as a child of <body> in layout.tsx.
- * It renders nothing visible — it's purely a side-effect wrapper.
+ * It renders nothing visible - it's purely a side-effect wrapper.
  */
 export default function PostHogProvider({
   children,

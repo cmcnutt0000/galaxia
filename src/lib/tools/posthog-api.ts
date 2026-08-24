@@ -1,5 +1,5 @@
 /**
- * PostHog API client — server-side only.
+ * PostHog API client - server-side only.
  *
  * Uses a Personal API Key to query analytics data, manage surveys, etc.
  * Base URL: https://us.posthog.com (private API, not the ingestion endpoint)

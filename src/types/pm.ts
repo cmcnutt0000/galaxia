@@ -1,5 +1,5 @@
 /**
- * Project Management types — the data model for the built-in PM system.
+ * Project Management types - the data model for the built-in PM system.
  *
  * Replaces the Plane-specific types with a backend-agnostic model
  * that can be backed by localStorage, SQLite, Postgres, or any future store.
@@ -14,7 +14,7 @@ export interface PMProject {
   name: string;
   identifier: string; // e.g. "POL", "TCLC"
   color: string; // Hex color for Gantt bars
-  /** Project lead(s) — display names */
+  /** Project lead(s) - display names */
   leads: string[];
   createdAt: string; // ISO 8601
   updatedAt: string;
@@ -45,13 +45,13 @@ export type TaskStateGroup =
 /** A reference link attached to a task (e.g. a shared Google Doc). */
 export interface TaskLink {
   url: string;
-  /** Display label — the page's HTML title when we can fetch it, else "". */
+  /** Display label - the page's HTML title when we can fetch it, else "". */
   title: string;
 }
 
 /**
  * Kinds of TCLC calendar event. Drives the icon on the timeline's date stream,
- * nothing else — an event's kind carries no behavior.
+ * nothing else - an event's kind carries no behavior.
  */
 export const CALENDAR_EVENT_KINDS = [
   "post",
@@ -75,7 +75,7 @@ export const CALENDAR_EVENT_KIND_LABELS: Record<CalendarEventKind, string> = {
 };
 
 /**
- * A dated entry on a project's Content Calendar — a post, a campaign window, a
+ * A dated entry on a project's Content Calendar - a post, a campaign window, a
  * due date. Deliberately thinner than a task: no assignee and no completion
  * state, because anything that needs an owner or a done/not-done answer belongs
  * in `tasks` (where it also reaches My Tasks and the Gantt).
@@ -84,7 +84,7 @@ export interface CalendarEvent {
   id: string;
   /** Project this event belongs to. */
   projectId: string;
-  /** The stream (row) it sits on — a `CalendarStream.id`, or "" for none. */
+  /** The stream (row) it sits on - a `CalendarStream.id`, or "" for none. */
   streamId: string;
   title: string;
   kind: CalendarEventKind;
@@ -103,7 +103,7 @@ export interface CalendarEvent {
 }
 
 /**
- * A recurring thing on the TCLC calendar — "Student Survey", "Coaching
+ * A recurring thing on the TCLC calendar - "Student Survey", "Coaching
  * session", "Facilitator training".
  *
  * An activity is a name, not a date. Tasks attach it to particular days
@@ -140,7 +140,7 @@ export const STREAM_TEXTURES = [
 export type StreamTexture = (typeof STREAM_TEXTURES)[number];
 
 /**
- * A row on a project's Content Calendar — e.g. "Instagram", "Newsletter",
+ * A row on a project's Content Calendar - e.g. "Instagram", "Newsletter",
  * "Blog" for a Social Media project. Streams are per-project and user-defined,
  * generalizing the old fixed TCLC cohort rows. Each carries its own color AND
  * texture so rows stay legible without relying on color.
@@ -160,7 +160,7 @@ export interface CalendarStream {
 
 /**
  * One day a TCLC task lands on the cohort board, and which activity happens
- * that day. `activityId` is null for a date nobody has named yet — the board
+ * that day. `activityId` is null for a date nobody has named yet - the board
  * shows it as a bare date rather than hiding it.
  */
 export interface TaskEffectiveDate {
@@ -172,8 +172,8 @@ export interface TaskEffectiveDate {
 
 /**
  * Read a stored `effectiveDates` value into the current shape. Tolerates the
- * two earlier shapes — a bare date string, and `{date, label}` from before
- * activities had their own rows — so an older row loads as an unnamed date
+ * two earlier shapes - a bare date string, and `{date, label}` from before
+ * activities had their own rows - so an older row loads as an unnamed date
  * rather than throwing the whole task off the board.
  */
 export function normalizeEffectiveDates(raw: unknown): TaskEffectiveDate[] {
@@ -201,13 +201,13 @@ export interface PMTask {
   stateGroup: TaskStateGroup;
   stateName: string; // Display name, e.g. "In Progress"
   assignees: string[]; // User IDs
-  /** Where this task's output lives — helps AI agents know where to execute */
+  /** Where this task's output lives - helps AI agents know where to execute */
   output: TaskOutput[];
   labels: string[];
   /** TCLC program cohort (e.g. "OV6", "RP7", "General"). "" / undefined = none. */
   cohort?: string;
   /**
-   * TCLC only — the specific days this task lands on the cohort board, each
+   * TCLC only - the specific days this task lands on the cohort board, each
    * naming the activity that happens then. A task that recurs across four PD
    * days carries four dates. Empty means the task is not on the board at all;
    * its Gantt dates are not a stand-in.
@@ -288,7 +288,7 @@ export interface CRMContact {
 /**
  * A persisted rule keyed by email domain (e.g. "orchardview.org"). When set,
  * the Gmail sync auto-applies the organization and/or type to every contact
- * from that domain — in the current review list and on all future syncs.
+ * from that domain - in the current review list and on all future syncs.
  */
 export interface ContactDomainRule {
   domain: string;
@@ -384,7 +384,7 @@ export interface Whiteboard {
   version: number;
 }
 
-/** Board list row — everything except the (potentially large) scene blob. */
+/** Board list row - everything except the (potentially large) scene blob. */
 export type WhiteboardSummary = Omit<Whiteboard, "scene">;
 
 // ---------------------------------------------------------------------------
@@ -425,7 +425,7 @@ export interface PMMember {
   name: string;
   email: string;
   avatarUrl?: string;
-  /** Which thumb they picked — an index into the offered variants. */
+  /** Which thumb they picked - an index into the offered variants. */
   avatarVariant?: number;
   /** Bare hex for the thumb itself. "" = the seed's own color. */
   avatarShapeColor?: string;

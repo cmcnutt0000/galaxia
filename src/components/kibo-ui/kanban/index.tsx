@@ -263,7 +263,7 @@ export const KanbanProvider = <
       const overIndex = newData.findIndex((item) => item.id === over.id);
 
       // Move the card into the new column. When the drop target is the column
-      // itself (empty space, not a card) overIndex is -1 — keep its position
+      // itself (empty space, not a card) overIndex is -1 - keep its position
       // and just change the column rather than yanking it to the end.
       newData[activeIndex] = { ...newData[activeIndex], column: overColumn };
       if (overIndex !== -1) {

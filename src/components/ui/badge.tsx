@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 /*
  * Two families. The semantic variants (success/info/warning/danger/…) stay
- * borderless — they are quiet status chips and a hard outline on every one
+ * borderless - they are quiet status chips and a hard outline on every one
  * would clutter dense rows. The pastel variants carry the site's Badge.astro
  * treatment: pastel fill with a near-black outline.
  *

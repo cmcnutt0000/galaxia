@@ -1,5 +1,5 @@
 /**
- * Site traffic and surveys — the Analytics tab.
+ * Site traffic and surveys - the Analytics tab.
  *
  * Everything here goes through PostHog Cloud with the org's personal API key.
  * Reads are cheap; the survey writes are not, because a survey is a thing site
@@ -8,7 +8,7 @@
  * Deliberately absent: a survey delete tool. `deleteSurvey` exists in the
  * PostHog client, but removing a live survey takes its collected responses with
  * it and nobody has asked for that. To take a survey out of circulation, archive
- * it with surveys_update instead — the responses stay.
+ * it with surveys_update instead - the responses stay.
  */
 
 import {
@@ -159,7 +159,7 @@ export const analyticsTools: ToolDef[] = defineTools([
       const id = str(input.survey_id);
       if (!id) throw new Error("survey_id is required");
 
-      // Build the patch explicitly — PATCH applies whatever keys it receives, so
+      // Build the patch explicitly - PATCH applies whatever keys it receives, so
       // forwarding the raw input would push `survey_id` into the survey body.
       const patch: Parameters<typeof updateSurvey>[1] = {};
       if (str(input.name) !== undefined) patch.name = String(input.name);

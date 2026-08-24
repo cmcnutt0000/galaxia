@@ -1,10 +1,10 @@
 /**
- * Newsletters — the Newsletter tab.
+ * Newsletters - the Newsletter tab.
  *
  * Two distinct things live here. A *newsletter* is a draft being assembled out
  * of ordered sections; the *idea queue* is a running list of items worth
  * covering, which a human later turns into sections. Adding to the queue is the
- * cheap, low-commitment move — prefer it when nothing is being drafted yet.
+ * cheap, low-commitment move - prefer it when nothing is being drafted yet.
  */
 
 import * as store from "@/lib/pm-store";
@@ -26,7 +26,7 @@ export const newsletterTools: ToolDef[] = defineTools([
     risk: "read",
     handler: async () => {
       const newsletters = await store.listNewsletters();
-      // Sections are dropped here — a list of twenty full drafts would bury the
+      // Sections are dropped here - a list of twenty full drafts would bury the
       // model in body copy it didn't ask for. newsletter_get returns them.
       return newsletters.map((n) => ({
         id: n.id,
@@ -172,7 +172,7 @@ export const newsletterTools: ToolDef[] = defineTools([
       if (!newsletterId) throw new Error("newsletter_id is required");
       if (!sectionId) throw new Error("section_id is required");
 
-      // Only keys actually supplied are patched — spreading the whole input
+      // Only keys actually supplied are patched - spreading the whole input
       // would blank every field the model left out, and `sortOrder` isn't
       // editable here (use the tab's drag handles to reorder).
       const patch: Parameters<typeof store.updateNewsletterSection>[2] = {};

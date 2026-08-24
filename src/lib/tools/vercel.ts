@@ -1,5 +1,5 @@
 /**
- * Vercel API client — queries deployment status and preview URLs.
+ * Vercel API client - queries deployment status and preview URLs.
  *
  * Used to find preview deployments for staging branches so Galaxia
  * can show a live iframe preview of changes before merging.

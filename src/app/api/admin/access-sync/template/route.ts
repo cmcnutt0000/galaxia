@@ -1,7 +1,7 @@
 /**
  * Generate the access-sheet template into the linked spreadsheet.
  *
- * POST /api/admin/access-sync/template — admin only. Creates any missing tabs
+ * POST /api/admin/access-sync/template - admin only. Creates any missing tabs
  * (an instructions tab + one per Galaxia section) and seeds the new section tabs
  * with the members who currently have that section. Existing tabs are left as-is.
  *

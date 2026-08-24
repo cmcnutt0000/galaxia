@@ -1,5 +1,5 @@
 /**
- * Budget and receipts — the Finance tabs.
+ * Budget and receipts - the Finance tabs.
  *
  * Every write here lands in the Google Sheets the nonprofit's books actually run
  * on. There is no draft state and no undo: when a handler returns, an
@@ -131,7 +131,7 @@ export const financeTools: ToolDef[] = defineTools([
         images.find((im) => im.name === id) ||
         (images.length === 1 && !id ? images[0] : undefined);
       if (!img) {
-        // List what's actually there — the model guesses ids otherwise.
+        // List what's actually there - the model guesses ids otherwise.
         throw new Error(
           `No uploaded file matches "${id}". Available ids: ${images
             .map((im) => `${im.id} (${im.name})`)

@@ -1,10 +1,10 @@
 /**
  * Admin user management API (Admin tab).
  *
- * GET    /api/admin/users            — list all Galaxia users
- * POST   /api/admin/users            — add { email, name?, role?, allowedViews?, editableViews? }
- * PATCH  /api/admin/users            — update { email, name?, role?, allowedViews?, editableViews? }
- * DELETE /api/admin/users?email=...  — remove a user
+ * GET    /api/admin/users            - list all Galaxia users
+ * POST   /api/admin/users            - add { email, name?, role?, allowedViews?, editableViews? }
+ * PATCH  /api/admin/users            - update { email, name?, role?, allowedViews?, editableViews? }
+ * DELETE /api/admin/users?email=...  - remove a user
  *
  * All methods are admin-only. Self-demotion and self-deletion are blocked so
  * the last admin can't lock themselves out.

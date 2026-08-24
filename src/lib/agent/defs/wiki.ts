@@ -1,5 +1,5 @@
 /**
- * Wiki pages — the Wiki tab.
+ * Wiki pages - the Wiki tab.
  *
  * These call `pm-store` directly. The old path went through `lib/tools/pm-api.ts`,
  * which added an HTTP hop and two bugs on the way (see the handlers below).
@@ -33,7 +33,7 @@ export const wikiTools: ToolDef[] = defineTools([
     risk: "read",
     handler: async (input) =>
       // The identifier is resolved to an id first. `listWikiPages` filters on
-      // `project_id`, so the old path — which forwarded the raw identifier —
+      // `project_id`, so the old path - which forwarded the raw identifier -
       // compared "CC" against a row id and returned an empty list every time.
       store.listWikiPages(
         await resolveOptionalProjectId(str(input.project_identifier)),

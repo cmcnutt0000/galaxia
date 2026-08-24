@@ -7,7 +7,7 @@
  * budget sheet, and Galaxia lays out the register the Budget/Paperwork/Receipts
  * tabs read.
  *
- * Scope is deliberately just the register — the `Ledger` tab (its required name;
+ * Scope is deliberately just the register - the `Ledger` tab (its required name;
  * see ledger.ts), with the documented column layout and a handful of example
  * rows. The org-specific `BSA_*` bank-export tabs are left out; a team that wants
  * bank balances or projections adds those per docs/ledger-template.md. Only a
@@ -49,7 +49,7 @@ export interface BudgetTemplateResult {
 export async function buildBudgetTemplate(spreadsheetId: string): Promise<BudgetTemplateResult> {
   const created = await createSheetTabs(spreadsheetId, [LEDGER_TAB]);
   if (!created.length) {
-    // The register already exists — never overwrite a team's book of record.
+    // The register already exists - never overwrite a team's book of record.
     return { createdTabs: [], alreadyComplete: true };
   }
   await writeSheetRows(spreadsheetId, quoteRange(LEDGER_TAB, "A1"), LEDGER_ROWS, "USER_ENTERED");

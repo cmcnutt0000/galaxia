@@ -46,9 +46,9 @@ function resolveTaskDates(task: PMTask): { startAt: Date; endAt: Date } {
 
 const STATE_COLORS: Record<TaskStateGroup, string> = {
   backlog: "#a3a3a3", // gray
-  unstarted: "#ef4444", // red — Todo
-  started: "#eab308", // yellow — In Progress
-  completed: "#22c55e", // green — Done
+  unstarted: "#ef4444", // red - Todo
+  started: "#eab308", // yellow - In Progress
+  completed: "#22c55e", // green - Done
   cancelled: "#71717a", // muted gray (moved off red so Todo owns red)
 };
 

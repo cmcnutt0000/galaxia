@@ -29,7 +29,7 @@ function applyTheme(theme: ResolvedTheme) {
 
 export function useTheme() {
   // Light is the default, matching the public site. "system" is still a valid
-  // stored value from earlier versions, but nothing writes it any more — the
+  // stored value from earlier versions, but nothing writes it any more - the
   // switcher only ever emits "light" or "dark".
   const [mode, setModeState] = useState<ThemeMode>("light");
 

@@ -1,5 +1,5 @@
 /**
- * Approve a receipt match — the ONLY place a receipt becomes permanent.
+ * Approve a receipt match - the ONLY place a receipt becomes permanent.
  *
  * Manual (multipart/form-data): file + year, sheet, row, label, vendor, amount,
  *   receiptDate, force. The browser re-sends the file it held in memory.
@@ -9,11 +9,11 @@
  *   The file is re-fetched from Gmail (and rendered to PDF for email bodies).
  *
  * Group (Gusto payroll): the JSON body may carry `group: [{sheet, row, name,
- *   amount}, …]` — one payroll email covering many rows. The file is resolved
+ *   amount}, …]` - one payroll email covering many rows. The file is resolved
  *   ONCE and the same receipt links to every row; rows that already have a
  *   receipt are skipped (not 409ed) and reported back, unless force is set.
  *
- * Rejection is handled entirely client-side now — nothing was ever stored.
+ * Rejection is handled entirely client-side now - nothing was ever stored.
  */
 
 import { NextRequest, NextResponse } from "next/server";
@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
       const source = String(b.source || "gmail");
 
       if (source === "drive") {
-        // Drive receipt — re-fetched via the service account (no user OAuth).
+        // Drive receipt - re-fetched via the service account (no user OAuth).
         const fileId = String(b.fileId || "");
         if (!fileId) {
           return NextResponse.json({ error: "fileId required" }, { status: 400 });

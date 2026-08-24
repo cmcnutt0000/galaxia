@@ -149,7 +149,7 @@ export default function ReceiptsInternalControls() {
       });
       const data = await readJson(res);
       if (!res.ok) throw new Error((data.error as string) || "Action failed");
-      // Drop the card — it's no longer in this reviewer's queue.
+      // Drop the card - it's no longer in this reviewer's queue.
       setRows((prev) => prev.filter((x) => key(x) !== k));
     } catch (e) {
       patch(k, { status: action === "reject" ? "rejecting" : "idle", message: e instanceof Error ? e.message : "Action failed" });
@@ -329,11 +329,11 @@ function ICCard({
         </p>
       </div>
 
-      {/* Receipt preview — scaled to fit the card width */}
+      {/* Receipt preview - scaled to fit the card width */}
       <div className="relative h-52 overflow-hidden bg-white">
         {r.receiptUrl ? (
           gdoc ? (
-            // Drive/Docs viewer is responsive — fits the card on its own.
+            // Drive/Docs viewer is responsive - fits the card on its own.
             <iframe src={viewSrc(r.receiptUrl)} title={`Receipt ${r.row}`} className="h-full w-full" />
           ) : img ? (
             // eslint-disable-next-line @next/next/no-img-element

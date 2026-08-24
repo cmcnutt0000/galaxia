@@ -63,7 +63,7 @@ function getMeasureContext(): CanvasRenderingContext2D | null {
  * cells that stack a title over a description would otherwise be measured as
  * one concatenated string and fit far too wide. The trade-off is that content
  * laid out side by side (an icon beside a label) is measured per part, so those
- * come out slightly narrow — dragging still works, and the result is clamped.
+ * come out slightly narrow - dragging still works, and the result is clamped.
  */
 function widestTextIn(root: HTMLElement, ctx: CanvasRenderingContext2D): number {
   const nodes = root.children.length
@@ -159,7 +159,7 @@ export function TableProvider<TData, TValue>({
     // Live resizing, so the column and its text reflow under the cursor. This
     // is only affordable because widths reach the cells through CSS custom
     // properties set on the <table> (see columnSizeVars) and the context value
-    // below is memoized — between them, dragging updates one style attribute
+    // below is memoized - between them, dragging updates one style attribute
     // instead of re-rendering every row.
     columnResizeMode: "onChange",
     onColumnSizingChange: setSizing,
@@ -174,7 +174,7 @@ export function TableProvider<TData, TValue>({
 
   // One CSS variable per sized column, set on the <table>. Cells read these
   // rather than receiving a width prop, so a drag rewrites a single style
-  // attribute on one element and the browser reflows — no React work per cell.
+  // attribute on one element and the browser reflows - no React work per cell.
   const columnSizeVars = useMemo(() => {
     const vars: Record<string, string> = {};
     for (const header of table.getFlatHeaders()) {
@@ -189,7 +189,7 @@ export function TableProvider<TData, TValue>({
     // getFlatHeaders() is derived from these two, and `table` is stable.
   }, [table, sizing]);
 
-  // A fresh object here would re-render every consumer — meaning every row —
+  // A fresh object here would re-render every consumer - meaning every row -
   // on each pointer move, which is what made dragging lag.
   const contextValue = useMemo(
     () => ({ data, columns: columns as never, table: table as never }),
@@ -255,7 +255,7 @@ export const TableHead = memo(({ header, className }: TableHeadProps) => {
             // 12px grab strip, sitting above the sticky header's own stacking.
             "absolute inset-y-0 right-0 z-20 w-3 cursor-col-resize touch-none select-none",
             // The divider is a pseudo-element so the grab area stays much wider
-            // than the line. It is always visible — a handle that only appears
+            // than the line. It is always visible - a handle that only appears
             // on hover gives no hint the column can be resized at all.
             "after:absolute after:right-0 after:top-1/2 after:w-px after:-translate-y-1/2 after:transition-all",
             header.column.getIsResizing()
@@ -312,7 +312,7 @@ export interface TableColumnHeaderProps<TData, TValue>
 /**
  * A sortable column title.
  *
- * The label itself is the control — no arrow affordance and no hover fill. The
+ * The label itself is the control - no arrow affordance and no hover fill. The
  * hit area is sized to the text (`inline-flex`, no negative margin, no padding)
  * so it can't spill into the neighbouring column the way a padded ghost button
  * did. Sort direction reads from the label's own weight and color rather than

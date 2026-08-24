@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * WhiteboardView — collaborative whiteboards for the team.
+ * WhiteboardView - collaborative whiteboards for the team.
  *
  * A sidebar of named boards (stored in Turso) + an Excalidraw canvas per board
- * that syncs live over the shared Yjs server. No iframe, no second sign-in —
+ * that syncs live over the shared Yjs server. No iframe, no second sign-in -
  * uses Galaxia's own session and real-time infra (replaced the old Penpot embed).
  */
 
@@ -17,7 +17,7 @@ import type { WhiteboardSummary } from "@/types/pm";
 import * as store from "@/lib/pm-client";
 import { toast } from "sonner";
 
-// Excalidraw is client-only — load the canvas (and its Yjs binding) lazily.
+// Excalidraw is client-only - load the canvas (and its Yjs binding) lazily.
 const BoardCanvas = dynamic(() => import("./BoardCanvas"), {
   ssr: false,
   loading: () => (

@@ -11,10 +11,90 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Loader2, Plug, Check, X, Upload } from "lucide-react";
+import { Loader2, Plug, Check, X, Upload, ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 import { SETTING_DEFS, SETTING_GROUPS, type SettingGroup } from "@/lib/settings-schema";
+import { HEADING_FONT_CSS_VARS } from "@/lib/org-config";
 import StagingSitesEditor from "./StagingSitesEditor";
+
+/**
+ * Dropdown for the heading-font setting that previews each choice in its own
+ * typeface. A native <select> can't style its options cross-browser, so this is
+ * a small custom listbox. The font CSS variables are registered globally by
+ * app/layout.tsx; a face is downloaded the first time it renders, i.e. when the
+ * list opens.
+ */
+function FontSelect({
+  value,
+  options,
+  onChange,
+}: {
+  value: string;
+  options: { value: string; label: string }[];
+  onChange: (v: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const current = options.find((o) => o.value === value) ?? options[0];
+  const fontFor = (v: string) => HEADING_FONT_CSS_VARS[v] ?? HEADING_FONT_CSS_VARS[""];
+
+  return (
+    <div ref={rootRef} className="relative min-w-0 flex-1">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        className="flex w-full items-center justify-between gap-2 rounded-lg border border-border bg-surface-alt px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-hblue-300"
+      >
+        <span style={{ fontFamily: fontFor(current.value) }}>{current.label}</span>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <ul
+          role="listbox"
+          className="absolute z-20 mt-1 max-h-72 w-full overflow-y-auto rounded-lg border border-border bg-surface py-1 shadow-lg"
+        >
+          {options.map((o) => (
+            <li key={o.value} role="option" aria-selected={o.value === value}>
+              <button
+                type="button"
+                onClick={() => {
+                  onChange(o.value);
+                  setOpen(false);
+                }}
+                className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-surface-alt ${
+                  o.value === value ? "text-hblue-600" : "text-foreground"
+                }`}
+                style={{ fontFamily: fontFor(o.value) }}
+              >
+                {o.label}
+                {o.value === value && <Check className="h-4 w-4 shrink-0" />}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
 interface SettingStatus {
   key: string;
@@ -134,6 +214,39 @@ export default function IntegrationsSettings() {
           overrides the matching environment variable and takes effect immediately.
           Secrets are stored in the database and never shown again once saved.
         </p>
+        <details className="mt-3 rounded-lg border border-border bg-surface-alt p-3">
+          <summary className="cursor-pointer text-sm font-medium text-foreground">
+            Prefer environment variables to pasting keys here?
+          </summary>
+          <div className="mt-2 space-y-2 text-xs text-muted">
+            <p>
+              Every field on this page reads an environment variable of the same
+              name (shown in each field&apos;s help). Set the variable where the app
+              runs and it is picked up automatically; the field then shows a
+              green <span className="font-medium text-foreground">From environment</span> badge
+              and you never paste the key into the browser.
+            </p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <span className="font-medium text-foreground">Running locally:</span> put lines like
+                {" "}<code className="rounded bg-surface px-1 py-0.5 font-mono text-[11px]">ANTHROPIC_API_KEY=sk-ant-...</code>{" "}
+                in a <code className="rounded bg-surface px-1 py-0.5 font-mono text-[11px]">.env.local</code> file
+                at the project root (git-ignored), then restart the dev server.
+              </li>
+              <li>
+                <span className="font-medium text-foreground">Deployed on Vercel:</span> Project → Settings →
+                Environment Variables, add the same names, then redeploy. Other hosts
+                have an equivalent env settings screen.
+              </li>
+            </ul>
+            <p>
+              Values saved on this page are stored in the database and override the
+              environment. Use Clear on a field to fall back to the environment
+              variable. See <code className="rounded bg-surface px-1 py-0.5 font-mono text-[11px]">.env.example</code> in
+              the repo for the full annotated list.
+            </p>
+          </div>
+        </details>
       </div>
 
       {loading ? (
@@ -256,6 +369,12 @@ export default function IntegrationsSettings() {
                                 Upload
                               </button>
                             </div>
+                          ) : def.key === "ORG_HEADING_FONT" && def.options ? (
+                            <FontSelect
+                              value={draft}
+                              options={def.options}
+                              onChange={(v) => setDrafts((d) => ({ ...d, [def.key]: v }))}
+                            />
                           ) : def.options ? (
                             <select
                               value={draft}

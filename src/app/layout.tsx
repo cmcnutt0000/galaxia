@@ -22,7 +22,7 @@ import {
 import PostHogProvider from "@/components/PostHogProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getSetting } from "@/lib/settings-store";
-import { ORG_DEFAULTS, type OrgConfig } from "@/lib/org-config";
+import { ORG_DEFAULTS, HEADING_FONT_CSS_VARS, type OrgConfig } from "@/lib/org-config";
 import "./globals.css";
 
 /** Resolve the org identity/appearance from settings (server-side). */
@@ -91,24 +91,8 @@ const plusJakarta = Plus_Jakarta_Sans({ variable: "--font-plus-jakarta", subsets
 const sora = Sora({ variable: "--font-sora", subsets: ["latin"], preload: false });
 const workSans = Work_Sans({ variable: "--font-work-sans", subsets: ["latin"], preload: false });
 
-/** Map the configured heading-font name to its loaded CSS variable. */
-const HEADING_FONT_VARS: Record<string, string> = {
-  "": "var(--font-space-grotesk)",
-  Archivo: "var(--font-archivo)",
-  "Bricolage Grotesque": "var(--font-bricolage)",
-  "DM Sans": "var(--font-dm-sans)",
-  Fraunces: "var(--font-fraunces)",
-  "IBM Plex Sans": "var(--font-ibm-plex)",
-  "Instrument Sans": "var(--font-instrument)",
-  Inter: "var(--font-inter)",
-  Lora: "var(--font-lora)",
-  Manrope: "var(--font-manrope)",
-  Outfit: "var(--font-outfit)",
-  "Playfair Display": "var(--font-playfair)",
-  "Plus Jakarta Sans": "var(--font-plus-jakarta)",
-  Sora: "var(--font-sora)",
-  "Work Sans": "var(--font-work-sans)",
-};
+// The font-name → CSS-variable map lives in lib/org-config.ts
+// (HEADING_FONT_CSS_VARS) so the Admin font picker can share it.
 
 export async function generateMetadata(): Promise<Metadata> {
   const org = await loadOrgConfig();
@@ -159,7 +143,7 @@ export default async function RootLayout({
   const orgScript = `window.__GALAXIA_ORG=${JSON.stringify(org)};`;
 
   // Resolve the heading font + optional accent color from the org config.
-  const headingFontVar = HEADING_FONT_VARS[org.headingFont] ?? HEADING_FONT_VARS[""];
+  const headingFontVar = HEADING_FONT_CSS_VARS[org.headingFont] ?? HEADING_FONT_CSS_VARS[""];
   const rootStyle: React.CSSProperties = { ["--font-heading" as string]: headingFontVar };
   if (org.accent) (rootStyle as Record<string, string>)["--accent"] = org.accent;
 

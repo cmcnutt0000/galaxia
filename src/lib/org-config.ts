@@ -53,6 +53,29 @@ export const HEADING_FONTS = [
   { value: "Work Sans", label: "Work Sans" },
 ];
 
+/**
+ * Font name → the CSS variable its next/font loader registers in app/layout.tsx.
+ * Client-safe so the Admin font picker can render each choice in its own face.
+ * The variables exist on <body> on every page; fonts load on first use.
+ */
+export const HEADING_FONT_CSS_VARS: Record<string, string> = {
+  "": "var(--font-space-grotesk)",
+  Archivo: "var(--font-archivo)",
+  "Bricolage Grotesque": "var(--font-bricolage)",
+  "DM Sans": "var(--font-dm-sans)",
+  Fraunces: "var(--font-fraunces)",
+  "IBM Plex Sans": "var(--font-ibm-plex)",
+  "Instrument Sans": "var(--font-instrument)",
+  Inter: "var(--font-inter)",
+  Lora: "var(--font-lora)",
+  Manrope: "var(--font-manrope)",
+  Outfit: "var(--font-outfit)",
+  "Playfair Display": "var(--font-playfair)",
+  "Plus Jakarta Sans": "var(--font-plus-jakarta)",
+  Sora: "var(--font-sora)",
+  "Work Sans": "var(--font-work-sans)",
+};
+
 /** Read the injected org config on the client (falls back to defaults). */
 export function readOrgConfig(): OrgConfig {
   if (typeof window !== "undefined") {

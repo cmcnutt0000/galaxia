@@ -168,7 +168,7 @@ export default function AdminView({ selfEmail }: { selfEmail: string }) {
       if (!res.ok) throw new Error(data.error || "Failed to add user");
       setNewName("");
       setNewEmail("");
-      toast.success(`${email} can now sign in — grant them some tabs below`);
+      toast.success(`${email} can now sign in. Grant them some tabs below`);
       load();
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Failed to add user");
@@ -253,7 +253,7 @@ export default function AdminView({ selfEmail }: { selfEmail: string }) {
             </button>
           </div>
           <p className="mt-2 text-xs text-muted">
-            New users start with no tabs at all — enable some for them below after
+            New users start with no tabs at all. Enable some for them below after
             adding, or they&apos;ll see an empty &quot;ask an admin&quot; screen.
           </p>
         </div>
@@ -381,8 +381,8 @@ export default function AdminView({ selfEmail }: { selfEmail: string }) {
                                         onClick={() => toggleEdit(u, v.id)}
                                         title={
                                           editable
-                                            ? "Can edit — click to make view-only"
-                                            : "View only — click to allow editing"
+                                            ? "Can edit. Click to make view-only"
+                                            : "View only. Click to allow editing"
                                         }
                                         className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
                                           editable

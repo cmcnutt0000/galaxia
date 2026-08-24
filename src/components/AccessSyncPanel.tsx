@@ -95,7 +95,7 @@ export default function AccessSyncPanel({ onApplied }: { onApplied: () => void }
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || `Template failed (${res.status})`);
       if (data.alreadyComplete) {
-        toast.success("Sheet already has every tab — nothing to add");
+        toast.success("Sheet already has every tab; nothing to add");
       } else {
         toast.success(`Added tabs: ${(data.createdTabs as string[]).join(", ")}`);
       }
@@ -137,7 +137,7 @@ export default function AccessSyncPanel({ onApplied }: { onApplied: () => void }
       };
       toast.success(`Synced: ${r.created} added, ${r.updated} updated, ${r.deleted} removed`);
       if (r.errors.length) {
-        toast.error(`${r.errors.length} row(s) failed: ${r.errors[0].email} — ${r.errors[0].error}`);
+        toast.error(`${r.errors.length} row(s) failed: ${r.errors[0].email}: ${r.errors[0].error}`);
       }
       setDiff(null);
       setChangeCount(0);
@@ -166,7 +166,7 @@ export default function AccessSyncPanel({ onApplied }: { onApplied: () => void }
         Keep the user list in a Google Sheet. Each sheet tab is named after a
         Galaxia tab and lists who can open it; syncing updates Galaxia to match.
         Admins aren&apos;t affected, and new people start view-only. Changes
-        apply when you review them here — or on a schedule, if your host runs
+        apply when you review them here, or on a schedule if your host runs
         the included cron (set up automatically on Vercel).
       </p>
 
@@ -201,7 +201,7 @@ export default function AccessSyncPanel({ onApplied }: { onApplied: () => void }
           </li>
           <li>
             Paste the sheet&apos;s id (the long string in its URL) here and save
-            {sheetConfigured && <span className="text-emerald-500"> — done ✓</span>}:
+            {sheetConfigured && <span className="text-emerald-500"> (done ✓)</span>}:
             <div className="mt-1.5 flex items-center gap-2">
               <input
                 value={sheetId}
@@ -242,13 +242,13 @@ export default function AccessSyncPanel({ onApplied }: { onApplied: () => void }
         <div className="mt-3 space-y-3">
           {changeCount === 0 ? (
             <p className="rounded-lg border border-border bg-surface-alt p-3 text-sm text-muted">
-              Everything is already in sync — no changes.
+              Everything is already in sync. No changes.
             </p>
           ) : (
             <div className="space-y-2">
               {diff.creates.map((c) => (
                 <Row key={`c-${c.email}`} icon={<UserPlus className="h-4 w-4 text-emerald-500" />} email={c.email}>
-                  add — {viewList(c.views)}
+                  add: {viewList(c.views)}
                 </Row>
               ))}
               {diff.updates.map((u) => (
@@ -258,7 +258,7 @@ export default function AccessSyncPanel({ onApplied }: { onApplied: () => void }
               ))}
               {diff.deletes.map((d) => (
                 <Row key={`d-${d.email}`} icon={<UserMinus className="h-4 w-4 text-red-500" />} email={d.email}>
-                  remove — revokes {viewList(d.views)}
+                  remove: revokes {viewList(d.views)}
                 </Row>
               ))}
             </div>

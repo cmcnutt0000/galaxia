@@ -38,13 +38,13 @@ export default function IntegrationsSettings() {
     // The value is stored in a settings row and injected into every page's HTML
     // before hydration, so keep it small. ~400KB of image ≈ ~550KB base64.
     if (file.size > 400 * 1024) {
-      toast.error("Image is too large — keep it under 400KB (SVG or a small PNG works best)");
+      toast.error("Image is too large. Keep it under 400KB (SVG or a small PNG works best)");
       return;
     }
     const reader = new FileReader();
     reader.onload = () => {
       setDrafts((d) => ({ ...d, [key]: String(reader.result || "") }));
-      toast.success("Image loaded — click Save to apply");
+      toast.success("Image loaded. Click Save to apply");
     };
     reader.onerror = () => toast.error("Couldn't read that file");
     reader.readAsDataURL(file);
@@ -271,7 +271,7 @@ export default function IntegrationsSettings() {
                               value={draft}
                               onChange={(e) => setDrafts((d) => ({ ...d, [def.key]: e.target.value }))}
                               placeholder={
-                                def.secret && isSet ? "•••••••• (saved — type to replace)" : def.placeholder
+                                def.secret && isSet ? "•••••••• (saved; type to replace)" : def.placeholder
                               }
                               rows={3}
                               className="min-w-0 flex-1 rounded-lg border border-border bg-surface-alt px-3 py-2 font-mono text-xs text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-hblue-300"
@@ -282,7 +282,7 @@ export default function IntegrationsSettings() {
                               value={draft}
                               onChange={(e) => setDrafts((d) => ({ ...d, [def.key]: e.target.value }))}
                               placeholder={
-                                def.secret && isSet ? "•••••••• (saved — type to replace)" : def.placeholder
+                                def.secret && isSet ? "•••••••• (saved; type to replace)" : def.placeholder
                               }
                               autoComplete="off"
                               className="min-w-0 flex-1 rounded-lg border border-border bg-surface-alt px-3 py-2 text-sm text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-hblue-300"

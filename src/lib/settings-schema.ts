@@ -95,7 +95,7 @@ export const SETTING_DEFS: SettingDef[] = [
     group: "Appearance",
     secret: false,
     inputType: "image",
-    placeholder: "https://… — or use Upload",
+    placeholder: "https://… or use Upload",
     help: "Shown in the header and on the sign-in page. Upload an image or paste a URL; clear to use the built-in mark.",
   },
 
@@ -164,7 +164,7 @@ export const SETTING_DEFS: SettingDef[] = [
     label: "Budget spreadsheet ID",
     group: "Google & Finance",
     secret: false,
-    help: "The long id from the sheet URL. Powers the Budget and Paperwork tabs.",
+    help: "The long id from the sheet URL. Powers the Budget and Paperwork tabs. You don't need to structure it yourself: link a blank sheet, then click Generate template on the Budget tab to create the starter Ledger.",
   },
   {
     key: "GOOGLE_DRIVE_RECEIPTS_FOLDER_ID",
@@ -251,7 +251,7 @@ export const SETTING_DEFS: SettingDef[] = [
     label: "Access sheet ID",
     group: "Access",
     secret: false,
-    help: "The sheet that lists who can open each tab — a separate spreadsheet from the budget one. Easiest to set up from Admin → Users → Sync from Google Sheet, which walks through it and generates the tabs.",
+    help: "The sheet that lists who can open each tab. This is a separate spreadsheet from the budget one. You don't need to structure it yourself: link a blank sheet, then use Admin → Users → Sync from Google Sheet to generate the template tabs.",
   },
 ];
 

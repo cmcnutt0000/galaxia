@@ -208,6 +208,7 @@ nothing written anywhere. Each guards one area:
 | `check-streams` | Content Calendar per-project streams. |
 | `check-settings` | Runtime settings store + env resolution (DB over env, clearing falls back to env, unknown keys rejected). |
 | `check-ai-provider` | Anthropic and OpenAI request formatting, tool calls, images, and PDFs. |
+| `check-widgets` | Saved dashboard layouts reject stale IDs, duplicates, and invalid geometry. |
 | `check-avatar` | Member avatar rules (pick round-trips, sign-in doesn't clobber it, junk rejected, defaults). |
 | `check-backup` | Backups discover every table, carry indexes, round-trip wide values, and refuse a non-backup file. |
 | `check-gusto` | The Gusto payroll receipt matcher. |

@@ -76,7 +76,9 @@ export function useGridDrag({
   const rafId = useRef<number>(0);
   // Keep a ref to the latest placements so event handlers always see current data
   const placementsRef = useRef(placements);
-  placementsRef.current = placements;
+  useEffect(() => {
+    placementsRef.current = placements;
+  }, [placements]);
 
   const cellUnitX = cellSize + gap;
   const cellUnitY = (rowHeight ?? cellSize) + gap;
@@ -182,6 +184,7 @@ export function useGridDrag({
           const gridDx = Math.round(dx / cellUnitX);
           const gridDy = Math.round(dy / cellUnitY);
           const def = getWidgetDef(state.widgetId);
+          if (!def) return;
           const maxW = def.maxW ?? GRID_COLS;
 
           let { x, y, w, h } = state.original;
@@ -257,8 +260,6 @@ export function useGridDrag({
       document.removeEventListener("pointerup", onPointerUp);
       cancelAnimationFrame(rafId.current);
     };
-    // ghostRect is used in onPointerUp - we need it fresh.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cellUnitX, cellUnitY, onPlacementsChange, ghostRect]);
 
   return {

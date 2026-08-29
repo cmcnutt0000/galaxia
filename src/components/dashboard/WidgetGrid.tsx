@@ -69,13 +69,17 @@ export default function WidgetGrid({ context, pickerOpen, setPickerOpen }: Widge
 
   // Load layout: localStorage first (instant), then server (authoritative)
   useEffect(() => {
-    const saved = loadLayout();
-    setLayout(saved);
-    setLoaded(true);
-    // Try to load from server (may override localStorage with synced layout)
-    loadLayoutFromServer().then((serverLayout) => {
-      if (serverLayout) setLayout(serverLayout);
+    let cancelled = false;
+    Promise.resolve().then(async () => {
+      if (cancelled) return;
+      setLayout(loadLayout());
+      setLoaded(true);
+      const serverLayout = await loadLayoutFromServer();
+      if (!cancelled && serverLayout) setLayout(serverLayout);
     });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Measure container width → compute cell size.
@@ -137,6 +141,7 @@ export default function WidgetGrid({ context, pickerOpen, setPickerOpen }: Widge
   const addWidget = useCallback(
     (id: WidgetId) => {
       const def = getWidgetDef(id);
+      if (!def) return;
       const widgets = layout?.widgets ?? [];
       const pos = findFirstAvailablePosition(
         widgets,
@@ -159,7 +164,7 @@ export default function WidgetGrid({ context, pickerOpen, setPickerOpen }: Widge
       persistLayout(next);
       setPickerOpen(false);
     },
-    [layout, persistLayout]
+    [layout, persistLayout, setPickerOpen]
   );
 
   const removeWidget = useCallback(

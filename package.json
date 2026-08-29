@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check": "tsx scripts/check-access.mts && tsx scripts/check-financials.mts && tsx scripts/check-calendar.mts && tsx scripts/check-streams.mts && tsx scripts/check-settings.mts && tsx scripts/check-ai-provider.mts && tsx scripts/check-avatar.mts && tsx scripts/check-backup.mts && tsx scripts/check-gusto.mts"
+    "check": "tsx scripts/check-access.mts && tsx scripts/check-financials.mts && tsx scripts/check-calendar.mts && tsx scripts/check-streams.mts && tsx scripts/check-settings.mts && tsx scripts/check-ai-provider.mts && tsx scripts/check-widgets.mts && tsx scripts/check-avatar.mts && tsx scripts/check-backup.mts && tsx scripts/check-gusto.mts"
   },
   "engines": {
     "node": ">=20"

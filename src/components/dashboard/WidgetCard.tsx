@@ -25,6 +25,7 @@ export default function WidgetCard({
   children,
 }: WidgetCardProps) {
   const def = getWidgetDef(widgetId);
+  if (!def) return null;
 
   return (
     <div

@@ -145,6 +145,56 @@ export const WIDGET_REGISTRY: WidgetDef[] = [
   },
 ];
 
+const WIDGET_IDS = new Set<string>(WIDGET_REGISTRY.map((widget) => widget.id));
+
+export function isWidgetId(value: unknown): value is WidgetId {
+  return typeof value === "string" && WIDGET_IDS.has(value);
+}
+
+function finiteNumber(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
+/**
+ * Validate persisted JSON before it reaches the dashboard. Old installations
+ * can contain widget IDs that no longer exist, and browser storage can be
+ * edited independently of the TypeScript types.
+ */
+export function normalizeLayout(value: unknown): DashboardLayout | null {
+  if (!value || typeof value !== "object") return null;
+  const candidate = value as { version?: unknown; widgets?: unknown };
+  if (candidate.version !== CURRENT_VERSION || !Array.isArray(candidate.widgets)) {
+    return null;
+  }
+
+  const seen = new Set<WidgetId>();
+  const widgets: WidgetPlacement[] = [];
+  for (const raw of candidate.widgets) {
+    if (!raw || typeof raw !== "object") continue;
+    const placement = raw as Record<string, unknown>;
+    if (!isWidgetId(placement.widgetId) || seen.has(placement.widgetId)) continue;
+    if (
+      !finiteNumber(placement.x) ||
+      !finiteNumber(placement.y) ||
+      !finiteNumber(placement.w) ||
+      !finiteNumber(placement.h)
+    ) {
+      continue;
+    }
+
+    const def = getWidgetDef(placement.widgetId);
+    if (!def) continue;
+    const w = Math.min(Math.max(Math.round(placement.w), def.minW), def.maxW ?? GRID_COLS);
+    const h = Math.max(Math.round(placement.h), def.minH);
+    const x = Math.min(Math.max(Math.round(placement.x), 0), GRID_COLS - Math.min(w, GRID_COLS));
+    const y = Math.max(Math.round(placement.y), 0);
+    widgets.push({ widgetId: placement.widgetId, x, y, w: Math.min(w, GRID_COLS), h });
+    seen.add(placement.widgetId);
+  }
+
+  return { version: CURRENT_VERSION, widgets };
+}
+
 // ---------------------------------------------------------------------------
 // Layout persistence (localStorage cache + API sync)
 // ---------------------------------------------------------------------------
@@ -160,8 +210,7 @@ export function loadLayout(): DashboardLayout | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (parsed.version === 1) return migrateV1(parsed);
-    if (parsed.version !== CURRENT_VERSION) return null;
-    return parsed as DashboardLayout;
+    return normalizeLayout(parsed);
   } catch {
     return null;
   }
@@ -187,9 +236,13 @@ export async function loadLayoutFromServer(): Promise<DashboardLayout | null> {
     if (!res.ok) return null;
     const data = await res.json();
     if (data.dashboardLayout && data.dashboardLayout !== "{}") {
-      const layout = JSON.parse(data.dashboardLayout) as DashboardLayout;
-      if (layout.version === CURRENT_VERSION) {
+      const parsed = JSON.parse(data.dashboardLayout) as unknown;
+      const layout = normalizeLayout(parsed);
+      if (layout) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(layout));
+        if (JSON.stringify(layout) !== JSON.stringify(parsed)) {
+          syncLayoutToServer(layout);
+        }
         return layout;
       }
     }
@@ -231,7 +284,7 @@ export function syncThemeToServer(theme: string): void {
 // ---------------------------------------------------------------------------
 
 interface V1Placement {
-  widgetId: WidgetId;
+  widgetId: string;
   size: "sm" | "md" | "lg" | "xl";
   order: number;
 }
@@ -240,9 +293,11 @@ function sizeToSpan(size: V1Placement["size"]): number {
   return { sm: 3, md: 4, lg: 6, xl: 12 }[size];
 }
 
-function migrateV1(v1: { version: number; widgets: V1Placement[] }): DashboardLayout {
+function migrateV1(v1: { version: number; widgets?: V1Placement[] }): DashboardLayout {
   const placements: WidgetPlacement[] = [];
-  const sorted = [...v1.widgets].sort((a, b) => a.order - b.order);
+  const sorted = Array.isArray(v1.widgets)
+    ? [...v1.widgets].sort((a, b) => a.order - b.order)
+    : [];
 
   // Flow them left-to-right, top-to-bottom in a 12-col grid
   let curX = 0;
@@ -250,7 +305,9 @@ function migrateV1(v1: { version: number; widgets: V1Placement[] }): DashboardLa
   let rowMaxH = 0;
 
   for (const old of sorted) {
+    if (!isWidgetId(old.widgetId) || !(old.size in { sm: 1, md: 1, lg: 1, xl: 1 })) continue;
     const def = getWidgetDef(old.widgetId);
+    if (!def) continue;
     const w = sizeToSpan(old.size);
     const h = def.defaultH;
 
@@ -289,8 +346,8 @@ export const DEFAULT_LAYOUT: DashboardLayout = {
 // Helpers
 // ---------------------------------------------------------------------------
 
-export function getWidgetDef(id: WidgetId): WidgetDef {
-  return WIDGET_REGISTRY.find((w) => w.id === id)!;
+export function getWidgetDef(id: string): WidgetDef | undefined {
+  return WIDGET_REGISTRY.find((w) => w.id === id);
 }
 
 /** Check if two placements overlap. */

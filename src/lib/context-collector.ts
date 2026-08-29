@@ -1,7 +1,7 @@
 /**
- * Context Collector - gathers cross-system state before each Claude call.
+ * Context Collector - gathers cross-system state before each agent call.
  *
- * 1. Haiku classifies the user's intent into system domains
+ * 1. The configured fast model classifies the user's intent into domains
  * 2. Relevant state is fetched from Turso (tasks, newsletters, etc.)
  * 3. A concise text block is returned to append to the system prompt
  *
@@ -9,18 +9,18 @@
  */
 
 import { env } from "@/lib/env";
+import { generateText, hasAiConfig } from "@/lib/ai";
 import { MODEL_USAGE } from "@/lib/model-config";
 import * as store from "@/lib/pm-store";
 import type { TaskOutput } from "@/types/pm";
 
 // ---------------------------------------------------------------------------
-// Intent Classification (Haiku - fast, cheap)
+// Intent Classification
 // ---------------------------------------------------------------------------
 
 const VALID_DOMAINS: TaskOutput[] = [
   "wiki",
   "website",
-  "pd-site",
   "social",
   "email",
   "document",
@@ -30,24 +30,16 @@ const VALID_DOMAINS: TaskOutput[] = [
 ];
 
 /**
- * Classify a user message into relevant system domains using Haiku.
+ * Classify a user message into relevant system domains using the fast profile.
  * Returns an array of TaskOutput domains (e.g. ["website", "newsletter"]).
  */
 async function classifyIntent(userMessage: string): Promise<TaskOutput[]> {
-  const apiKey = env.ANTHROPIC_API_KEY;
-  if (!apiKey) return [];
+  if (!hasAiConfig()) return [];
 
   try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": apiKey,
-        "anthropic-version": "2023-06-01",
-      },
-      body: JSON.stringify({
-        model: MODEL_USAGE.classify_intent.model,
-        max_tokens: MODEL_USAGE.classify_intent.maxTokens,
+    const text = await generateText({
+        profile: MODEL_USAGE.classify_intent.profile,
+        maxTokens: MODEL_USAGE.classify_intent.maxTokens,
         messages: [
           {
             role: "user",
@@ -63,15 +55,7 @@ Return ONLY a JSON array of matching domain strings. If none match clearly, retu
 - "Update the task status" → []`,
           },
         ],
-      }),
     });
-
-    if (!res.ok) return [];
-
-    const data = (await res.json()) as {
-      content: Array<{ type: string; text?: string }>;
-    };
-    const text = data.content?.[0]?.text?.trim() || "[]";
 
     // Extract JSON array from response (handle markdown code blocks)
     const jsonMatch = text.match(/\[[\s\S]*?\]/);
@@ -155,7 +139,7 @@ async function fetchContext(domains: TaskOutput[]): Promise<HUDContext> {
     }
 
     // Fetch open PR count (lightweight)
-    if (domains.includes("website") || domains.includes("pd-site")) {
+    if (domains.includes("website")) {
       try {
         const res = await fetch(
           `https://api.github.com/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/pulls?state=open&per_page=100`,

@@ -1,17 +1,17 @@
 /**
- * AI-generated budget report using Claude Haiku.
+ * AI-generated budget report using the configured fast model.
  *
  * POST /api/budget/report
  * Body: { buckets, transactions }
  *
- * Sends a condensed financial summary to Haiku and returns structured
+ * Sends a condensed financial summary to the selected provider and returns
  * spending insights, flags, and recommendations.
  */
 
 import { NextRequest, NextResponse } from "next/server";
 import { requireView } from "@/lib/require-view";
 import { env } from "@/lib/env";
-import { MODELS } from "@/lib/model-config";
+import { generateText } from "@/lib/ai";
 import { getSheetValues, getSheetNames } from "@/lib/google-sheets";
 import { getOrgProfile } from "@/lib/financials/classify";
 
@@ -244,31 +244,11 @@ Include exactly these 4 sections (no more):
 Keep the summary to 1-2 sentences. Keep each bullet to one short sentence with a number. No filler, no hedging, no preamble. Write for a busy director - if a bullet doesn't have a specific number or action, cut it.`;
 
   try {
-    const aiRes = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "x-api-key": env.ANTHROPIC_API_KEY,
-        "anthropic-version": "2023-06-01",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: MODELS.fast,
-        max_tokens: 4096,
-        messages: [{ role: "user", content: prompt }],
-      }),
+    const text = await generateText({
+      profile: "fast",
+      maxTokens: 4096,
+      messages: [{ role: "user", content: prompt }],
     });
-
-    if (!aiRes.ok) {
-      const err = await aiRes.text();
-      return NextResponse.json(
-        { error: `Claude API: ${err.slice(0, 200)}` },
-        { status: 500 }
-      );
-    }
-
-    const aiData = await aiRes.json();
-    const text =
-      aiData.content?.[0]?.type === "text" ? aiData.content[0].text : "";
 
     // Parse the JSON response - handle potential truncation from token limits
     let cleaned = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();

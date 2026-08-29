@@ -101,13 +101,23 @@ export const SETTING_DEFS: SettingDef[] = [
 
   // --- AI ---
   {
-    key: "ANTHROPIC_API_KEY",
-    test: "anthropic",
-    label: "Anthropic API key",
+    key: "AI_PROVIDER",
+    label: "AI provider",
+    group: "AI",
+    secret: false,
+    options: [
+      { value: "anthropic", label: "Anthropic" },
+      { value: "openai", label: "ChatGPT (OpenAI)" },
+    ],
+    help: "Choose Anthropic or ChatGPT. Galaxia selects models that support chat, tools, images, and PDFs.",
+  },
+  {
+    key: "AI_API_KEY",
+    test: "ai",
+    label: "AI API key",
     group: "AI",
     secret: true,
-    placeholder: "sk-ant-...",
-    help: "Enables chat, summaries, and other AI-assisted actions across the app.",
+    help: "Paste an Anthropic API key or an OpenAI API key for the provider selected above. A ChatGPT subscription does not include API access.",
   },
   {
     key: "DEEPGRAM_API_KEY",
@@ -199,6 +209,25 @@ export const SETTING_DEFS: SettingDef[] = [
     placeholder: "main",
   },
   {
+    key: "VERCEL_TOKEN",
+    label: "Vercel token",
+    group: "Site & Staging",
+    secret: true,
+    help: "Optional. Shows deployment status for pull-request previews.",
+  },
+  {
+    key: "VERCEL_TEAM_ID",
+    label: "Vercel team ID",
+    group: "Site & Staging",
+    secret: false,
+  },
+  {
+    key: "VERCEL_PROJECT_ID",
+    label: "Vercel project ID",
+    group: "Site & Staging",
+    secret: false,
+  },
+  {
     key: "PREVIEW_SERVER_URL",
     test: "preview",
     label: "Preview server URL",
@@ -251,11 +280,22 @@ export const SETTING_DEFS: SettingDef[] = [
     label: "Access sheet ID",
     group: "Access",
     secret: false,
-    help: "The sheet that lists who can open each tab (a separate spreadsheet from the budget one). Link a blank sheet, then use Admin → Users → Sync from Google Sheet to generate the template tabs.",
+    help: "The sheet that lists who can open each tab (a separate spreadsheet from the budget one). Link a blank sheet, then use Admin > Users & access > Sync from Google Sheet to generate the template tabs.",
   },
 ];
 
-export const SETTING_KEYS: string[] = SETTING_DEFS.map((d) => d.key);
+/** Internal app settings that share the settings store but are not rendered as fields. */
+export const INTERNAL_SETTING_KEYS = [
+  "SETUP_WIZARD_COMPLETED",
+  // Existing installations may already have this saved. Keep resolving it as
+  // a fallback without exposing a provider-specific field in the new UI.
+  "ANTHROPIC_API_KEY",
+] as const;
+
+export const SETTING_KEYS: string[] = [
+  ...SETTING_DEFS.map((d) => d.key),
+  ...INTERNAL_SETTING_KEYS,
+];
 
 export function isSettingKey(key: string): boolean {
   return SETTING_KEYS.includes(key);

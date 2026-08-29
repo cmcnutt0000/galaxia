@@ -44,7 +44,12 @@ const STATE_CONFIG: Record<
   { icon: typeof Circle; label: string; color: string; bgColor: string }
 > = {
   backlog: { icon: Archive, label: "Backlog", color: "text-neutral-400", bgColor: "bg-neutral-100" },
-  unstarted: { icon: Circle, label: "Todo", color: "text-amber-600", bgColor: "bg-amber-50" },
+  unstarted: {
+    icon: Circle,
+    label: "Todo",
+    color: "text-amber-800 dark:text-amber-600",
+    bgColor: "bg-amber-100 dark:bg-amber-50",
+  },
   started: { icon: Clock, label: "In Progress", color: "text-hblue-500", bgColor: "bg-hblue-50" },
   completed: { icon: CheckCircle2, label: "Done", color: "text-success", bgColor: "bg-success-light" },
   cancelled: { icon: XCircle, label: "Cancelled", color: "text-neutral-400", bgColor: "bg-neutral-100" },
@@ -656,7 +661,7 @@ export default function TaskBoard({
                 {task.targetDate ? (
                   formatRelativeDate(task.targetDate, !!isOverdue)
                 ) : (
-                  <span className="text-xs text-muted/40">{"\u2014"} set date</span>
+                  <span className="text-xs text-muted/40">Set date</span>
                 )}
               </button>
             )}

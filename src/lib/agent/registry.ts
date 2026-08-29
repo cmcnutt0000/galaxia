@@ -7,13 +7,13 @@
  *
  * Here a tool is one object. Everything else is derived from it:
  *
- *   - the `Anthropic.Tool[]` sent to the model  → `toolSurfaceFor()`
+ *   - the provider-neutral tool list            → `toolSurfaceFor()`
  *   - which tools a given user may call         → `ToolDef.view` + hud_users
  *   - whether a call needs confirmation first   → `ToolDef.risk`
  *   - execution dispatch                        → `executeTool()`
  */
 
-import type Anthropic from "@anthropic-ai/sdk";
+import type { AiTool, JsonSchema } from "@/lib/ai";
 import { ALL_MANAGEABLE_VIEW_IDS, type ViewMode } from "@/types/views";
 
 // ---------------------------------------------------------------------------
@@ -56,7 +56,7 @@ export interface ToolDef<I = Record<string, unknown>> {
    * the trigger condition, not just the capability.
    */
   description: string;
-  input_schema: Anthropic.Tool["input_schema"];
+  inputSchema: JsonSchema;
   /**
    * Galaxia tab this tool acts on. A user without that tab enabled in
    * hud_users never sees the tool, so tab permissions govern the agent too.
@@ -118,8 +118,8 @@ function validate(def: ToolDef): void {
   if (!def.description || def.description.trim().length < 20) {
     throw bad("description must be a real sentence (>= 20 chars)");
   }
-  if (def.input_schema?.type !== "object") {
-    throw bad("input_schema.type must be 'object'");
+  if (def.inputSchema?.type !== "object") {
+    throw bad("inputSchema.type must be 'object'");
   }
   if (!VALID_RISKS.includes(def.risk)) {
     throw bad(`risk must be one of ${VALID_RISKS.join(", ")}`);
@@ -198,42 +198,17 @@ export interface ToolSurfaceOptions {
    * given. Use for one-off additions that don't line up with a whole tab.
    */
   only?: string[];
-  /**
-   * Defer schema loading and prepend the BM25 tool-search tool, so the model
-   * looks up what it needs instead of carrying every schema in context.
-   *
-   * Worth it past roughly 20 tools. Below that the search round-trip costs
-   * more than the schemas it saves.
-   */
-  search?: boolean;
 }
 
-/** Threshold past which deferring beats sending every schema up front. */
-export const TOOL_SEARCH_THRESHOLD = 20;
-
 /**
- * Tool-search wire shapes, hand-declared because @anthropic-ai/sdk 0.74.0
- * predates them. The API accepts both (verified against claude-sonnet-4-6);
- * only the TypeScript types lag. Drop these once the SDK is upgraded.
- *
- * Nothing here reaches the SDK at runtime anyway - the routes call
- * /v1/messages with raw fetch and import the SDK purely for types.
- */
-type DeferredTool = Anthropic.Tool & { defer_loading?: boolean };
-type ToolSearchTool = { type: "tool_search_tool_bm25_20251119"; name: string };
-type AgentTool = DeferredTool | ToolSearchTool;
-
-/**
- * Build the `tools` array for a Messages API request.
- *
- * With `search`, tool definitions are *appended* to the prompt as the model
- * discovers them rather than swapped in, so the cached prefix survives.
+ * Build the provider-neutral tool list. Each provider adapter translates this
+ * shape to its own function-calling wire format.
  */
 export function toolSurfaceFor(
   access: AgentAccess,
   options: ToolSurfaceOptions = {},
-): AgentTool[] {
-  const { only, views, search } = options;
+): AiTool[] {
+  const { only, views } = options;
 
   let defs = toolsFor(access);
 
@@ -252,24 +227,11 @@ export function toolSurfaceFor(
   // invalidate the prompt cache on an unrelated refactor.
   defs.sort((a, b) => a.name.localeCompare(b.name));
 
-  const useSearch = search ?? defs.length > TOOL_SEARCH_THRESHOLD;
-
-  const tools: AgentTool[] = defs.map((def) => ({
+  return defs.map((def) => ({
     name: def.name,
     description: def.description,
-    input_schema: def.input_schema,
-    ...(useSearch ? { defer_loading: true } : {}),
+    inputSchema: def.inputSchema,
   }));
-
-  if (useSearch) {
-    // The search tool itself must never be deferred, or nothing can be found.
-    tools.unshift({
-      type: "tool_search_tool_bm25_20251119",
-      name: "tool_search_tool_bm25",
-    });
-  }
-
-  return tools;
 }
 
 // ---------------------------------------------------------------------------

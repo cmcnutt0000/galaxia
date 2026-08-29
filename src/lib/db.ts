@@ -329,7 +329,7 @@ export async function migrate(): Promise<void> {
       )`,
       args: [],
     },
-    // Purchase groups (TCLC order-form → receipt reconciliation)
+    // Purchase groups for order-form and receipt reconciliation
     // One group = one receipt covering N order-form lines, mapped to one budget
     // row. `letter` is the invoice tag written into budget col I + order-form
     // col H. `order_lines` is JSON: [{ formId, formLabel, tab, row }].
@@ -420,7 +420,7 @@ export async function migrate(): Promise<void> {
       )`,
       args: [],
     },
-    // TCLC calendar events - the date/time stream on the TCLC timeline.
+    // Calendar events form the date/time stream on a project's timeline.
     // Deliberately thinner than a task: no assignee, no status, no project.
     // Anything that needs an owner or a done state should be a task instead.
     {
@@ -442,11 +442,11 @@ export async function migrate(): Promise<void> {
       )`,
       args: [],
     },
-    // TCLC activities - the recurring things a task's effective dates point
-    // at ("Student Survey"). A name, not a date: the dates live on the tasks,
+    // Calendar activities are the recurring things a task's effective dates
+    // point at. A name, not a date: the dates live on the tasks,
     // so a rename here reaches every one of them at once.
     {
-      sql: `CREATE TABLE IF NOT EXISTS tclc_activities (
+      sql: `CREATE TABLE IF NOT EXISTS calendar_activities (
         id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
         notes TEXT NOT NULL DEFAULT '',
@@ -456,8 +456,8 @@ export async function migrate(): Promise<void> {
       )`,
       args: [],
     },
-    // Content Calendar streams: the per-project rows (e.g. Instagram, Newsletter,
-    // Blog) that generalize the old fixed TCLC cohorts. Each has its own color
+    // Content Calendar streams are the per-project rows, such as social, email,
+    // and blog. Each has its own color
     // and texture so rows stay legible without relying on color.
     {
       sql: `CREATE TABLE IF NOT EXISTS calendar_streams (
@@ -486,8 +486,38 @@ export async function migrate(): Promise<void> {
     { sql: `CREATE INDEX IF NOT EXISTS idx_receipts_year ON receipts(year)`, args: [] },
   ]);
 
+  // Import activities from the table name used by older installations. The
+  // legacy table remains untouched so this migration is recoverable.
+  const legacyActivities = await db.execute({
+    sql: "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'tclc_activities'",
+    args: [],
+  });
+  if (legacyActivities.rows.length > 0) {
+    await db.execute({
+      sql: `INSERT OR IGNORE INTO calendar_activities
+            (id, name, notes, created_by, created_at, updated_at)
+            SELECT id, name, notes, created_by, created_at, updated_at
+            FROM tclc_activities`,
+      args: [],
+    });
+  }
+
+  // Normalize values used by older organization-specific builds.
+  await db.execute({
+    sql: `UPDATE tasks
+          SET output = REPLACE(output, '"pd-site"', '"website"')
+          WHERE output LIKE '%"pd-site"%'`,
+    args: [],
+  });
+  await db.execute({
+    sql: `UPDATE notes
+          SET tags = REPLACE(tags, '"cat:professional development"', '"cat:training"')
+          WHERE tags LIKE '%"cat:professional development"%'`,
+    args: [],
+  });
+
   // Add version columns for optimistic locking (idempotent - ignores if already exists)
-  const versionTables = ["projects", "tasks", "wiki_pages", "newsletters", "contacts", "notes", "note_templates", "grants", "deals", "whiteboards", "calendar_events", "tclc_activities", "calendar_streams"];
+  const versionTables = ["projects", "tasks", "wiki_pages", "newsletters", "contacts", "notes", "note_templates", "grants", "deals", "whiteboards", "calendar_events", "calendar_activities", "calendar_streams"];
   for (const table of versionTables) {
     try {
       await db.execute({ sql: `ALTER TABLE ${table} ADD COLUMN version INTEGER NOT NULL DEFAULT 1`, args: [] });
@@ -504,14 +534,14 @@ export async function migrate(): Promise<void> {
   }
 
   // Per-user, per-view UI state, keyed by view id - small things a view should
-  // reopen on, like the school year the TCLC board was last left on.
+  // reopen on, such as the year a calendar board was last left on.
   try {
     await db.execute({ sql: `ALTER TABLE user_settings ADD COLUMN view_state TEXT NOT NULL DEFAULT '{}'`, args: [] });
   } catch {
     // Column already exists - safe to ignore
   }
 
-  // Add cohort column to tasks (idempotent - TCLC program cohort)
+  // Add an optional project group or cohort to tasks (idempotent)
   try {
     await db.execute({ sql: `ALTER TABLE tasks ADD COLUMN cohort TEXT NOT NULL DEFAULT ''`, args: [] });
   } catch {
@@ -539,8 +569,7 @@ export async function migrate(): Promise<void> {
     }
   }
 
-  // Add effective_dates to tasks (idempotent - the days a TCLC task lands on
-  // the cohort board, JSON array of YYYY-MM-DD)
+  // Add effective_dates to tasks (idempotent, JSON array of dated activities)
   try {
     await db.execute({ sql: `ALTER TABLE tasks ADD COLUMN effective_dates TEXT NOT NULL DEFAULT '[]'`, args: [] });
   } catch {

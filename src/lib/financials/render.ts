@@ -147,7 +147,7 @@ const STYLES = `
     font-size: 9.5pt;
     font-weight: 700;
     letter-spacing: .04em;
-    text-transform: uppercase;
+    text-transform: lowercase;
     color: #3f3f46;
     padding: .9rem 0 .45rem;
     border-bottom: 1px solid #a1a1aa;
@@ -156,7 +156,7 @@ const STYLES = `
   table.stmt thead th {
     font-size: 8.5pt;
     font-weight: 700;
-    text-transform: uppercase;
+    text-transform: lowercase;
     letter-spacing: .04em;
     color: #3f3f46;
     padding: .3rem .5rem;
@@ -181,7 +181,7 @@ const STYLES = `
     font-weight: 700;
     font-size: 9pt;
     letter-spacing: .05em;
-    text-transform: uppercase;
+    text-transform: lowercase;
     padding-top: .7rem;
   }
   tr.subtotal th, tr.subtotal td { font-weight: 700; border-top: 1px solid #71717a; }
@@ -195,7 +195,7 @@ const STYLES = `
   .notes { margin-top: 1.5rem; padding-top: .8rem; border-top: 1px solid #d4d4d8; }
   .notes h3 {
     font-size: 8.5pt;
-    text-transform: uppercase;
+    text-transform: lowercase;
     letter-spacing: .06em;
     color: #3f3f46;
     margin: 0 0 .5rem;

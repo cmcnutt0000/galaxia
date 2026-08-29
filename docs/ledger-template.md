@@ -11,11 +11,11 @@ This doc is the template: the tabs and columns the reader expects. Build a sheet
 | Tab | Required? | Purpose |
 |-----|-----------|---------|
 | **`Ledger`** | **Yes** | The whole transaction register, every dollar in and out. |
-| **`BSA_Balances`** | Recommended | Bank balance snapshots, for the cash statements and balance history. |
+| **`Balances`** | Recommended | Bank balance snapshots, for the cash statements and balance history. |
 | `Projected` | Optional | Per-fund budget/projection totals (drives the Budget tab's allocation vs. spend). |
 | `Confirm Projected` | Optional | A manual list of expected future revenue (feeds the General Fund projection). |
 
-Tab names are matched loosely except `Ledger`, which must be exactly `Ledger` (that's how the app detects this layout). `BSA_Balances` is matched by the pattern `bsa…balance`; `Projected` by `projected` (but not `confirm`/`difference`); `Confirm Projected` by `confirm…projected`.
+Tab names are matched loosely except `Ledger`, which must be exactly `Ledger` (that's how the app detects this layout). `Balances` and `Bank Balances` are accepted, as is the legacy `BSA_Balances` name. `Projected` is matched by `projected` (but not `confirm`/`difference`); `Confirm Projected` by `confirm…projected`.
 
 ---
 
@@ -89,7 +89,7 @@ Rows with no code fall back to reading a line out of the category, and land on "
 
 ---
 
-## The `BSA_Balances` tab
+## The `Balances` tab
 
 Bank balance snapshots. Header on row 1, data from row 2. The app reads:
 
@@ -115,7 +115,7 @@ Columns C–F are ignored (put whatever you like, "available balance", etc.). Ad
 
 1. **Create a blank sheet** and **share it with the service account** (`GOOGLE_SERVICE_ACCOUNT_EMAIL`) as Editor (Receipts writes receipt links back to it, and the generator writes the template into it).
 2. **Paste the sheet id into Admin → Appearance & integrations** as `GOOGLE_SHEETS_BUDGET_ID` (the long string in the sheet URL: `docs.google.com/spreadsheets/d/<THIS>/edit`). For prior-year comparative columns, add `GOOGLE_SHEETS_BUDGET_ID_<year>` per year (these stay environment variables).
-3. **Generate the layout:** on the **Budget** tab, an admin clicks **Generate template** (shown until the sheet has data) to create the `Ledger` tab with the layout below and example rows. Use the generator rather than building the layout by hand; the rest of this doc is the reference for what it creates. Add a `BSA_Balances` tab (and the optional tabs) if you want bank balances and projections.
+3. **Generate the layout:** on the **Budget** tab, an admin clicks **Generate template** (shown until the sheet has data) to create the `Ledger` and `Balances` tabs with the layouts below and example rows. Use the generator rather than building the layout by hand; the rest of this doc is the reference for what it creates. Add the optional tabs if you want projections.
 4. **Configure your programs** in Paperwork → Classify, add each program and pick its 990 function, and set the two **reviewer names** there.
 5. Fill in the org profile (name, EIN, address) in the same panel; it prints on every statement header.
 
@@ -136,7 +136,7 @@ Date,Amount,Transaction,Program Category,Grant Category,Expense Code,Revenue Cod
 2026-03-04,-950,Fundraising consultant,,,11e: Fees: professional fundraising,,yes,,,,x,x,2026-03-06,x,x,2026-03-06,
 ```
 
-And a `BSA_Balances` tab:
+And a `Balances` tab:
 
 ```csv
 Date,Balance,Available,,,,Account

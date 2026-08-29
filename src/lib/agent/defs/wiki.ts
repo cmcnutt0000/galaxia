@@ -19,7 +19,7 @@ export const wikiTools: ToolDef[] = defineTools([
     name: "pm_list_wiki_pages",
     description:
       "List wiki pages - the team's internal documentation. Call this before writing a new page to check whether one already covers the topic, and to get the page ID that pm_update_wiki_page needs. Filter by project, or omit the identifier for every page including workspace-level ones.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         project_identifier: {
@@ -44,7 +44,7 @@ export const wikiTools: ToolDef[] = defineTools([
     name: "pm_create_wiki_page",
     description:
       "Write a new wiki page. Use this for documentation meant to outlive a conversation - process notes, decisions, onboarding material, reference the team will look up later. Attach it to a project when it's project-specific; leave the identifier off for workspace-wide docs.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         project_identifier: {
@@ -80,7 +80,7 @@ export const wikiTools: ToolDef[] = defineTools([
     name: "pm_update_wiki_page",
     description:
       "Edit an existing wiki page by ID. Only the fields you pass are changed, so send just the content to rewrite a page while keeping its title. Get the ID from pm_list_wiki_pages first.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         page_id: { type: "string", description: "ID of the page to update" },
@@ -116,7 +116,7 @@ export const wikiTools: ToolDef[] = defineTools([
     name: "pm_delete_wiki_page",
     description:
       "Move a wiki page to the trash by ID. The page leaves every listing but is recoverable from the Wiki tab's trash, so this is reversible by a human - still, confirm the page is genuinely obsolete rather than merely out of date, since an edit via pm_update_wiki_page is usually the better fix.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         page_id: { type: "string", description: "ID of the page to trash" },

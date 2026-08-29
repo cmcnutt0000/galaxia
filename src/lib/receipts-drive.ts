@@ -7,7 +7,7 @@
  *      keyed by Drive file id + modifiedTime. Unchanged files are never re-read.
  *   2. matchFieldsToRows - cheap text-only match of the cached fields against
  *      the selected year's budget rows. Re-run every scan (rows change as
- *      receipts get linked), but uses Haiku, not vision.
+ *      receipts get linked), and uses the fast text model rather than vision.
  *
  * Once a Drive receipt is linked to a budget row, its cache row flips to
  * status='linked' and it drops out of future scans.
@@ -15,10 +15,10 @@
  * Server-only.
  */
 
-import { env } from "@/lib/env";
 import { getDb } from "@/lib/db";
 import { ensureInit } from "@/lib/pm-store";
 import { MODEL_USAGE } from "@/lib/model-config";
+import { generateToolInput, type AiContentPart, type AiTool } from "@/lib/ai";
 import { parseDate, type ExpenseRow, type MatchSuggestion } from "@/lib/receipts";
 import { fitImageForVision } from "@/lib/image";
 
@@ -52,21 +52,14 @@ export interface DriveMatchResult {
   notes: string;
 }
 
-interface ClaudeContentBlock {
-  type: string;
-  text?: string;
-  source?: { type: "base64"; media_type: string; data: string };
-  input?: Record<string, unknown>;
-}
-
 // ---------------------------------------------------------------------------
 // Stage 1 - vision extraction (cached)
 // ---------------------------------------------------------------------------
 
-const EXTRACT_TOOL = {
+const EXTRACT_TOOL: AiTool = {
   name: "report_receipt",
   description: "Report the vendor, total amount, and date read off a receipt or invoice.",
-  input_schema: {
+  inputSchema: {
     type: "object" as const,
     properties: {
       vendor: { type: "string", description: "Merchant/vendor name, e.g. Meijer. Empty if unreadable." },
@@ -82,31 +75,21 @@ const EXTRACT_TOOL = {
  * No budget context - this is the cacheable, file-only step.
  */
 export async function extractReceiptFields(buf: Buffer, mediaType: string): Promise<DriveExtract> {
-  const apiKey = env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set");
-
   // Downscale oversized images so they fit the vision input (one time per file -
   // the result is cached, so an unchanged file is never re-read or re-downscaled).
   const fitted = await fitImageForVision(buf, mediaType);
   const isPdf = fitted.mediaType === "application/pdf";
   const data = fitted.buf.toString("base64");
   mediaType = fitted.mediaType;
-  const fileBlock: ClaudeContentBlock = isPdf
-    ? { type: "document", source: { type: "base64", media_type: "application/pdf", data } }
-    : { type: "image", source: { type: "base64", media_type: mediaType, data } };
+  const fileBlock: AiContentPart = isPdf
+    ? { type: "document", mediaType: "application/pdf", data }
+    : { type: "image", mediaType, data };
 
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": apiKey,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model: MODEL_USAGE.receipt_extract.model,
-      max_tokens: MODEL_USAGE.receipt_extract.maxTokens,
+  const inp = await generateToolInput({
+      profile: MODEL_USAGE.receipt_extract.profile,
+      maxTokens: MODEL_USAGE.receipt_extract.maxTokens,
       tools: [EXTRACT_TOOL],
-      tool_choice: { type: "tool", name: "report_receipt" },
+      toolChoice: { name: "report_receipt" },
       messages: [
         {
           role: "user",
@@ -121,14 +104,7 @@ export async function extractReceiptFields(buf: Buffer, mediaType: string): Prom
           ],
         },
       ],
-    }),
   });
-
-  if (!res.ok) {
-    throw new Error(`Receipt extract error: ${res.status} ${(await res.text()).slice(0, 200)}`);
-  }
-  const json = (await res.json()) as { content: ClaudeContentBlock[] };
-  const inp = (json.content.find((b) => b.type === "tool_use")?.input || {}) as Record<string, unknown>;
   return {
     vendor: String(inp.vendor || ""),
     amount: Math.abs(Number(inp.amount || 0)),
@@ -140,10 +116,10 @@ export async function extractReceiptFields(buf: Buffer, mediaType: string): Prom
 // Stage 2 - text match against budget rows (cheap, per-scan)
 // ---------------------------------------------------------------------------
 
-const DRIVE_MATCH_TOOL = {
+const DRIVE_MATCH_TOOL: AiTool = {
   name: "report_match",
   description: "Report the budget row that best matches the receipt fields.",
-  input_schema: {
+  inputSchema: {
     type: "object" as const,
     properties: {
       best_match: {
@@ -188,13 +164,7 @@ export async function matchFieldsToRows(
   fields: DriveExtract,
   candidates: ExpenseRow[]
 ): Promise<DriveMatchResult> {
-  const apiKey = env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set");
-
-  const system = [
-    {
-      type: "text",
-      text:
+  const system =
         "You reconcile a receipt against a nonprofit's bank-fed budget rows. The " +
         "receipt's vendor, total, and date are already extracted. Find the single " +
         "budget row that best matches. Rules:\n" +
@@ -207,28 +177,15 @@ export async function matchFieldsToRows(
         "4. If the best row already has a receipt (hasReceipt=yes), still report it " +
         "but set already_linked=true.\n" +
         "5. If nothing matches confidently, set best_match to null. List up to 3 alternates.\n" +
-        "Keep every reason/notes to ONE short phrase (max ~10 words). Always call report_match.",
-    },
-    {
-      type: "text",
-      text: "Candidate budget rows:\n" + buildCandidateText(candidates),
-      cache_control: { type: "ephemeral" },
-    },
-  ];
+        "Keep every reason/notes to ONE short phrase (max ~10 words). Always call report_match.\n\n" +
+        "Candidate budget rows:\n" + buildCandidateText(candidates);
 
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": apiKey,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model: MODEL_USAGE.receipt_drive_match.model,
-      max_tokens: MODEL_USAGE.receipt_drive_match.maxTokens,
+  const inp = await generateToolInput({
+      profile: MODEL_USAGE.receipt_drive_match.profile,
+      maxTokens: MODEL_USAGE.receipt_drive_match.maxTokens,
       system,
       tools: [DRIVE_MATCH_TOOL],
-      tool_choice: { type: "tool", name: "report_match" },
+      toolChoice: { name: "report_match" },
       messages: [
         {
           role: "user",
@@ -239,14 +196,7 @@ export async function matchFieldsToRows(
             `Match it to the single best budget row, or null if none fit.`,
         },
       ],
-    }),
   });
-
-  if (!res.ok) {
-    throw new Error(`Drive match error: ${res.status} ${(await res.text()).slice(0, 200)}`);
-  }
-  const json = (await res.json()) as { content: ClaudeContentBlock[] };
-  const inp = (json.content.find((b) => b.type === "tool_use")?.input || {}) as Record<string, unknown>;
   const bm = inp.best_match as Record<string, unknown> | null;
 
   // Cross-check already_linked against candidate data we control.

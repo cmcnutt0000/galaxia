@@ -15,7 +15,7 @@ import { randomUUID } from "crypto";
 import { requireView } from "@/lib/require-view";
 import {
   getExpenseRows,
-  matchReceiptWithClaude,
+  matchReceiptWithAi,
   sha256,
   findReceiptByHash,
   listReceipts,
@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
       // Downscale oversized images for the vision read; the original is what the
       // browser re-sends on approval, so storage keeps full resolution.
       const fitted = await fitImageForVision(buf, mediaType);
-      const match = await matchReceiptWithClaude(
+      const match = await matchReceiptWithAi(
         fitted.buf.toString("base64"),
         fitted.mediaType,
         candidates,

@@ -25,7 +25,7 @@ export const githubTools: ToolDef[] = defineTools([
     name: "github_list_open_prs",
     description:
       "List every open pull request on the connected repo - title, number, author, branch, and URL. Call this first whenever you need a PR number and don't already have one, or when asked what's waiting to be reviewed or merged.",
-    input_schema: { type: "object", properties: {}, required: [] },
+    inputSchema: { type: "object", properties: {}, required: [] },
     view: "review",
     risk: "read",
     handler: async () => github.listOpenPRs(),
@@ -35,7 +35,7 @@ export const githubTools: ToolDef[] = defineTools([
     name: "github_get_pr_diff",
     description:
       "Fetch the full unified diff for one pull request. Use this before reviewing, approving, or merging - it is the only way to see what a PR actually changes, since the PR title and body are author-written and often stale.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         pr_number: { type: "number", description: "Pull request number" },
@@ -51,7 +51,7 @@ export const githubTools: ToolDef[] = defineTools([
     name: "github_submit_pr_review",
     description:
       "Leave a review on a pull request: APPROVE, REQUEST_CHANGES, or COMMENT. Use this to record a verdict after reading the diff, or to leave feedback without merging. A review is editable after the fact and ships no code - approving here does not merge the PR; that takes github_merge_pr.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         pr_number: { type: "number", description: "Pull request number" },
@@ -82,7 +82,7 @@ export const githubTools: ToolDef[] = defineTools([
     name: "github_merge_pr",
     description:
       "Squash-merge a pull request into main. This ships to production: main auto-deploys the live sites, so the change is public within minutes and cannot be cleanly undone - reverting means a new PR on top. Only merge a PR whose diff you have read and that the user has explicitly asked to merge.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         pr_number: { type: "number", description: "Pull request number" },

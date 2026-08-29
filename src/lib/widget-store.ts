@@ -135,7 +135,7 @@ export const WIDGET_REGISTRY: WidgetDef[] = [
   },
   {
     id: "newsletter",
-    label: "Newsletter",
+    label: "Newsletter Queue",
     description: "Recent newsletters and content ideas backlog.",
     defaultW: 4,
     defaultH: 4,

@@ -20,6 +20,7 @@ import {
   FileSpreadsheet,
   ReceiptText,
   ShieldCheck,
+  Star,
 } from "lucide-react";
 import Logo from "./Logo";
 import ConversationList from "./ConversationList";
@@ -37,6 +38,7 @@ import AdminView from "./AdminView";
 import BudgetView from "./BudgetView";
 import FinancialsView from "./FinancialsView";
 import ReceiptsView from "./ReceiptsView";
+import SetupWizardView from "./SetupWizardView";
 import SuggestionToast from "./SuggestionToast";
 import AvatarPicker from "./AvatarPicker";
 import SetupCard from "./SetupCard";
@@ -78,7 +80,7 @@ const NAV_ITEMS: { id: ViewMode; icon: typeof LayoutDashboard; label: string; de
   { id: "workspace", icon: Kanban, label: "Gantt", desc: "Tasks & timeline" },
   { id: "wiki", icon: FileText, label: "Wiki", desc: "Team knowledge" },
   { id: "notes", icon: StickyNote, label: "Notes", desc: "Meeting notes" },
-  { id: "newsletter", icon: Newspaper, label: "Newsletter", desc: "Email builder" },
+  { id: "newsletter", icon: Newspaper, label: "Newsletter Queue", desc: "Items for the next issue" },
   { id: "analytics", icon: BarChart3, label: "Analytics", desc: "Site analytics" },
   { id: "crm", icon: Users, label: "Contacts", desc: "People & orgs" },
   { id: "budget", icon: Landmark, label: "Budget", desc: "Financial overview" },
@@ -87,6 +89,7 @@ const NAV_ITEMS: { id: ViewMode; icon: typeof LayoutDashboard; label: string; de
   { id: "whiteboard", icon: PenTool, label: "Whiteboard", desc: "Collaborative boards" },
   { id: "staging", icon: Globe, label: "Website", desc: "Edit live site" },
   { id: "review", icon: GitPullRequest, label: "Review", desc: "Pull requests" },
+  { id: "setup", icon: Star, label: "Setup Wizard", desc: "Configure your workspace" },
   { id: "admin", icon: ShieldCheck, label: "Admin", desc: "Users & access" },
 ];
 
@@ -98,7 +101,7 @@ const NAV_GROUPS: { label: string | null; ids: ViewMode[] }[] = [
   { label: "Knowledge", ids: ["wiki"] },
   { label: "Finance", ids: ["budget", "financials", "receipts"] },
   { label: "Site", ids: ["staging", "review"] },
-  { label: "Admin", ids: ["admin"] },
+  { label: "Admin", ids: ["setup", "admin"] },
 ];
 
 function viewLabel(mode: ViewMode): string {
@@ -110,6 +113,7 @@ function viewLabel(mode: ViewMode): string {
 
 export default function HUDLayout({ user, access }: HUDLayoutProps) {
   const org = readOrgConfig();
+  const isAdmin = access.role === "admin";
   // No view is implicit (not even Dashboard) - land on the first view this
   // user has access to, in sidebar order. Admins land on Dashboard.
   const [viewMode, setViewModeState] = useState<ViewMode>(() => {
@@ -162,14 +166,37 @@ export default function HUDLayout({ user, access }: HUDLayoutProps) {
     };
   }, []);
 
-  const isAdmin = access.role === "admin";
+  const [setupWizardComplete, setSetupWizardComplete] = useState(!isAdmin);
+  useEffect(() => {
+    if (!isAdmin) return;
+    let cancelled = false;
+    fetch("/api/admin/setup-wizard")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { completed?: boolean } | null) => {
+        if (!cancelled && typeof data?.completed === "boolean") {
+          setSetupWizardComplete(data.completed);
+          if (data.completed) {
+            setViewModeState((current) => (current === "setup" ? "admin" : current));
+            if (localStorage.getItem("hud-view") === "setup") {
+              localStorage.setItem("hud-view", "admin");
+            }
+          }
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isAdmin]);
+
   const canView = useCallback(
     (mode: ViewMode) => {
+      if (mode === "setup") return isAdmin && !setupWizardComplete;
       if (isAdmin) return true;
       if (mode === "admin") return false;
       return access.allowedViews.includes(mode);
     },
-    [isAdmin, access.allowedViews]
+    [isAdmin, access.allowedViews, setupWizardComplete]
   );
 
   // Nav filtered to this user's allowed views (empty groups collapse away).
@@ -553,6 +580,16 @@ export default function HUDLayout({ user, access }: HUDLayoutProps) {
   if (viewMode === "budget") return viewShell(gated("budget", <BudgetView isAdmin={isAdmin} />));
   if (viewMode === "financials") return viewShell(gated("financials", <FinancialsView />));
   if (viewMode === "receipts") return viewShell(gated("receipts", <ReceiptsView />));
+  if (viewMode === "setup") {
+    return viewShell(
+      <SetupWizardView
+        onFinalized={() => {
+          setSetupWizardComplete(true);
+          setViewMode("admin");
+        }}
+      />
+    );
+  }
   if (viewMode === "admin") return viewShell(<AdminView selfEmail={user.email || ""} />);
 
   // Staging has its own internal chat - no sidebar chat

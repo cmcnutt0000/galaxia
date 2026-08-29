@@ -69,32 +69,33 @@ function tx(
 //   change in net assets = 410,000 − 390,000 = 20,000
 //   beginning cash 100,000 + 20,000 = ending cash 120,000
 // program split of the 390,000 of expense:
-//   TCLC 300,000 (180k + 80k direct, 40k indirect) · Floop 20,000 · General/PD 30,000
+//   Community Program 300,000 (180k + 80k direct, 40k indirect)
+//   Digital Services 20,000 · Operations 30,000
 //   unassigned 40,000 (the curriculum row, deliberately left with no program)
 const y2026Transactions: Transaction[] = [
-  tx("2026-02-10", "DOE draw - Transfer 14", "DOE Grant", "direct", 200_000),
-  tx("2026-08-12", "DOE draw - Transfer 15", "DOE Grant", "direct", 150_000),
+  tx("2026-02-10", "Foundation grant - Transfer 14", "Foundation Grant", "direct", 200_000),
+  tx("2026-08-12", "Foundation grant - Transfer 15", "Foundation Grant", "direct", 150_000),
   tx("2026-03-01", "Coach salaries", "Payroll", "direct", -180_000,
-     { program: "TCLC", reviewedA: true, reviewedB: true }),
-  tx("2026-06-01", "Teacher stipends", "Stipends", "direct", -80_000,
-     { program: "TCLC", reviewedA: true, reviewedB: true }),
+     { program: "Community Program", reviewedA: true, reviewedB: true }),
+  tx("2026-06-01", "Program stipends", "Stipends", "direct", -80_000,
+     { program: "Community Program", reviewedA: true, reviewedB: true }),
   tx("2026-09-15", "Curriculum materials", "Program Materials", "direct", -40_000,
      { reviewedA: true, reviewedB: false }),
   tx("2026-04-01", "Negotiated indirect", "Indirect Cost", "indirect", -40_000,
-     { program: "TCLC", reviewedA: false, reviewedB: false }),
+     { program: "Community Program", reviewedA: false, reviewedB: false }),
   tx("2026-05-20", "Individual donations", "Donations", "general", 35_000),
   tx("2026-11-02", "Workshop fees", "Revenue", "general", 25_000),
   tx("2026-01-31", "Operations payroll", "Payroll", "general", -30_000,
-     { program: "General / PD", reviewedA: true, reviewedB: true }),
+     { program: "Operations", reviewedA: true, reviewedB: true }),
   tx("2026-07-14", "Software subscriptions", "Software", "general", -20_000,
-     { program: "Floop", reviewedA: true, reviewedB: true }),
+     { program: "Digital Services", reviewedA: true, reviewedB: true }),
 ];
 
 const y2026: YearData = {
   year: 2026,
   buckets: [
-    { bucket: "direct", label: "Direct Funds (TCLC)", allocated: 746_480.69, spent: 300_000, remaining: 446_480.69 },
-    { bucket: "indirect", label: "Indirect Funds (TCLC)", allocated: 73_098.29, spent: 40_000, remaining: 33_098.29 },
+    { bucket: "direct", label: "Direct Funds (Community Grant)", allocated: 746_480.69, spent: 300_000, remaining: 446_480.69 },
+    { bucket: "indirect", label: "Indirect Funds (Community Grant)", allocated: 73_098.29, spent: 40_000, remaining: 33_098.29 },
     { bucket: "general", label: "General Funds", allocated: 120_000, spent: 50_000, remaining: 90_000 },
   ],
   transactions: y2026Transactions,
@@ -112,10 +113,10 @@ const y2026: YearData = {
     ],
   },
   programs: [
-    { name: "TCLC", fn: "program" },
-    { name: "Floop", fn: "program" },
-    { name: "Polaris", fn: "program" },
-    { name: "General / PD", fn: "mg" },
+    { name: "Community Program", fn: "program" },
+    { name: "Digital Services", fn: "program" },
+    { name: "Research Initiative", fn: "program" },
+    { name: "Operations", fn: "mg" },
   ],
 };
 
@@ -127,12 +128,12 @@ const y2026: YearData = {
 const y2025: YearData = {
   year: 2025,
   buckets: [
-    { bucket: "direct", label: "Direct Funds (TCLC)", allocated: 729_572.6, spent: 250_000, remaining: 479_572.6 },
-    { bucket: "indirect", label: "Indirect Funds (TCLC)", allocated: 107_543.55, spent: 30_000, remaining: 77_543.55 },
+    { bucket: "direct", label: "Direct Funds (Community Grant)", allocated: 729_572.6, spent: 250_000, remaining: 479_572.6 },
+    { bucket: "indirect", label: "Indirect Funds (Community Grant)", allocated: 107_543.55, spent: 30_000, remaining: 77_543.55 },
     { bucket: "general", label: "General Funds", allocated: 90_000, spent: 40_000, remaining: 80_000 },
   ],
   transactions: [
-    tx("2025-09-01", "DOE draw - Transfer 13", "DOE Grant", "direct", 300_000),
+    tx("2025-09-01", "Foundation grant - Transfer 13", "Foundation Grant", "direct", 300_000),
     tx("2025-04-01", "Coach salaries", "Payroll", "direct", -250_000),
     tx("2025-04-02", "Negotiated indirect", "Indirect Cost", "indirect", -30_000),
     tx("2025-05-01", "Individual donations", "Donations", "general", 45_000),
@@ -203,11 +204,12 @@ check("beginning + change = ending net assets", prior.netAssets + change, curren
 check("beginning cash + net change = ending cash", prior.cash + change, current.cash);
 check("operating cash flow = revenue − expenses", current.otherRevenueTotal - current.expenseTotal, current.cash - prior.cash);
 
-// under the ledger rule: TCLC / Floop / Polaris are program services, indirect
-// and General / PD are management, and a row with no Program Category can't be
+// Under the ledger rule, Community Program, Digital Services, and Research
+// Initiative are program services. Indirect and Operations are management,
+// and a row with no Program Category cannot be
 // placed at all.
-//   program = 180k coach + 80k stipends (TCLC direct) + 20k software (Floop)
-//   mg      = 40k negotiated indirect + 30k operations payroll (General / PD)
+//   program = 180k coach + 80k stipends + 20k digital services software
+//   mg      = 40k negotiated indirect + 30k operations payroll
 //   unclass = 40k curriculum materials, which carries no program
 console.log("\nFunctional allocation - from the ledger's own columns");
 check("program services", functional.totals.program, 280_000);
@@ -231,9 +233,9 @@ console.log(`  info  ${functional.gaps.length} gap group(s) reported`);
 // each must add back to the same total it was cut from.
 console.log("\nProgram and review coverage - 2026");
 const prog = (p: string | null) => current.expenseByProgram.find((r) => r.program === p);
-check("TCLC program total", prog("TCLC")?.total ?? 0, 300_000);
-check("Floop program total", prog("Floop")?.total ?? 0, 20_000);
-check("General / PD program total", prog("General / PD")?.total ?? 0, 30_000);
+check("Community Program total", prog("Community Program")?.total ?? 0, 300_000);
+check("Digital Services total", prog("Digital Services")?.total ?? 0, 20_000);
+check("Operations program total", prog("Operations")?.total ?? 0, 30_000);
 check("unassigned program total", prog(null)?.total ?? 0, 40_000);
 check("program grid = total expenses", current.expenseByProgram.reduce((s, r) => s + r.total, 0), current.expenseTotal);
 check("program grid direct = federal direct", current.expenseByProgram.reduce((s, r) => s + r.direct, 0), 300_000);
@@ -265,7 +267,7 @@ for (const dim of FACT_DIMENSIONS) {
 }
 const progFacts = new Map<string, number>();
 for (const f of facts) progFacts.set(f.program, (progFacts.get(f.program) ?? 0) + f.amount);
-check("facts TCLC = program grid TCLC", progFacts.get("TCLC") ?? 0, 300_000);
+check("facts Community Program = program grid", progFacts.get("Community Program") ?? 0, 300_000);
 check("facts unassigned = program grid unassigned", progFacts.get("Not assigned") ?? 0, 40_000);
 
 console.log("\nDocuments");
@@ -288,14 +290,14 @@ const { ledgerBucketCategory } = await import("../src/lib/financials/source");
 const { naturalLineFromCode } = await import("../src/lib/financials/classify");
 
 const lrow = (over: Partial<import("../src/lib/ledger").LedgerRow>): import("../src/lib/ledger").LedgerRow => ({
-  row: 10, date: "2026-03-01", amount: -100, description: "x", bucket: "TCLC",
+  row: 10, date: "2026-03-01", amount: -100, description: "x", bucket: "Community Program",
   grantCategory: "", expenseCode: "", revenueCode: "", receipt: "", transfer: "",
   invoice: "", aDate: "", bDate: "", notes: "", ...over,
 });
 
 const cases: [string, { bucket: string; category: string }, { bucket: string; category: string }][] = [
-  ["grant direct row", ledgerBucketCategory(lrow({ grantCategory: "Project Funds", expenseCode: "1: School Budget (Grant)" })), { bucket: "direct", category: "Project Funds" }],
-  ["DOE transfer credit", ledgerBucketCategory(lrow({ amount: 19_382.03, grantCategory: "DOE Transfer", revenueCode: "1e: Federal Grants" })), { bucket: "direct", category: "DOE Transfer" }],
+  ["grant direct row", ledgerBucketCategory(lrow({ grantCategory: "Project Funds", expenseCode: "1: Community Grants" })), { bucket: "direct", category: "Project Funds" }],
+  ["grant transfer credit", ledgerBucketCategory(lrow({ amount: 19_382.03, grantCategory: "Grant Transfer", revenueCode: "1e: Federal Grants" })), { bucket: "direct", category: "Grant Transfer" }],
   ["indirect row", ledgerBucketCategory(lrow({ grantCategory: "Indirect Funds", expenseCode: "14: Technology" })), { bucket: "indirect", category: "14: Technology" }],
   ["general debit", ledgerBucketCategory(lrow({ expenseCode: "24e: Misc" })), { bucket: "general", category: "24e: Misc" }],
   ["general credit", ledgerBucketCategory(lrow({ amount: 35, revenueCode: "1f: Individual & Corporate Contributions" })), { bucket: "general", category: "1f: Individual & Corporate Contributions" }],
@@ -312,12 +314,12 @@ for (const [name, got, want] of cases) {
 
 const codeCases: [string, string | null][] = [
   ["14: Technology", "it"],
-  ["11g: Contracts/Evaluation/Teacher/Personnel/OWL", "fees-other"],
+  ["11g: Contractors and consultants", "fees-other"],
   ["10: Payroll Taxes", "payroll-taxes"],
   ["24e: Misc", "other"],
   ["9: Healthcare", "benefits"],
-  ["1: School Budget (Grant)", "grants-orgs"],
-  ["Teacher and Administrator Stipends", null],
+  ["1: Community Grants", "grants-orgs"],
+  ["Program stipends", null],
 ];
 for (const [cat, want] of codeCases) {
   const got = naturalLineFromCode(cat);

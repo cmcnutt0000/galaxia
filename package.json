@@ -3,19 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "Galaxia \u2014 an open-source organization hub for small teams and nonprofits.",
+  "description": "Galaxia: an open-source organization hub for small teams and nonprofits.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check": "tsx scripts/check-access.mts && tsx scripts/check-financials.mts && tsx scripts/check-calendar.mts && tsx scripts/check-streams.mts && tsx scripts/check-settings.mts && tsx scripts/check-avatar.mts && tsx scripts/check-backup.mts && tsx scripts/check-gusto.mts"
+    "check": "tsx scripts/check-access.mts && tsx scripts/check-financials.mts && tsx scripts/check-calendar.mts && tsx scripts/check-streams.mts && tsx scripts/check-settings.mts && tsx scripts/check-ai-provider.mts && tsx scripts/check-avatar.mts && tsx scripts/check-backup.mts && tsx scripts/check-gusto.mts"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.74.0",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/modifiers": "^9.0.0",
     "@dnd-kit/sortable": "^10.0.0",

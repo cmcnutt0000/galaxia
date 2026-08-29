@@ -8,7 +8,7 @@
  *
  * the book of record is a single "Ledger" tab (see lib/ledger.ts), read in one
  * request with bucket totals computed from the register itself, plus an optional
- * "BSA_Balances" tab for bank snapshots and optional Projected / Confirm
+ * "Balances" tab for bank snapshots and optional Projected / Confirm
  * Projected tabs. see the sheet template in docs/.
  *
  * nothing here is year-aware by itself: the caller passes both the year and the
@@ -76,7 +76,7 @@ export interface Transaction {
    * this is what decides the natural line now; "" when the row has no code.
    */
   code: string;
-  doeDrawId?: string;
+  transferReference?: string;
   receipt?: boolean;
   /** reviewer sign-off (Ledger N and Q). undefined when the layout has none. */
   reviewedA?: boolean;
@@ -163,8 +163,8 @@ export function parseDate(val: unknown): string {
  * bucket + category for a Ledger-layout row.
  *
  * the Ledger's Grant Category column (E) is the whole story: "Indirect Funds"
- * marks grant-indirect, any other value is a direct grant line (including
- * "DOE Transfer" credits), and blank means general-fund activity. direct
+ * marks grant-indirect, any other value is a direct grant line, and blank
+ * means general-fund activity. Direct
  * categories keep the sheet's own category names ("Payroll", "Project Funds",
  * …) so classifications match.
  * indirect and general rows categorize by the numbered expense/revenue codes -
@@ -213,9 +213,9 @@ export async function fetchBudgetYear(opts: FetchOptions): Promise<YearData | nu
     if (r.amount === 0 || !r.description) continue;
     const { bucket, category } = ledgerBucketCategory(r);
     const isIncome = r.amount > 0;
-    let doeDrawId: string | undefined;
+    let transferReference: string | undefined;
     if (r.transfer && r.transfer !== "N/A") {
-      doeDrawId = `Transfer #${r.transfer}`;
+      transferReference = `Transfer #${r.transfer}`;
     }
     txId++;
     transactions.push({
@@ -228,7 +228,7 @@ export async function fetchBudgetYear(opts: FetchOptions): Promise<YearData | nu
       bucket,
       program: matchProgram(r.bucket, programs),
       code: r.expenseCode,
-      doeDrawId,
+      transferReference,
       receipt: isIncome ? undefined : r.receipt.length > 0,
       reviewedA: r.aDate.length > 0,
       reviewedB: r.bDate.length > 0,
@@ -238,13 +238,16 @@ export async function fetchBudgetYear(opts: FetchOptions): Promise<YearData | nu
   }
 
   // ---------------------------------------------------------------------------
-  // bank balance from BSA_Balances
+  // Bank balance snapshots. Prefer the generic template name and continue to
+  // accept the name used by older installations.
   // columns: Date | Balance | BalanceAvailable | ... | AccountName
   // ---------------------------------------------------------------------------
   let bankTotal = 0;
   const balanceHistory: { date: string; balance: number }[] = [];
   const accountBalances: { account: string; balance: number }[] = [];
-  const balanceSheet = sheetNames.find((n) => /bsa.?balance/i.test(n));
+  const balanceSheet =
+    sheetNames.find((n) => /^(bank[ _-]?)?balances?$/i.test(n.trim())) ??
+    sheetNames.find((n) => /bsa.?balance/i.test(n));
   if (balanceSheet) {
     const rows = await getSheetValues(sheetId, `'${balanceSheet}'!A:G`);
     const entries: { date: string; account: string; balance: number }[] = [];

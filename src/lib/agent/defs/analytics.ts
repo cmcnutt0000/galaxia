@@ -30,7 +30,7 @@ export const analyticsTools: ToolDef[] = defineTools([
     name: "analytics_site_traffic",
     description:
       "Get PostHog traffic for the connected websites over a recent window: total pageviews, unique visitors, visitors active in the last five minutes, a day-by-day pageview trend, and the twenty most-visited URLs. Use it for any question about how many people are reading something, whether a post or newsletter drove traffic, or which pages are doing well. Read-only.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         days: {
@@ -54,7 +54,7 @@ export const analyticsTools: ToolDef[] = defineTools([
     name: "surveys_list",
     description:
       "List the PostHog surveys on the connected sites - id, name, description, questions, type, start and end dates, and whether each is archived. Call this before creating a survey to avoid duplicating one that already exists, and call it whenever you need a survey id for surveys_update. Read-only.",
-    input_schema: { type: "object", properties: {}, required: [] },
+    inputSchema: { type: "object", properties: {}, required: [] },
     view: "analytics",
     risk: "read",
     handler: async () => listSurveys(),
@@ -64,7 +64,7 @@ export const analyticsTools: ToolDef[] = defineTools([
     name: "surveys_create",
     description:
       "Create a PostHog survey for the connected sites. Use it when someone asks to ask site visitors something - feedback on a page, a quick rating, a one-question poll. The survey is created but does not start collecting until someone launches it in PostHog, so this is safe to draft; still, write the questions the way they should appear to the public, since visitors are the audience. Check surveys_list first so you don't create a second copy of one that already exists.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         name: { type: "string", description: "Internal survey name, shown in PostHog" },
@@ -138,7 +138,7 @@ export const analyticsTools: ToolDef[] = defineTools([
     name: "surveys_update",
     description:
       "Change an existing PostHog survey's name, description, schedule, or archived flag. This is also how you take a survey down: set archived to true, which stops it showing to visitors while keeping every response already collected. Get the survey id from surveys_list. Only the fields you pass are changed; the questions themselves are not editable here.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         survey_id: { type: "string", description: "PostHog survey id, from surveys_list" },

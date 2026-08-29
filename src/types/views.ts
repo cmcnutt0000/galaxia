@@ -13,6 +13,7 @@ export type ViewMode =
   | "budget"
   | "financials"
   | "receipts"
+  | "setup"
   | "admin";
 
 /**
@@ -26,7 +27,7 @@ export const MANAGEABLE_VIEWS: { id: ViewMode; label: string; group: string }[] 
   { id: "notes", label: "Notes", group: "Workspace" },
   { id: "whiteboard", label: "Whiteboard", group: "Workspace" },
   { id: "crm", label: "Contacts", group: "Workspace" },
-  { id: "newsletter", label: "Newsletter", group: "Marketing" },
+  { id: "newsletter", label: "Newsletter Queue", group: "Marketing" },
   { id: "analytics", label: "Analytics", group: "Marketing" },
   { id: "wiki", label: "Wiki", group: "Knowledge" },
   { id: "budget", label: "Budget", group: "Finance" },

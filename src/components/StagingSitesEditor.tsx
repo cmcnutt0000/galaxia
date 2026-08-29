@@ -64,31 +64,31 @@ export default function StagingSitesEditor({ value, saving, onSave }: Props) {
       {rows.map((r, i) => (
         <div
           key={i}
-          className="grid grid-cols-1 gap-2 rounded-lg border border-border bg-surface-alt p-2.5 sm:grid-cols-[1fr_1.4fr_1.4fr_1fr_auto]"
+          className="grid min-w-0 grid-cols-1 gap-2 rounded-lg border border-border bg-surface-alt p-2.5 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1fr)_auto]"
         >
           <input
             value={r.label}
             placeholder="Label"
             onChange={(e) => update(i, { label: e.target.value })}
-            className="rounded-lg border border-border bg-surface px-2.5 py-1.5 text-sm text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-hblue-300"
+            className="min-w-0 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-sm text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-hblue-300"
           />
           <input
             value={r.contentDir}
             placeholder="src/content/"
             onChange={(e) => update(i, { contentDir: e.target.value })}
-            className="rounded-lg border border-border bg-surface px-2.5 py-1.5 font-mono text-xs text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-hblue-300"
+            className="min-w-0 rounded-lg border border-border bg-surface px-2.5 py-1.5 font-mono text-xs text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-hblue-300"
           />
           <input
             value={r.pagesDir}
             placeholder="src/pages/"
             onChange={(e) => update(i, { pagesDir: e.target.value })}
-            className="rounded-lg border border-border bg-surface px-2.5 py-1.5 font-mono text-xs text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-hblue-300"
+            className="min-w-0 rounded-lg border border-border bg-surface px-2.5 py-1.5 font-mono text-xs text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-hblue-300"
           />
           <input
             value={r.urlBase}
-            placeholder='"" or /pd'
+            placeholder='"" or /secondary'
             onChange={(e) => update(i, { urlBase: e.target.value })}
-            className="rounded-lg border border-border bg-surface px-2.5 py-1.5 font-mono text-xs text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-hblue-300"
+            className="min-w-0 rounded-lg border border-border bg-surface px-2.5 py-1.5 font-mono text-xs text-foreground placeholder:text-muted focus:outline-none focus:ring-1 focus:ring-hblue-300"
           />
           <button
             onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))}
@@ -100,7 +100,7 @@ export default function StagingSitesEditor({ value, saving, onSave }: Props) {
         </div>
       ))}
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           onClick={() =>
             setRows((rs) => [

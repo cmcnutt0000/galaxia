@@ -13,7 +13,7 @@ Each **tab** is a Galaxia section. Everyone whose email appears on a tab may ope
 | A tab named… | grants… |
 |--------------|---------|
 | `Dashboard`, `Gantt`, `Notes`, `Whiteboard`, `Contacts` | those tabs |
-| `Newsletter`, `Analytics`, `Wiki` | those tabs |
+| `Newsletter Queue`, `Analytics`, `Wiki` | those tabs |
 | `Budget`, `Paperwork`, `Receipts`, `Website`, `Review` | those tabs |
 
 Tab names match a section's **label or id**, case-insensitively. A tab that names no section (e.g. the `Read me first` instructions tab) is ignored.

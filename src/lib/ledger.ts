@@ -2,7 +2,7 @@
  * Ledger tab reader for 2026+ budget spreadsheets.
  *
  * From 2026 the budget sheet's book of record is a single "Ledger" tab that
- * mirrors BSA_Transactions row-for-row, replacing the twelve month tabs as the
+ * replaces older bank-export and month-tab layouts as the
  * place receipts, transfer #s, invoice #s, categories, and reviewer sign-offs
  * live. Prior-year sheets (2025) never grew a Ledger tab, so every consumer
  * first asks `hasLedgerTab()` and falls back to its month-tab path.
@@ -13,7 +13,7 @@
  *
  * Layout (headers on sheet row 3, data from row 4):
  *   A date · B amount (debits negative) · C transaction description
- *   D Program/org bucket - e.g. "General / PD", "TCLC", "Floop", "Polaris"
+ *   D Program/org bucket - e.g. "Operations", "Community", "Research"
  *   E Fund/grant category - e.g. "Project Funds", "Indirect Funds"; blank on
  *     general-fund activity
  *   F Expense code - numbered 990 Part IX line, e.g. "14: Technology"

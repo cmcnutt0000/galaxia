@@ -7,11 +7,9 @@
  * budget sheet, and Galaxia lays out the register the Budget/Paperwork/Receipts
  * tabs read.
  *
- * Scope is deliberately just the register - the `Ledger` tab (its required name;
- * see ledger.ts), with the documented column layout and a handful of example
- * rows. The org-specific `BSA_*` bank-export tabs are left out; a team that wants
- * bank balances or projections adds those per docs/ledger-template.md. Only a
- * MISSING tab is created, so re-running never overwrites a live register.
+ * The template creates the `Ledger` register and a `Balances` tab for bank
+ * snapshots. Only missing tabs are created, so re-running never overwrites a
+ * live register or balance history.
  */
 
 import { LEDGER_TAB } from "./ledger";
@@ -40,6 +38,13 @@ const LEDGER_ROWS: string[][] = [
   ["2026-03-04", "-950", "Fundraising consultant", "", "", "11e: Fees: professional fundraising", "", "yes", "", "", "", "x", "x", "2026-03-06", "x", "x", "2026-03-06", ""],
 ];
 
+const BALANCES_TAB = "Balances";
+const BALANCE_ROWS: string[][] = [
+  ["Date", "Balance", "Available", "", "", "", "Account"],
+  ["2026-01-31", "52000", "52000", "", "", "", "Operating checking"],
+  ["2026-01-31", "25000", "25000", "", "", "", "Reserve savings"],
+];
+
 export interface BudgetTemplateResult {
   createdTabs: string[];
   /** True when the register tab already existed (nothing was written). */
@@ -47,11 +52,16 @@ export interface BudgetTemplateResult {
 }
 
 export async function buildBudgetTemplate(spreadsheetId: string): Promise<BudgetTemplateResult> {
-  const created = await createSheetTabs(spreadsheetId, [LEDGER_TAB]);
+  const created = await createSheetTabs(spreadsheetId, [LEDGER_TAB, BALANCES_TAB]);
   if (!created.length) {
-    // The register already exists - never overwrite a team's book of record.
+    // Both template tabs already exist. Never overwrite the team's records.
     return { createdTabs: [], alreadyComplete: true };
   }
-  await writeSheetRows(spreadsheetId, quoteRange(LEDGER_TAB, "A1"), LEDGER_ROWS, "USER_ENTERED");
+  if (created.includes(LEDGER_TAB)) {
+    await writeSheetRows(spreadsheetId, quoteRange(LEDGER_TAB, "A1"), LEDGER_ROWS, "USER_ENTERED");
+  }
+  if (created.includes(BALANCES_TAB)) {
+    await writeSheetRows(spreadsheetId, quoteRange(BALANCES_TAB, "A1"), BALANCE_ROWS, "USER_ENTERED");
+  }
   return { createdTabs: created, alreadyComplete: false };
 }

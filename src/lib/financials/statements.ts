@@ -18,7 +18,7 @@
  * ─── ties and differences ──────────────────────────────────────────────────
  * two independent records of the same year exist: the transaction register
  * (the Ledger tab on 2026+ books, month tabs on 2025), and the bank balance
- * snapshots on BSA_Balances. they will not
+ * snapshots on the Balances tab. they will not
  * always agree. where a statement depends on both, the difference is printed as
  * its own line rather than absorbed into a total. a visible reconciling
  * difference is a question for the bookkeeper; a hidden one is a restatement.
@@ -642,11 +642,6 @@ export function buildFunctionalExpenses(ctx: BuildContext): StatementDoc {
     }${mgNames.length ? ` Spend on ${andList(mgNames)} is management and general.` : ""}`,
     "Each transaction is classified on its own row rather than through its category, because one Form 990 line can cover several programs that do not all land in the same functional column.",
   ];
-  if (c.hasPrograms) {
-    notes.push(
-      "This understates program services. Professional development delivery is a program service, but the ledger's Program Category folds PD in with general administration under one value, and nothing in the book separates them. Splitting that value is what would let the PD share be claimed."
-    );
-  }
   if (f.totals.fundraising === 0) {
     notes.push(
       "No fundraising expense is reported because no cost carries Form 990 line 11e. Fundraising effort that sits inside contractor or payroll lines is therefore shown as program or management rather than fundraising. A return reporting contribution revenue and no fundraising cost invites a question."
@@ -818,7 +813,7 @@ export function buildTransactionRegister(ctx: BuildContext): StatementDoc {
         t.category,
         bucketLabel(t.bucket),
         t.program ?? "",
-        t.doeDrawId ?? "",
+        t.transferReference ?? "",
         t.type === "expense" ? (t.receipt ? "Yes" : "-") : "",
         reviewMark(t),
         t.sheet && t.row ? `${t.sheet}!${t.row}` : "",

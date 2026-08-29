@@ -42,7 +42,7 @@ export interface TaskFormData {
   assignees: string[];
   output: TaskOutput[];
   cohort: string;
-  /** Retained for data round-trip; there is no editing UI (the cohort board was removed). */
+  /** Retained for data round-trip; there is no editing UI for scheduled activities. */
   effectiveDates: TaskEffectiveDate[];
   links: TaskLink[];
 }
@@ -75,7 +75,14 @@ const STATE_GROUPS: {
   bgColor: string;
 }[] = [
   { value: "backlog", label: "Backlog", stateName: "Backlog", icon: Archive, color: "text-neutral-400", bgColor: "bg-neutral-100" },
-  { value: "unstarted", label: "Todo", stateName: "Todo", icon: Circle, color: "text-amber-600", bgColor: "bg-amber-50" },
+  {
+    value: "unstarted",
+    label: "Todo",
+    stateName: "Todo",
+    icon: Circle,
+    color: "text-amber-800 dark:text-amber-600",
+    bgColor: "bg-amber-100 dark:bg-amber-50",
+  },
   { value: "started", label: "In Progress", stateName: "In Progress", icon: Clock, color: "text-hblue-500", bgColor: "bg-hblue-50" },
   { value: "completed", label: "Done", stateName: "Done", icon: CheckCircle2, color: "text-success", bgColor: "bg-success-light" },
   { value: "cancelled", label: "Cancelled", stateName: "Cancelled", icon: XCircle, color: "text-neutral-400", bgColor: "bg-neutral-100" },

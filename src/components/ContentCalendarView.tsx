@@ -319,7 +319,7 @@ export default function ContentCalendarView({
             <div className="sticky top-0 z-10 bg-surface" style={{ paddingLeft: RAIL_W }}>
               <div className="relative h-6 border-b border-border">
                 {quarters.map((q) => (
-                  <div key={q.id} className="absolute top-0 flex h-full items-center border-l border-border-light pl-1.5 text-[10px] font-semibold uppercase tracking-wide text-muted/70" style={{ left: `${q.left}%`, width: `${q.width}%` }}>
+                  <div key={q.id} className="absolute top-0 flex h-full items-center border-l border-border-light pl-1.5 text-[10px] font-semibold lowercase tracking-wide text-muted/70" style={{ left: `${q.left}%`, width: `${q.width}%` }}>
                     {q.label}
                   </div>
                 ))}

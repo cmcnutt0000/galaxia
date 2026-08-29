@@ -6,7 +6,6 @@ import type { ViewMode } from "@/types/views";
 
 const TOOL_LABELS: Record<string, string> = {
   site_create_content: "Create content",
-  pd_create_content: "Create PD content",
   github_list_open_prs: "List PRs",
   github_get_pr_diff: "PR diff",
   github_merge_pr: "Merge PR",
@@ -45,7 +44,6 @@ const TOOL_NAV: Record<string, ViewMode> = {
   calendar_delete_event: "dashboard",
   site_edit_files: "staging",
   site_create_content: "staging",
-  pd_create_content: "staging",
   github_merge_pr: "review",
 };
 

@@ -79,10 +79,13 @@ export async function getAllSettings(): Promise<Record<string, string>> {
   return Object.fromEntries(cache.entries());
 }
 
-/** One setting value (loads first), or null. */
+/**
+ * One setting value, resolving a saved value before the matching environment
+ * variable. This keeps direct settings-store callers consistent with env.ts.
+ */
 export async function getSetting(key: string): Promise<string | null> {
   await ensureSettings();
-  return cache.get(key) ?? null;
+  return cache.get(key) ?? process.env[key] ?? null;
 }
 
 /**

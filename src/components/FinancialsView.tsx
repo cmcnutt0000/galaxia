@@ -627,7 +627,7 @@ function GlancePanel({ glance, loading, onReview }: {
       <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(190px,1fr))]">
         {glance.headline.map((m) => (
           <div key={m.key} className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4">
-            <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            <div className="text-[10px] font-semibold lowercase tracking-wider text-[var(--muted-foreground)]">
               {m.label}
             </div>
             <div className={`mt-1 font-mono text-xl tabular-nums ${TONE[m.tone]}`}>{fmt(m)}</div>
@@ -910,7 +910,7 @@ function BreakdownPanel({ facts, dimensions, loading }: {
           <div className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--surface)]">
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-[var(--border)] text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">
+                <tr className="border-b border-[var(--border)] text-[10px] lowercase tracking-wider text-[var(--muted-foreground)]">
                   <th className="px-3 py-2.5 text-left font-medium">
                     {dims.find((d) => d.id === rowDim)?.label}
                   </th>
@@ -1205,7 +1205,7 @@ function ClassifyPanel({ year, onSaved }: { year: number; onSaved: () => void })
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-[var(--border)] text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">
+                <tr className="border-b border-[var(--border)] text-[10px] lowercase tracking-wider text-[var(--muted-foreground)]">
                   <th className="px-4 py-3 text-left font-medium">Form 990 line</th>
                   <th className="px-4 py-3 text-right font-medium">Program</th>
                   <th className="px-4 py-3 text-right font-medium">Mgmt &amp; general</th>

@@ -74,7 +74,7 @@ function nextId() {
 /**
  * An agent message exactly as the server handed it back. Opaque on purpose -
  * a paused turn is resumed by posting this array verbatim, so reshaping it
- * here would desync the tool_use / tool_result pairing the API requires.
+ * here would desync the tool call and result pairing the agent loop requires.
  */
 interface WireMessage {
   role: "user" | "assistant";

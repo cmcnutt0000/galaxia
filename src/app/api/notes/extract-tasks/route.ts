@@ -1,5 +1,5 @@
 /**
- * Extract actionable tasks from a note using Claude Haiku.
+ * Extract actionable tasks from a note using the configured fast model.
  *
  * POST /api/notes/extract-tasks
  * Body: { noteId, content, title }
@@ -8,7 +8,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
-import { env } from "@/lib/env";
+import { generateText } from "@/lib/ai";
 import { listProjects, listMembers } from "@/lib/pm-store";
 
 export async function POST(req: NextRequest) {
@@ -24,22 +24,15 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    // Load current projects and members so Claude has accurate context
+    // Load current projects and members so the model has accurate context
     const [projects, members] = await Promise.all([listProjects(), listMembers()]);
     const projectList = projects.map((p) => `${p.identifier} (${p.name})`).join(", ");
     const memberList = members.map((m) => m.name).join(", ");
     const today = new Date().toISOString().split("T")[0];
 
-    const aiRes = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "x-api-key": env.ANTHROPIC_API_KEY,
-        "anthropic-version": "2023-06-01",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "claude-haiku-4-5-20251001",
-        max_tokens: 2000,
+    const raw = await generateText({
+        profile: "fast",
+        maxTokens: 2000,
         messages: [
           {
             role: "user",
@@ -66,18 +59,9 @@ Title: ${title || "Untitled"}
 ${content}`,
           },
         ],
-      }),
     });
 
-    if (!aiRes.ok) {
-      const err = await aiRes.text();
-      return NextResponse.json({ error: `Claude API: ${err.slice(0, 200)}` }, { status: 500 });
-    }
-
-    const aiData = await aiRes.json();
-    const raw = aiData.content?.[0]?.text?.trim() || "[]";
-
-    // Strip markdown fences if Claude wraps the response
+    // Strip markdown fences if the provider wraps the response
     const cleaned = raw.replace(/^```(?:json)?\n?/, "").replace(/\n?```$/, "");
 
     let suggestions: unknown[];

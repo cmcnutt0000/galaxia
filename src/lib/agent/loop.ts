@@ -2,7 +2,7 @@
  * The agent loop, shared by the staging chat and the Create orchestrator.
  *
  * Both routes previously carried their own near-identical copy of this, which
- * is how one of them ended up with the multiple-tool_use fix and the other
+ * is how one of them ended up with the multiple-tool-call fix and the other
  * didn't. One implementation, two callers.
  *
  * The loop is *resumable*, which is what makes human approval possible without
@@ -12,7 +12,13 @@
  * with the decision attached. The loop picks up exactly where it paused.
  */
 
-import { env } from "@/lib/env";
+import {
+  completeAi,
+  type AiContentPart,
+  type AiMessage,
+  type AiStopReason,
+  type AiTool,
+} from "@/lib/ai";
 import { MODEL_USAGE } from "@/lib/model-config";
 import {
   executeTool,
@@ -25,22 +31,9 @@ import {
 /** Ceiling on tool round-trips in a single turn, to bound a runaway loop. */
 export const MAX_ITERATIONS = 25;
 
-export interface ContentBlock {
-  type: string;
-  text?: string;
-  id?: string;
-  name?: string;
-  input?: Record<string, unknown>;
-  tool_use_id?: string;
-  content?: unknown;
-  is_error?: boolean;
-  source?: unknown;
-}
-
-export interface AgentMessage {
-  role: "user" | "assistant";
-  content: string | ContentBlock[];
-}
+export type ContentBlock = AiContentPart;
+export type AgentMessage = AiMessage;
+type ToolCallBlock = Extract<AiContentPart, { type: "tool_call" }>;
 
 /** A destructive call waiting on a human decision. */
 export interface PendingApproval {
@@ -63,12 +56,12 @@ export interface RunAgentTurnOptions {
   messages: AgentMessage[];
   system: string;
   /** Model-facing tool array, from `toolSurfaceFor()`. */
-  tools: unknown[];
+  tools: AiTool[];
   ctx: ToolContext;
   access: AgentAccess;
-  /** tool_use ids the user has confirmed. */
+  /** Tool call ids the user has confirmed. */
   approved?: string[];
-  /** tool_use ids the user has declined. */
+  /** Tool call ids the user has declined. */
   declined?: string[];
   onEvent: (event: AgentEvent) => void;
   model?: string;
@@ -95,68 +88,22 @@ export interface AgentTurnResult {
 }
 
 // ---------------------------------------------------------------------------
-// Model call
-// ---------------------------------------------------------------------------
-
-interface ClaudeResponse {
-  content: ContentBlock[];
-  stop_reason?: string;
-}
-
-async function callClaude(
-  messages: AgentMessage[],
-  tools: unknown[],
-  system: string,
-  model: string,
-  maxTokens: number,
-  signal?: AbortSignal,
-): Promise<ClaudeResponse> {
-  const body: Record<string, unknown> = {
-    model,
-    max_tokens: maxTokens,
-    // Adaptive thinking lets the model decide how much to reason per step;
-    // medium effort keeps token spend sane on a tool-heavy agentic loop.
-    output_config: { effort: "medium" },
-    thinking: { type: "adaptive" },
-    system,
-    messages,
-  };
-  // An empty `tools` array is not the same as no tools - send the key only
-  // when there is something in it (the Suggestions persona has none).
-  if (tools.length > 0) body.tools = tools;
-
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": env.ANTHROPIC_API_KEY,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify(body),
-    signal,
-  });
-
-  if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`Claude API ${res.status}: ${body.slice(0, 500)}`);
-  }
-  return res.json();
-}
-
-// ---------------------------------------------------------------------------
 // History helpers
 // ---------------------------------------------------------------------------
 
-const toolUsesIn = (content: string | ContentBlock[]): ContentBlock[] =>
-  Array.isArray(content) ? content.filter((b) => b.type === "tool_use") : [];
+const isToolCall = (block: AiContentPart): block is ToolCallBlock =>
+  block.type === "tool_call";
+
+const toolUsesIn = (content: string | ContentBlock[]): ToolCallBlock[] =>
+  Array.isArray(content) ? content.filter(isToolCall) : [];
 
 /**
  * When the history ends on an assistant turn whose tool calls were never
  * answered, that's a paused turn coming back for approval. Resume from those
  * calls instead of asking the model to speak again - re-prompting here would
- * desync the tool_use / tool_result pairing the API requires.
+ * desync the tool call and result pairing the adapter requires.
  */
-function trailingUnfulfilled(messages: AgentMessage[]): ContentBlock[] | null {
+function trailingUnfulfilled(messages: AgentMessage[]): ToolCallBlock[] | null {
   const last = messages[messages.length - 1];
   if (!last || last.role !== "assistant") return null;
   const uses = toolUsesIn(last.content);
@@ -195,7 +142,7 @@ export async function runAgentTurn(
     ctx,
     access,
     onEvent,
-    model = MODEL_USAGE.chat_conversation.model,
+    model,
     maxTokens = MODEL_USAGE.chat_conversation.maxTokens,
     maxIterations = MAX_ITERATIONS,
     signal,
@@ -205,13 +152,14 @@ export async function runAgentTurn(
   const declined = new Set(options.declined ?? []);
   let messages = [...options.messages];
 
-  let lastStopReason: string | undefined;
+  let lastStopReason: AiStopReason | undefined;
+  let providerStopReason: string | undefined;
   let sawAnyText = false;
   let hitIterationCap = true;
 
   for (let i = 0; i < maxIterations; i++) {
     let assistantContent: ContentBlock[];
-    let toolUses: ContentBlock[];
+    let toolUses: ToolCallBlock[];
 
     const resuming = trailingUnfulfilled(messages);
     if (resuming) {
@@ -221,15 +169,17 @@ export async function runAgentTurn(
       toolUses = resuming;
       messages = messages.slice(0, -1);
     } else {
-      const response = await callClaude(
+      const response = await completeAi({
         messages,
         tools,
         system,
         model,
+        profile: MODEL_USAGE.chat_conversation.profile,
         maxTokens,
         signal,
-      );
-      lastStopReason = response.stop_reason;
+      });
+      lastStopReason = response.stopReason;
+      providerStopReason = response.providerStopReason;
       assistantContent = response.content;
 
       for (const block of response.content) {
@@ -239,19 +189,12 @@ export async function runAgentTurn(
         }
       }
 
-      // Only client-side `tool_use` blocks are ours to run. Tool search is a
-      // server tool: Anthropic runs it and keeps generating in the same
-      // response, so its `server_tool_use` / `tool_search_tool_result` blocks
-      // ride along in the history untouched.
-      toolUses = response.content.filter((b) => b.type === "tool_use");
+      toolUses = response.content.filter(isToolCall);
 
       if (toolUses.length === 0) {
-        // `pause_turn` means the server hit its own iteration limit mid-turn
-        // and wants the conversation sent back to resume. There's nothing for
-        // us to execute, but the turn is not finished - echo the assistant
-        // content back and go round again. Treating this as "done" would cut
-        // the answer off silently right after a tool search.
-        if (lastStopReason === "pause_turn") {
+        // Some providers can pause a long-running turn. Echo their assistant
+        // content back and continue instead of treating it as complete.
+        if (lastStopReason === "pause") {
           messages = [
             ...messages,
             { role: "assistant", content: assistantContent },
@@ -267,7 +210,7 @@ export async function runAgentTurn(
     //
     // If anything in this turn needs sign-off, pause the whole turn rather
     // than running the safe calls now and the risky ones later. The API wants
-    // one tool_result per tool_use in a single following message, so a
+    // one result per tool call in a single following message, so a
     // partially-executed turn can't be represented in the history at all.
     const needsApproval = toolUses.filter(
       (b) =>
@@ -328,35 +271,32 @@ export async function runAgentTurn(
         error,
       });
 
-      let content: string | ContentBlock[];
+      let output: string | ContentBlock[];
       if (error) {
-        content = `Error: ${error}`;
+        output = `Error: ${error}`;
       } else if (image) {
-        content = [
+        output = [
           {
             type: "image",
-            source: {
-              type: "base64",
-              media_type: image.mediaType,
-              data: image.data,
-            },
+            mediaType: image.mediaType,
+            data: image.data,
           },
           { type: "text", text: `Loaded image ${image.path}` },
         ];
       } else {
-        content = JSON.stringify(result);
+        output = JSON.stringify(result);
       }
 
       toolResults.push({
         type: "tool_result",
-        tool_use_id: block.id ?? "",
-        content,
-        is_error: !!error,
+        toolCallId: block.id ?? "",
+        output,
+        isError: !!error,
       });
     }
 
     // Append the assistant turn and its results together, exactly once per
-    // iteration, so tool_use and tool_result counts stay balanced. Assigning
+    // iteration, so tool call and result counts stay balanced. Assigning
     // inside the execute loop used to drop earlier results when one response
     // held several tool calls, and the model went silent on the malformed
     // history that produced.
@@ -366,10 +306,6 @@ export async function runAgentTurn(
       { role: "user", content: toolResults },
     ];
 
-    if (lastStopReason === "end_turn") {
-      hitIterationCap = false;
-      break;
-    }
   }
 
   // A turn that runs out of iterations has unsent tool results and therefore no
@@ -381,8 +317,8 @@ export async function runAgentTurn(
     });
   }
 
-  if (lastStopReason && lastStopReason !== "end_turn" && lastStopReason !== "tool_use") {
-    if (lastStopReason === "max_tokens") {
+  if (lastStopReason && lastStopReason !== "stop" && lastStopReason !== "tool_calls") {
+    if (lastStopReason === "length") {
       onEvent({
         type: "text",
         content:
@@ -391,12 +327,12 @@ export async function runAgentTurn(
     } else if (!sawAnyText) {
       onEvent({
         type: "text",
-        content: `_I finished my turn without producing a visible response (stop_reason: ${lastStopReason}). Ask me again or rephrase if this looks wrong._`,
+          content: `_I finished my turn without producing a visible response (provider reason: ${providerStopReason || lastStopReason}). Ask me again or rephrase if this looks wrong._`,
       });
     } else {
       onEvent({
         type: "text",
-        content: `\n\n_↳ Turn ended unexpectedly (stop_reason: ${lastStopReason}). Say "continue" if more was expected._`,
+        content: `\n\n_↳ Turn ended unexpectedly (provider reason: ${providerStopReason || lastStopReason}). Say "continue" if more was expected._`,
       });
     }
   }

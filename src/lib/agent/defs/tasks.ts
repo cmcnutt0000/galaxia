@@ -22,7 +22,6 @@ const STATES = ["Backlog", "Todo", "In Progress", "Done", "Cancelled"];
 const OUTPUTS = [
   "wiki",
   "website",
-  "pd-site",
   "social",
   "email",
   "document",
@@ -39,7 +38,7 @@ export const taskTools: ToolDef[] = defineTools([
     name: "pm_list_projects",
     description:
       "List every project, with names, identifiers, and IDs. Call this first when you need a project identifier and aren't certain of it.",
-    input_schema: { type: "object", properties: {}, required: [] },
+    inputSchema: { type: "object", properties: {}, required: [] },
     view: "workspace",
     risk: "read",
     handler: async () => store.listProjects(),
@@ -49,7 +48,7 @@ export const taskTools: ToolDef[] = defineTools([
     name: "pm_list_tasks",
     description:
       "List tasks in one project, or across all projects when no identifier is given. For filtering by name, state, or output type, use pm_search_tasks instead.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         project_identifier: {
@@ -71,7 +70,7 @@ export const taskTools: ToolDef[] = defineTools([
     name: "pm_search_tasks",
     description:
       "Find tasks across projects by name fragment, output destination, or state. Use this when looking for a task whose ID you don't know.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         query: {
@@ -112,7 +111,7 @@ export const taskTools: ToolDef[] = defineTools([
     name: "pm_create_task",
     description:
       "Create a task in a project. Always set `output` - it's what lets other tools know where this task's deliverable lives.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         project_identifier: {
@@ -177,7 +176,7 @@ export const taskTools: ToolDef[] = defineTools([
     name: "pm_update_task",
     description:
       "Update a task by ID. Only the fields you pass are changed. Marking a task done here is what drives the public impact feed, so use the real state rather than editing the title.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         task_id: { type: "string", description: "ID of the task to update" },
@@ -245,7 +244,7 @@ export const taskTools: ToolDef[] = defineTools([
     name: "pm_delete_task",
     description:
       "Permanently delete a task by ID. Tasks have no trash - this cannot be undone. To take a task off the board without losing it, set its state to Cancelled instead.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         task_id: { type: "string", description: "ID of the task to delete" },

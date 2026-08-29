@@ -36,7 +36,7 @@ interface Transaction {
   amount: number;
   type: "income" | "expense";
   bucket: Bucket;
-  doeDrawId?: string; // links TCLC expenses to a DOE draw
+  transferReference?: string;
 }
 
 interface BucketSummary {
@@ -56,7 +56,7 @@ interface ConfirmedProjection {
   debit: number;
 }
 
-// Total bank balance at a point in time, from the BSA_Balances history.
+// Total bank balance at a point in time, from the Balances history.
 interface BalanceHistoryPoint {
   date: string;
   balance: number;
@@ -109,7 +109,7 @@ const BUCKET_COLORS: Record<Bucket, { bg: string; fill: string; text: string; ri
   },
 };
 
-const CATEGORIES = ["All", "Payroll", "Events", "Supplies", "Program Materials", "Software", "DOE Grant", "Grants", "Donations", "Travel"];
+const CATEGORIES = ["All", "Payroll", "Events", "Supplies", "Program Materials", "Software", "Restricted Grant", "Grants", "Donations", "Travel"];
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -146,7 +146,7 @@ function projectGeneralFund(
     if (/^\d{4}-\d{2}$/.test(mo)) months.add(mo);
   }
   const moCount = Math.max(months.size, 1);
-  // Burn = general-fund expenses ONLY (never TCLC direct/indirect).
+  // Burn includes general-fund expenses only, never direct or indirect funds.
   const totalBurn = general.filter((t) => t.type === "expense").reduce((s, t) => s + Math.abs(t.amount), 0);
   const avgBurn = totalBurn / moCount;
 
@@ -572,7 +572,7 @@ function GeneralFundProjection({ transactions, generalBucket, confirmedProjectio
 }
 
 // ---------------------------------------------------------------------------
-// Balance history - total bank balance over time (from BSA_Balances)
+// Balance history - total bank balance over time (from Balances)
 // ---------------------------------------------------------------------------
 
 function BalanceHistoryChart({ history }: { history: BalanceHistoryPoint[] }) {
@@ -720,7 +720,7 @@ function FundingExplorer() {
     }
   }, []);
 
-  // Sync: fetch from sheet, then enrich with Haiku
+  // Sync: fetch from the sheet, then enrich with the configured fast model.
   const syncAndAnalyze = useCallback(async () => {
     setSyncing(true);
     setError(null);
@@ -1151,7 +1151,7 @@ function BudgetReport({
       <div className="rounded-xl border border-border bg-surface p-6">
         <div className="flex flex-col items-center gap-3 py-10 text-center">
           <Loader2 className="h-6 w-6 animate-spin text-violet-500" />
-          <p className="text-xs text-muted">Analyzing transactions with Haiku...</p>
+          <p className="text-xs text-muted">Analyzing transactions...</p>
         </div>
       </div>
     );
@@ -1701,7 +1701,7 @@ export default function BudgetView({ isAdmin = false }: { isAdmin?: boolean }) {
                       <th className="px-4 py-2.5 text-left">Description</th>
                       <th className="px-4 py-2.5 text-left">Category</th>
                       <th className="px-4 py-2.5 text-left">Bucket</th>
-                      <th className="px-4 py-2.5 text-left">DOE Draw</th>
+                      <th className="px-4 py-2.5 text-left">Transfer</th>
                       <th className="px-4 py-2.5 text-right">Amount</th>
                     </tr>
                   </thead>
@@ -1720,7 +1720,7 @@ export default function BudgetView({ isAdmin = false }: { isAdmin?: boolean }) {
                           <td className="px-4 py-2.5">
                             <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${c.badge}`}>{BUCKET_LABELS[t.bucket]}</span>
                           </td>
-                          <td className="px-4 py-2.5 font-mono text-xs text-muted">{t.doeDrawId || "-"}</td>
+                          <td className="px-4 py-2.5 font-mono text-xs text-muted">{t.transferReference || "-"}</td>
                           <td className={`px-4 py-2.5 text-right font-mono font-medium ${
                             t.type === "income" ? "text-emerald-600 dark:text-emerald-400" : "text-red-500 dark:text-red-400"
                           }`}>

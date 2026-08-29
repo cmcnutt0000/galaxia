@@ -21,7 +21,7 @@ export const newsletterTools: ToolDef[] = defineTools([
     name: "newsletter_list",
     description:
       "List every newsletter with its subject, status (draft, review, sent), and section count. Call this first when you need a newsletter ID, or to find which draft is currently in progress.",
-    input_schema: { type: "object", properties: {}, required: [] },
+    inputSchema: { type: "object", properties: {}, required: [] },
     view: "newsletter",
     risk: "read",
     handler: async () => {
@@ -44,7 +44,7 @@ export const newsletterTools: ToolDef[] = defineTools([
     name: "newsletter_get",
     description:
       "Read one newsletter in full, including every section with its ID and body text. Use this before editing a section - newsletter_update_section needs the section ID, and this is the only place to get it.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         newsletter_id: { type: "string", description: "Newsletter ID" },
@@ -64,7 +64,7 @@ export const newsletterTools: ToolDef[] = defineTools([
     name: "newsletter_create",
     description:
       "Start a new newsletter draft with a subject line and preheader. It begins empty and in draft status; build it up with newsletter_add_section. Check newsletter_list first - an existing draft is usually what should be added to instead.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         subject: { type: "string", description: "Email subject line" },
@@ -90,7 +90,7 @@ export const newsletterTools: ToolDef[] = defineTools([
     name: "newsletter_add_section",
     description:
       "Append a section to a newsletter draft. Sections are the building blocks of the email: `header` for a banner, `story` for a titled block of prose, `link` for a call-to-action button, `image`, and `divider` for a rule between blocks. The new section lands at the bottom.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         newsletter_id: {
@@ -144,7 +144,7 @@ export const newsletterTools: ToolDef[] = defineTools([
     name: "newsletter_update_section",
     description:
       "Edit one section of a newsletter draft in place - rewrite its copy, fix a link, swap an image. Only the fields you pass change. Get both IDs from newsletter_get; the section ID is not the newsletter ID.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         newsletter_id: {
@@ -201,7 +201,7 @@ export const newsletterTools: ToolDef[] = defineTools([
     name: "newsletter_add_idea",
     description:
       "Add an item to the newsletter idea queue - the running list of things worth covering in the next send. Reach for this whenever something newsletter-worthy comes up (a published article, a milestone, an event) and no draft is open yet. Cheaper than starting a newsletter: a human decides later what makes the cut.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         text: {
@@ -237,7 +237,7 @@ export const newsletterTools: ToolDef[] = defineTools([
     name: "newsletter_list_ideas",
     description:
       "List the queued newsletter ideas, newest first. Use this when drafting a newsletter to see what has piled up since the last send, or to check whether an item is already queued before adding a duplicate.",
-    input_schema: { type: "object", properties: {}, required: [] },
+    inputSchema: { type: "object", properties: {}, required: [] },
     view: "newsletter",
     risk: "read",
     handler: async () => store.listNewsletterIdeas(),

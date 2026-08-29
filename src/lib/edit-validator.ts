@@ -2,7 +2,7 @@
  * Edit validator - checks Astro file edits for common mistakes before they
  * break the preview server.
  *
- * The #1 failure mode: Claude adds a component to the template but forgets
+ * The most common failure mode: a model adds a component but forgets
  * the import in the frontmatter. This catches that and either warns or
  * auto-reverts.
  */

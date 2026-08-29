@@ -501,7 +501,7 @@ export default function WorkspaceView({ user }: WorkspaceViewProps) {
 
           {/* Projects */}
           <div className="mt-3 flex items-center justify-between px-2 pb-1">
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-muted/60">
+            <span className="text-[10px] font-semibold lowercase tracking-wide text-muted/60">
               Projects
             </span>
             <button

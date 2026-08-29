@@ -20,9 +20,34 @@ export async function GET() {
 
   try {
     const saved = await getAllSettings();
+    const supportedProvider = (value?: string) =>
+      value === "anthropic" || value === "openai" ? value : undefined;
+    const aiProvider =
+      supportedProvider(saved.AI_PROVIDER) ||
+      supportedProvider(process.env.AI_PROVIDER) ||
+      (process.env.OPENAI_API_KEY ? "openai" : "anthropic");
     const items = SETTING_DEFS.map((def) => {
-      const dbValue = saved[def.key];
-      const envValue = process.env[def.key];
+      const dbValue =
+        def.key === "AI_PROVIDER"
+          ? supportedProvider(saved.AI_PROVIDER)
+          : saved[def.key] ||
+            (def.key === "AI_API_KEY" && aiProvider === "anthropic"
+              ? saved.ANTHROPIC_API_KEY
+              : undefined);
+      const envValue =
+        def.key === "AI_API_KEY"
+          ? process.env.AI_API_KEY ||
+            (aiProvider === "openai"
+              ? process.env.OPENAI_API_KEY
+              : process.env.ANTHROPIC_API_KEY)
+          : def.key === "AI_PROVIDER"
+            ? supportedProvider(process.env.AI_PROVIDER) ||
+              (process.env.OPENAI_API_KEY
+                ? "openai"
+                : process.env.ANTHROPIC_API_KEY
+                  ? "anthropic"
+                  : undefined)
+            : process.env[def.key];
       const isSet = (dbValue ?? envValue ?? "") !== "";
       return {
         key: def.key,

@@ -1,36 +1,26 @@
 /**
  * POST /api/admin/settings/test - admin-only. Runs a lightweight authenticated
  * call against one integration using the currently-saved settings and reports
- * whether it works. Body: { test: "anthropic" | "deepgram" | "posthog" |
+ * whether it works. Body: { test: "ai" | "deepgram" | "posthog" |
  * "google" | "github" | "preview" }.
  */
 
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/require-view";
 import { env } from "@/lib/env";
-import { MODELS } from "@/lib/model-config";
+import { generateText, hasAiConfig } from "@/lib/ai";
 import { getSheetNames } from "@/lib/google-sheets";
 
 type Result = { ok: boolean; message: string };
 
-async function testAnthropic(): Promise<Result> {
-  if (!env.ANTHROPIC_API_KEY) return { ok: false, message: "No API key set." };
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": env.ANTHROPIC_API_KEY,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model: MODELS.fast,
-      max_tokens: 1,
-      messages: [{ role: "user", content: "hi" }],
-    }),
+async function testAi(): Promise<Result> {
+  if (!hasAiConfig()) return { ok: false, message: "Choose Anthropic or ChatGPT and add its API key." };
+  await generateText({
+    profile: "fast",
+    maxTokens: 8,
+    messages: [{ role: "user", content: "Reply with OK." }],
   });
-  if (res.ok) return { ok: true, message: "Anthropic key works." };
-  if (res.status === 401) return { ok: false, message: "Invalid API key (401)." };
-  return { ok: false, message: `Anthropic returned ${res.status}.` };
+  return { ok: true, message: "AI connection works." };
 }
 
 async function testDeepgram(): Promise<Result> {
@@ -103,7 +93,7 @@ async function testPreview(): Promise<Result> {
 }
 
 const TESTS: Record<string, () => Promise<Result>> = {
-  anthropic: testAnthropic,
+  ai: testAi,
   deepgram: testDeepgram,
   posthog: testPosthog,
   google: testGoogle,

@@ -48,7 +48,7 @@ export default function NewsletterWidget({
   return (
     <div className="flex h-full flex-col p-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-semibold text-foreground">Newsletter</h3>
+        <h3 className="text-xs font-semibold text-foreground">Newsletter Queue</h3>
         <span className="text-[10px] text-muted">
           {archives.length} sent
         </span>

@@ -45,8 +45,8 @@ export const financeTools: ToolDef[] = defineTools([
   {
     name: "budget_list_expenses",
     description:
-      "List every expense (debit) line from a year's budget spreadsheet - month tab, sheet row, date, amount, description, and whether a receipt is already attached. Read-only. Use it to answer questions about what was spent, to find the sheet/row of a transaction before acting on it, or to see which expenses are still missing receipts. This returns transaction lines only: bucket allocations (Direct/Indirect/General), DOE draw reconciliation, and bank balance history are computed inside the Budget tab's own route and are not reachable from here, so send the user to the Budget tab for those.",
-    input_schema: {
+      "List every expense (debit) line from a year's budget spreadsheet - month tab, sheet row, date, amount, description, and whether a receipt is already attached. Read-only. Use it to answer questions about what was spent, to find the sheet/row of a transaction before acting on it, or to see which expenses are still missing receipts. This returns transaction lines only: bucket allocations (Direct/Indirect/General), transfer reconciliation, and bank balance history are computed inside the Budget tab's own route and are not reachable from here, so send the user to the Budget tab for those.",
+    inputSchema: {
       type: "object",
       properties: {
         year: {
@@ -67,7 +67,7 @@ export const financeTools: ToolDef[] = defineTools([
     },
     view: "budget",
     risk: "read",
-    // Narrow on purpose. The bucket/DOE/balance parsing lives inline in
+    // Narrow on purpose. The bucket, transfer, and balance parsing lives in
     // app/api/budget/route.ts and is not exported; exporting it would mean
     // refactoring the route that the Budget tab depends on, so this tool wraps
     // the one budget reader that already is a library function.
@@ -88,7 +88,7 @@ export const financeTools: ToolDef[] = defineTools([
     name: "receipts_approve",
     description:
       "Permanently attach a receipt the user uploaded to this conversation to one expense line in the budget spreadsheet. This uploads the file to permanent storage and writes a live hyperlink into the budget sheet's receipt column - it is the moment a receipt becomes part of the books, and there is no undo from here. Only use it when the user has explicitly confirmed which budget row the receipt belongs to; if you are inferring the row from an amount match, show your reasoning and ask first. Find the sheet and row with budget_list_expenses. If the row already has a receipt, this refuses rather than overwriting.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         image_id: {
@@ -176,7 +176,7 @@ export const financeTools: ToolDef[] = defineTools([
     name: "receipts_ic_review",
     description:
       "Record one reviewer's internal-controls sign-off (approve or reject) on a receipted expense line in the budget sheet. There are two positional reviewer slots - reviewer A and reviewer B, as configured - each owning its own columns; this stamps that slot's checkboxes and today's date into them. It is an audit signature standing in for a human, so the reviewer slot must be stated outright by the user in this conversation. Never infer the reviewer from who is logged in, who mentioned the expense, or who usually reviews; if you were not told whether this is reviewer A or reviewer B, ask. Rejections require a reason, which is appended to the row's Notes column.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         year: { type: "string", description: "Budget year, four digits (e.g. \"2026\")" },

@@ -45,14 +45,14 @@ import PresenceDots from "./PresenceDots";
 import { ResizablePanelGroup, ResizablePanel as ResPane, ResizableHandle } from "@/components/ui/resizable";
 import { DateInput } from "@/components/ui/date-input";
 
-const NOTE_CATEGORIES = ["check-in", "meeting", "networking", "professional development", "other"];
+const NOTE_CATEGORIES = ["check-in", "meeting", "networking", "training", "other"];
 
 // Distinct solid chip colors per category, with light/dark text for contrast.
 const TAG_STYLES: Record<string, string> = {
   "check-in": "bg-hblue-600 text-white",
   "meeting": "bg-violet-600 text-white",
   "networking": "bg-emerald-600 text-white",
-  "professional development": "bg-amber-400 text-amber-950",
+  training: "bg-amber-400 text-amber-950",
   "other": "bg-slate-500 text-white",
 };
 function tagStyle(tag: string): string {

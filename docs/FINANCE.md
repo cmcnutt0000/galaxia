@@ -54,7 +54,7 @@ you, but the meaning of each column is fixed:
 | L–N / O–Q | Two reviewer sign-off blocks |
 | R | Notes |
 
-A companion `BSA_Balances` tab holds bank-balance snapshots. The reader is
+A companion `Balances` tab holds bank-balance snapshots. The reader is
 Ledger-only; see [`ledger-template.md`](ledger-template.md) for the full layout.
 
 ## What still needs code changes to adapt

@@ -39,7 +39,7 @@ export const siteTools: ToolDef[] = defineTools([
     name: "site_read_file",
     description:
       "Read a text file from the site repository. Read a file before you edit it - search_replace needs the exact current text, character for character. Does not work on images; use site_read_image for those.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         path: {
@@ -63,7 +63,7 @@ export const siteTools: ToolDef[] = defineTools([
     name: "site_list_content",
     description:
       "List the files in a directory of the site repository. Use this to browse content collections and find the real filename when a read fails or you're guessing at a path.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         path: {
@@ -93,7 +93,7 @@ export const siteTools: ToolDef[] = defineTools([
     name: "site_read_image",
     description:
       "Load an image already committed in the site repository so you can SEE it - to describe it, write alt text, or confirm an image swap looks right. Returns the picture rendered into your view, not a base64 blob. Use for files under public/images/ and similar. Images the user just attached to the conversation are already visible; this is only for files in the repo.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         path: {
@@ -127,7 +127,7 @@ export const siteTools: ToolDef[] = defineTools([
     name: "site_save_image",
     description:
       "Save an image the user attached to this conversation into the site repository at a path you choose. Reach for this when someone uploads a file via the paperclip and asks to put it on the site - a headshot, a page graphic. The available images and their ids are listed in the 'Uploaded Images' section of your context. The write is staged like any other edit (approve to deploy, reject to revert). Pick a descriptive kebab-case filename and the correct directory (e.g. public/images/team/).",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         image_id: {
@@ -186,7 +186,7 @@ export const siteTools: ToolDef[] = defineTools([
     name: "site_edit_files",
     description:
       "Create, modify, or delete files on the site, or make targeted search-and-replace edits. This is the tool for any site change. Writes go straight to disk so the preview hot-reloads, and everything is tracked in a staging session the user can approve (deploy) or reject (revert). Batch related changes into one call with several operations. IMPORTANT: for editing an existing file, ALWAYS prefer action='search_replace' over action='modify'. The 'modify' action replaces the ENTIRE file, which risks silently dropping content you never read; 'search_replace' only touches the text you target.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         operations: {
@@ -241,7 +241,7 @@ export const siteTools: ToolDef[] = defineTools([
     view: "staging",
     risk: "write",
     handler: async (input) => {
-      // Defensive: Claude sometimes passes a single object instead of an array.
+      // Defensive: some models pass a single object instead of an array.
       let rawOps = input.operations;
       if (rawOps && !Array.isArray(rawOps)) {
         rawOps = [rawOps];
@@ -352,7 +352,7 @@ export const siteTools: ToolDef[] = defineTools([
     name: "site_create_content",
     description:
       "DEPRECATED - do not use. Use site_edit_files with action='create' instead, which handles any path in the repo and reports what it staged. This one only writes under the first configured staging site's contentDir (default src/content/) and exists solely for older conversations that still reference it.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         path: {
@@ -386,41 +386,4 @@ export const siteTools: ToolDef[] = defineTools([
     },
   },
 
-  {
-    name: "pd_create_content",
-    description:
-      "DEPRECATED - do not use. Use site_edit_files with action='create' and a full repo-relative path instead. Kept only so older conversations referencing it still resolve; it writes under the first configured staging site's contentDir.",
-    input_schema: {
-      type: "object",
-      properties: {
-        path: {
-          type: "string",
-          description:
-            "Path relative to the first configured site's contentDir, e.g. 'guides/new-guide.md'",
-        },
-        content: {
-          type: "string",
-          description: "Full Markdown file content including YAML frontmatter",
-        },
-        commit_message: {
-          type: "string",
-          description: "Git commit message",
-        },
-      },
-      required: ["path", "content", "commit_message"],
-    },
-    view: "staging",
-    risk: "write",
-    handler: async (input) => {
-      const fullPath = `${await firstContentDir()}${String(input.path ?? "")}`;
-      const result = await previewServer.writeFiles([
-        { action: "create", path: fullPath, content: String(input.content ?? "") },
-      ]);
-      return {
-        filesChanged: result.filesChanged,
-        totalStagedChanges: result.totalChanges,
-        message: `File created at ${fullPath}. Preview will refresh automatically.`,
-      };
-    },
-  },
 ]);

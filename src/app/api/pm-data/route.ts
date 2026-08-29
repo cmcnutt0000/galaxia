@@ -115,9 +115,9 @@ export async function GET(req: Request) {
         return NextResponse.json(events);
       }
 
-      // --- TCLC activities ---
-      case "list_tclc_activities": {
-        const activities = await store.listTclcActivities();
+      // --- Calendar activities ---
+      case "list_calendar_activities": {
+        const activities = await store.listCalendarActivities();
         return NextResponse.json(activities);
       }
 
@@ -381,24 +381,24 @@ export async function POST(req: Request) {
         return NextResponse.json({ deleted: result });
       }
 
-      // --- TCLC activities ---
-      case "create_tclc_activity": {
-        const activity = await store.createTclcActivity({
-          ...(data as Parameters<typeof store.createTclcActivity>[0]),
+      // --- Calendar activities ---
+      case "create_calendar_activity": {
+        const activity = await store.createCalendarActivity({
+          ...(data as Parameters<typeof store.createCalendarActivity>[0]),
           createdBy: authResult.email,
         });
         return NextResponse.json(activity, { status: 201 });
       }
-      case "update_tclc_activity": {
+      case "update_calendar_activity": {
         const { id, ...updateData } = data as { id: string } & Record<string, unknown>;
-        const activity = await store.updateTclcActivity(
+        const activity = await store.updateCalendarActivity(
           id,
-          updateData as Parameters<typeof store.updateTclcActivity>[1]
+          updateData as Parameters<typeof store.updateCalendarActivity>[1]
         );
         return NextResponse.json(activity);
       }
-      case "delete_tclc_activity": {
-        const result = await store.deleteTclcActivity(data.id as string);
+      case "delete_calendar_activity": {
+        const result = await store.deleteCalendarActivity(data.id as string);
         return NextResponse.json({ deleted: result });
       }
 

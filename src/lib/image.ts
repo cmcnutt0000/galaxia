@@ -1,10 +1,10 @@
 /**
  * Image helper for vision input.
  *
- * Phone photos and high-res screenshots routinely exceed Claude's vision input
- * limits (file size / dimensions), which made the receipt scanner skip them.
- * `fitImageForVision` downscales an oversized image to Anthropic's recommended
- * long-edge cap and re-encodes it as JPEG so it always fits.
+ * Phone photos and high-res screenshots routinely exceed common vision input
+ * limits, which made the receipt scanner skip them. `fitImageForVision`
+ * downscales an oversized image to a conservative long-edge cap and re-encodes
+ * it as JPEG so it fits across supported providers.
  *
  * This is only ever applied to the bytes SENT to the model - the original file
  * is what gets stored on approval, so receipts keep their full resolution. The
@@ -17,8 +17,8 @@
 
 import sharp from "sharp";
 
-// Anthropic downsizes anything past ~1568px on the long edge anyway, so there's
-// no benefit to sending larger - this both fits the limit and cuts tokens/cost.
+// Major vision providers generally resize large inputs. Sending a conservative
+// size fits more endpoints and cuts token usage.
 const MAX_EDGE = 1568;
 // Re-encode even non-oversized images once they're this big, to stay well under
 // the per-image payload limit (e.g. a 1200px-wide but 5MB PNG screenshot).

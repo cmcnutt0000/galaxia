@@ -39,7 +39,7 @@ export const calendarTools: ToolDef[] = defineTools([
     name: "calendar_list_events",
     description:
       "List the user's upcoming Google Calendar events over the next N days (default 14). Use this for questions about what's coming up or whether a day is free. To find a specific event by name, use calendar_search_events instead.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         days: {
@@ -59,7 +59,7 @@ export const calendarTools: ToolDef[] = defineTools([
     name: "calendar_search_events",
     description:
       "Search the user's Google Calendar by text. Use this when you need an event's ID before updating or deleting it, or to check whether a meeting is already on the calendar before creating a duplicate.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Search text" },
@@ -84,7 +84,7 @@ export const calendarTools: ToolDef[] = defineTools([
     name: "calendar_create_event",
     description:
       "Create an event on the user's Google Calendar. Times must be full ISO 8601 with an offset, so resolve anything relative (\"next Tuesday at 2\") to a concrete timestamp first. Listing any attendees emails them an invite, so only add people the user named.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         summary: { type: "string", description: "Event title" },
@@ -129,7 +129,7 @@ export const calendarTools: ToolDef[] = defineTools([
     name: "calendar_update_event",
     description:
       "Change an existing calendar event - retitle it, move it, or edit its details. Only the fields you pass are touched. Needs the event's ID, which comes from calendar_search_events or calendar_list_events; use this rather than deleting and recreating, so attendees keep their existing invite.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         eventId: { type: "string", description: "Calendar event ID" },
@@ -161,7 +161,7 @@ export const calendarTools: ToolDef[] = defineTools([
     name: "calendar_delete_event",
     description:
       "Delete a calendar event by ID. The event is gone for everyone on it and attendees are notified of the cancellation; there is no undo. To move or rename a meeting, use calendar_update_event instead.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         eventId: { type: "string", description: "Calendar event ID to delete" },

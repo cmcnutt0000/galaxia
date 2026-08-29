@@ -4,7 +4,7 @@
  * POST /api/budget/audit
  * Body: { transactions }
  *
- * Sends indirect + general expenses to Claude to identify:
+ * Sends indirect and general expenses to the configured AI provider to identify:
  * - Unusual or unexpected purchases
  * - Potential duplicate or redundant subscriptions
  * - Services that may no longer be needed
@@ -13,8 +13,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { requireView } from "@/lib/require-view";
-import { env } from "@/lib/env";
-import { MODELS } from "@/lib/model-config";
+import { generateText } from "@/lib/ai";
 import { getOrgProfile } from "@/lib/financials/classify";
 
 export interface AuditItem {
@@ -116,31 +115,11 @@ Respond in this exact JSON (no markdown fences):
 If nothing looks unusual, return an empty items array. Be conservative - only flag things that genuinely deserve attention.`;
 
   try {
-    const aiRes = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "x-api-key": env.ANTHROPIC_API_KEY,
-        "anthropic-version": "2023-06-01",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: MODELS.fast,
-        max_tokens: 2048,
-        messages: [{ role: "user", content: prompt }],
-      }),
+    const text = await generateText({
+      profile: "fast",
+      maxTokens: 2048,
+      messages: [{ role: "user", content: prompt }],
     });
-
-    if (!aiRes.ok) {
-      const err = await aiRes.text();
-      return NextResponse.json(
-        { error: `Claude API: ${err.slice(0, 200)}` },
-        { status: 500 }
-      );
-    }
-
-    const aiData = await aiRes.json();
-    const text =
-      aiData.content?.[0]?.type === "text" ? aiData.content[0].text : "";
 
     let cleaned = text
       .replace(/^```(?:json)?\s*/i, "")

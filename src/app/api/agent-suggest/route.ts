@@ -1,16 +1,16 @@
 /**
- * Agent Suggest API - fast Haiku-powered suggestions from Galaxia events.
+ * Fast AI-powered suggestions from Galaxia events.
  *
  * POST /api/agent-suggest
  * Body: { event: HUDEvent }
  *
  * Returns suggested follow-up actions based on what just happened.
- * Uses Haiku for speed (~300ms) and cost (~$0.001).
+ * Uses the configured fast model.
  */
 
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
-import { env } from "@/lib/env";
+import { generateText, hasAiConfig } from "@/lib/ai";
 import { MODEL_USAGE } from "@/lib/model-config";
 import * as store from "@/lib/pm-store";
 import type { HUDEvent } from "@/lib/event-bus";
@@ -26,8 +26,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Missing event" }, { status: 400 });
   }
 
-  const apiKey = env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
+  if (!hasAiConfig()) {
     return NextResponse.json({ suggestions: [] });
   }
 
@@ -57,16 +56,9 @@ export async function POST(req: NextRequest) {
         break;
     }
 
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": apiKey,
-        "anthropic-version": "2023-06-01",
-      },
-      body: JSON.stringify({
-        model: MODEL_USAGE.suggest_actions.model,
-        max_tokens: MODEL_USAGE.suggest_actions.maxTokens,
+    const text = await generateText({
+        profile: MODEL_USAGE.suggest_actions.profile,
+        maxTokens: MODEL_USAGE.suggest_actions.maxTokens,
         messages: [
           {
             role: "user",
@@ -81,17 +73,7 @@ If no follow-ups are relevant, return [].
 Example: [{"system":"wiki","action":"create_page","label":"Document in wiki","reason":"Capture what changed for the team"}]`,
           },
         ],
-      }),
     });
-
-    if (!res.ok) {
-      return NextResponse.json({ suggestions: [] });
-    }
-
-    const data = (await res.json()) as {
-      content: Array<{ type: string; text?: string }>;
-    };
-    const text = data.content?.[0]?.text?.trim() || "[]";
     const jsonMatch = text.match(/\[[\s\S]*?\]/);
     let suggestions: Array<Record<string, unknown>> = [];
     try { if (jsonMatch) suggestions = JSON.parse(jsonMatch[0]); } catch { /* malformed AI response */ }

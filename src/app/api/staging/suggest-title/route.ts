@@ -1,5 +1,5 @@
 /**
- * Suggest a pull-request title for the current staged changes using Claude Haiku.
+ * Suggest a pull-request title using the configured fast model.
  *
  * POST /api/staging/suggest-title
  * Body: { files?: { path: string; action: string }[] }
@@ -9,7 +9,7 @@
 
 import { NextResponse } from "next/server";
 import { requireView } from "@/lib/require-view";
-import { env } from "@/lib/env";
+import { generateText, hasAiConfig } from "@/lib/ai";
 import { MODEL_USAGE } from "@/lib/model-config";
 import * as previewServer from "@/lib/tools/preview-server";
 
@@ -22,9 +22,9 @@ export async function POST(req: Request) {
   const gate = await requireView("staging");
   if (gate instanceof NextResponse) return gate;
 
-  if (!env.ANTHROPIC_API_KEY) {
+  if (!hasAiConfig()) {
     return NextResponse.json(
-      { error: "ANTHROPIC_API_KEY is not set" },
+      { error: "AI provider is not configured" },
       { status: 500 }
     );
   }
@@ -54,22 +54,15 @@ export async function POST(req: Request) {
     .map((f) => `- ${f.action}: ${f.path}`)
     .join("\n");
 
-  const { model, maxTokens } = MODEL_USAGE.suggest_pr_title;
+  const { profile, maxTokens } = MODEL_USAGE.suggest_pr_title;
 
   try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": env.ANTHROPIC_API_KEY,
-        "anthropic-version": "2023-06-01",
-      },
-      body: JSON.stringify({
-        model,
-        max_tokens: maxTokens,
+    const raw = await generateText({
+        profile,
+        maxTokens,
         system:
           "You write concise, conventional git pull-request titles for an " +
-          "educational nonprofit's website repo. Given a list of changed " +
+          "organization's website repository. Given a list of changed " +
           "files and their actions (create/modify/delete), reply with ONE " +
           "title and nothing else. Rules: imperative mood (e.g. \"Add\", " +
           "\"Update\", \"Fix\"), under 70 characters, no trailing period, no " +
@@ -81,20 +74,7 @@ export async function POST(req: Request) {
             content: `Changed files:\n${fileLines}\n\nPR title:`,
           },
         ],
-      }),
     });
-
-    if (!res.ok) {
-      const errText = await res.text();
-      return NextResponse.json(
-        { error: `Anthropic ${res.status}: ${errText}` },
-        { status: 502 }
-      );
-    }
-
-    const data = await res.json();
-    const raw: string =
-      data.content?.find((b: { type: string }) => b.type === "text")?.text ?? "";
 
     // Sanitize: single line, strip wrapping quotes, drop trailing period.
     const title = raw

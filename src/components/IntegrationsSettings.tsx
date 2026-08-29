@@ -103,7 +103,13 @@ interface SettingStatus {
   value?: string;
 }
 
-export default function IntegrationsSettings() {
+export default function IntegrationsSettings({
+  groups = SETTING_GROUPS,
+  showIntro = true,
+}: {
+  groups?: SettingGroup[];
+  showIntro?: boolean;
+} = {}) {
   const [status, setStatus] = useState<Record<string, SettingStatus>>({});
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
@@ -204,7 +210,7 @@ export default function IntegrationsSettings() {
 
   return (
     <div>
-      <div className="mb-3">
+      {showIntro && <div className="mb-3">
         <h2 className="flex items-center gap-2 text-lg font-bold text-foreground">
           <Plug className="h-5 w-5 text-hblue-500" />
           Appearance &amp; integrations
@@ -229,7 +235,7 @@ export default function IntegrationsSettings() {
             <ul className="list-disc space-y-1 pl-5">
               <li>
                 <span className="font-medium text-foreground">Running locally:</span> put lines like
-                {" "}<code className="rounded bg-surface px-1 py-0.5 font-mono text-[11px]">ANTHROPIC_API_KEY=sk-ant-...</code>{" "}
+                {" "}<code className="rounded bg-surface px-1 py-0.5 font-mono text-[11px]">AI_API_KEY=paste-key-here</code>{" "}
                 in a <code className="rounded bg-surface px-1 py-0.5 font-mono text-[11px]">.env.local</code> file
                 at the project root (git-ignored), then restart the dev server.
               </li>
@@ -247,7 +253,7 @@ export default function IntegrationsSettings() {
             </p>
           </div>
         </details>
-      </div>
+      </div>}
 
       {loading ? (
         <div className="flex items-center justify-center py-12">
@@ -255,7 +261,7 @@ export default function IntegrationsSettings() {
         </div>
       ) : (
         <div className="space-y-5">
-          {SETTING_GROUPS.map((group) => {
+          {groups.map((group) => {
             const defs = SETTING_DEFS.filter((d) => d.group === (group as SettingGroup));
             if (defs.length === 0) return null;
             return (
@@ -285,6 +291,9 @@ export default function IntegrationsSettings() {
                             )}
                           </div>
                           {def.help && <p className="text-xs text-muted">{def.help}</p>}
+                          <p className="text-[11px] text-muted/70">
+                            Environment variable: <code className="font-mono text-foreground/70">{def.key}</code>
+                          </p>
                           <StagingSitesEditor
                             key={st?.value ?? ""}
                             value={st?.value ?? ""}
@@ -313,6 +322,9 @@ export default function IntegrationsSettings() {
                           )}
                         </div>
                         {def.help && <p className="text-xs text-muted">{def.help}</p>}
+                        <p className="text-[11px] text-muted/70">
+                          Environment variable: <code className="font-mono text-foreground/70">{def.key}</code>
+                        </p>
                         <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
                           {def.inputType === "color" ? (
                             <div className="flex items-center gap-2">

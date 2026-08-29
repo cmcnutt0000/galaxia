@@ -1,9 +1,9 @@
 /**
  * Receipt reconciliation: read budget expense rows, match uploaded receipts to
- * them with Claude vision, and persist results.
+ * them with the configured vision-capable AI model, and persist results.
  *
  * Server-only. The matching strategy: pass each receipt image plus the year's
- * expense rows to Sonnet, which extracts {vendor, amount, date} and picks the
+ * expense rows to the primary model, which extracts {vendor, amount, date} and picks the
  * best-matching row - disambiguating same-amount rows (e.g. subscriptions) by
  * date and vendor context, and flagging rows that already have a receipt.
  */
@@ -24,6 +24,7 @@ import type { InValue } from "@libsql/client";
 import { getDb } from "@/lib/db";
 import { ensureInit } from "@/lib/pm-store";
 import { MODEL_USAGE } from "@/lib/model-config";
+import { generateToolInput, type AiContentPart, type AiTool } from "@/lib/ai";
 import {
   LEDGER_TAB,
   LEDGER_FIRST_DATA_ROW,
@@ -470,10 +471,10 @@ export interface EmailVerifyResult {
   reason: string;
 }
 
-const EMAIL_VERIFY_TOOL = {
+const EMAIL_VERIFY_TOOL: AiTool = {
   name: "report_email_match",
   description: "Report which candidate email (if any) is the receipt for the expense.",
-  input_schema: {
+  inputSchema: {
     type: "object" as const,
     properties: {
       message_id: { type: ["string", "null"], description: "id of the matching email, or null if none fit" },
@@ -489,16 +490,13 @@ const EMAIL_VERIFY_TOOL = {
 };
 
 /**
- * Ask Haiku which candidate email is the receipt for a known expense
+ * Ask the configured fast model which candidate email matches a known expense
  * (vendor/amount/date are already known from the budget row).
  */
 export async function verifyReceiptEmail(
   target: { vendor: string; amount: number; date: string },
   candidates: EmailCandidate[]
 ): Promise<EmailVerifyResult> {
-  const apiKey = env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set");
-
   const candidateText = candidates
     .map(
       (c, i) =>
@@ -508,18 +506,11 @@ export async function verifyReceiptEmail(
     )
     .join("\n\n");
 
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": apiKey,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model: MODEL_USAGE.receipt_gmail_verify.model,
-      max_tokens: MODEL_USAGE.receipt_gmail_verify.maxTokens,
+  const inp = await generateToolInput({
+      profile: MODEL_USAGE.receipt_gmail_verify.profile,
+      maxTokens: MODEL_USAGE.receipt_gmail_verify.maxTokens,
       tools: [EMAIL_VERIFY_TOOL],
-      tool_choice: { type: "tool", name: "report_email_match" },
+      toolChoice: { name: "report_email_match" },
       messages: [
         {
           role: "user",
@@ -540,16 +531,7 @@ export async function verifyReceiptEmail(
             `or "amount matches but vendor differs". No full sentences, no restating the amount/date.`,
         },
       ],
-    }),
   });
-
-  if (!res.ok) {
-    throw new Error(`Email verify error: ${res.status} ${(await res.text()).slice(0, 200)}`);
-  }
-
-  const data = (await res.json()) as { content: ClaudeContentBlock[] };
-  const toolUse = data.content.find((b) => b.type === "tool_use");
-  const inp = (toolUse?.input || {}) as Record<string, unknown>;
   const mid = inp.message_id;
   return {
     messageId: mid && mid !== "null" ? String(mid) : null,
@@ -579,10 +561,10 @@ export interface GustoLine {
   amount: number; // that person's payment, positive dollars
 }
 
-const GUSTO_TOOL = {
+const GUSTO_TOOL: AiTool = {
   name: "report_gusto_lines",
   description: "Report each individual person's payment found in a Gusto payroll email.",
-  input_schema: {
+  inputSchema: {
     type: "object" as const,
     properties: {
       is_payment_email: {
@@ -633,21 +615,11 @@ export function gustoBodyToText(body: { mimeType: string; content: string }): st
 /** Extract each contractor payment line from a Gusto email body (already
  *  flattened to text). Returns [] when the email isn't a per-person payment. */
 export async function extractGustoLines(emailText: string): Promise<GustoLine[]> {
-  const apiKey = env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set");
-
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": apiKey,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model: MODEL_USAGE.receipt_gusto_extract.model,
-      max_tokens: MODEL_USAGE.receipt_gusto_extract.maxTokens,
+  const inp = await generateToolInput({
+      profile: MODEL_USAGE.receipt_gusto_extract.profile,
+      maxTokens: MODEL_USAGE.receipt_gusto_extract.maxTokens,
       tools: [GUSTO_TOOL],
-      tool_choice: { type: "tool", name: "report_gusto_lines" },
+      toolChoice: { name: "report_gusto_lines" },
       messages: [
         {
           role: "user",
@@ -660,15 +632,7 @@ export async function extractGustoLines(emailText: string): Promise<GustoLine[]>
             `is_payment_email=false and lines=[].\n\nEmail:\n${emailText.slice(0, 12000)}`,
         },
       ],
-    }),
   });
-
-  if (!res.ok) {
-    throw new Error(`Gusto extract error: ${res.status} ${(await res.text()).slice(0, 200)}`);
-  }
-
-  const data = (await res.json()) as { content: ClaudeContentBlock[] };
-  const inp = (data.content.find((b) => b.type === "tool_use")?.input || {}) as Record<string, unknown>;
   if (!inp.is_payment_email) return [];
   const lines = Array.isArray(inp.lines) ? (inp.lines as Record<string, unknown>[]) : [];
   return lines
@@ -736,23 +700,14 @@ export function matchGustoLinesToRows(
 }
 
 // ---------------------------------------------------------------------------
-// Claude vision matcher
+// Vision matcher
 // ---------------------------------------------------------------------------
 
-interface ClaudeContentBlock {
-  type: string;
-  text?: string;
-  source?: { type: "base64"; media_type: string; data: string };
-  id?: string;
-  name?: string;
-  input?: Record<string, unknown>;
-}
-
-const MATCH_TOOL = {
+const MATCH_TOOL: AiTool = {
   name: "report_match",
   description:
     "Report the extracted receipt fields and the best-matching budget row.",
-  input_schema: {
+  inputSchema: {
     type: "object" as const,
     properties: {
       vendor: { type: "string", description: "Merchant/vendor name on the receipt, e.g. Meijer" },
@@ -803,28 +758,21 @@ function buildCandidateText(candidates: ExpenseRow[]): string {
 }
 
 /**
- * Send one receipt image + the year's expense rows to Claude and get a
- * structured match. The candidate list is identical across a batch, so it's
- * marked with cache_control to reuse the prompt cache across receipts.
+ * Send one receipt image plus the year's expense rows to the configured model
+ * and get a structured match.
  */
-export async function matchReceiptWithClaude(
+export async function matchReceiptWithAi(
   imageBase64: string,
   mediaType: string,
   candidates: ExpenseRow[],
   hint?: string
 ): Promise<MatchResult> {
-  const apiKey = env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set");
-
   const isPdf = mediaType === "application/pdf";
-  const imageBlock: ClaudeContentBlock = isPdf
-    ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: imageBase64 } }
-    : { type: "image", source: { type: "base64", media_type: mediaType, data: imageBase64 } };
+  const imageBlock: AiContentPart = isPdf
+    ? { type: "document", mediaType: "application/pdf", data: imageBase64 }
+    : { type: "image", mediaType, data: imageBase64 };
 
-  const system = [
-    {
-      type: "text",
-      text:
+  const system =
         "You reconcile expense receipts against a nonprofit's bank-fed budget. " +
         "Read the receipt to extract the vendor, total amount, and date. Then " +
         "find the single budget row that best matches. Matching rules:\n" +
@@ -844,28 +792,15 @@ export async function matchReceiptWithClaude(
         "in notes. List up to 3 plausible alternates.\n" +
         "Keep every 'reason' and 'notes' field to ONE short phrase (max ~10 words) - " +
         "no full sentences, no restating the amount/date.\n" +
-        "Always call report_match with your findings.",
-    },
-    {
-      type: "text",
-      text: "Candidate expense rows for the selected year:\n" + buildCandidateText(candidates),
-      cache_control: { type: "ephemeral" },
-    },
-  ];
+        "Always call report_match with your findings.\n\n" +
+        "Candidate expense rows for the selected year:\n" + buildCandidateText(candidates);
 
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key": apiKey,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model: MODEL_USAGE.receipt_match.model,
-      max_tokens: MODEL_USAGE.receipt_match.maxTokens,
+  const inp = await generateToolInput({
+      profile: MODEL_USAGE.receipt_match.profile,
+      maxTokens: MODEL_USAGE.receipt_match.maxTokens,
       system,
       tools: [MATCH_TOOL],
-      tool_choice: { type: "tool", name: "report_match" },
+      toolChoice: { name: "report_match" },
       messages: [
         {
           role: "user",
@@ -880,19 +815,7 @@ export async function matchReceiptWithClaude(
           ],
         },
       ],
-    }),
   });
-
-  if (!res.ok) {
-    const err = await res.text();
-    throw new Error(`Claude match error: ${res.status} ${err.slice(0, 300)}`);
-  }
-
-  const data = (await res.json()) as { content: ClaudeContentBlock[] };
-  const toolUse = data.content.find((b) => b.type === "tool_use");
-  if (!toolUse?.input) throw new Error("Claude did not return a structured match");
-
-  const inp = toolUse.input as Record<string, unknown>;
   const bm = inp.best_match as Record<string, unknown> | null;
 
   // Cross-check already_linked against the candidate data we control, so a

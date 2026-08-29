@@ -207,7 +207,7 @@ export default function ChangeQueue({
   }, [approveTitle, fetchStaging, onApproved]);
 
   // -------------------------------------------------------------------------
-  // Generate a PR title with Haiku
+  // Generate a PR title with the configured fast model.
   // -------------------------------------------------------------------------
 
   const suggestTitle = useCallback(async () => {

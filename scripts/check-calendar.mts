@@ -35,7 +35,7 @@ assert.equal(cal.end.getDate(), 31);
 assert.equal(cal.totalDays, 365);
 ok("calendar year spans Jan 1 → Dec 31");
 
-// 2. Fiscal/school year (June start): Jun 1 → May 31 next year.
+// 2. Fiscal year (June start): Jun 1 → May 31 next year.
 const jun = yearBounds(2026, 5);
 assert.equal(jun.start.getMonth(), 5);
 assert.equal(jun.end.getMonth(), 4);

@@ -12,7 +12,7 @@
 export interface PMProject {
   id: string;
   name: string;
-  identifier: string; // e.g. "POL", "TCLC"
+  identifier: string; // e.g. "OPS", "WEB"
   color: string; // Hex color for Gantt bars
   /** Project lead(s) - display names */
   leads: string[];
@@ -28,7 +28,6 @@ export type TaskPriority = "urgent" | "high" | "medium" | "low" | "none";
 export type TaskOutput =
   | "wiki"
   | "website"
-  | "pd-site"
   | "social"
   | "email"
   | "document"
@@ -50,7 +49,7 @@ export interface TaskLink {
 }
 
 /**
- * Kinds of TCLC calendar event. Drives the icon on the timeline's date stream,
+ * Kinds of calendar event. Drives the icon on the timeline's date stream,
  * nothing else - an event's kind carries no behavior.
  */
 export const CALENDAR_EVENT_KINDS = [
@@ -103,16 +102,15 @@ export interface CalendarEvent {
 }
 
 /**
- * A recurring thing on the TCLC calendar - "Student Survey", "Coaching
- * session", "Facilitator training".
+ * A recurring calendar item, such as "Research", "Workshop", or "Review".
  *
  * An activity is a name, not a date. Tasks attach it to particular days
- * through their effective dates, so the same activity can run on 11/20 for
- * RP7 and 12/11 for OV8 under two different Gantt items. It exists as its own
+ * through their effective dates, so the same activity can run on different
+ * dates under different Gantt items. It exists as its own
  * row so a rename reaches every date at once and so there is somewhere to keep
- * notes; the Activities panel on the TCLC board lists what links to each.
+ * notes; the Activities panel lists what links to each.
  */
-export interface TclcActivity {
+export interface CalendarActivity {
   id: string;
   name: string;
   notes: string;
@@ -142,7 +140,7 @@ export type StreamTexture = (typeof STREAM_TEXTURES)[number];
 /**
  * A row on a project's Content Calendar - e.g. "Instagram", "Newsletter",
  * "Blog" for a Social Media project. Streams are per-project and user-defined,
- * generalizing the old fixed TCLC cohort rows. Each carries its own color AND
+ * replacing an earlier fixed-row design. Each carries its own color and
  * texture so rows stay legible without relying on color.
  */
 export interface CalendarStream {
@@ -159,14 +157,14 @@ export interface CalendarStream {
 }
 
 /**
- * One day a TCLC task lands on the cohort board, and which activity happens
- * that day. `activityId` is null for a date nobody has named yet - the board
+ * One day a task lands on its schedule, and which activity happens that day.
+ * `activityId` is null for a date nobody has named yet, so the board
  * shows it as a bare date rather than hiding it.
  */
 export interface TaskEffectiveDate {
   /** YYYY-MM-DD */
   date: string;
-  /** `TclcActivity.id`, or null when unnamed. */
+  /** `CalendarActivity.id`, or null when unnamed. */
   activityId: string | null;
 }
 
@@ -204,11 +202,11 @@ export interface PMTask {
   /** Where this task's output lives - helps AI agents know where to execute */
   output: TaskOutput[];
   labels: string[];
-  /** TCLC program cohort (e.g. "OV6", "RP7", "General"). "" / undefined = none. */
+  /** Optional project group or cohort. "" / undefined = none. */
   cohort?: string;
   /**
-   * TCLC only - the specific days this task lands on the cohort board, each
-   * naming the activity that happens then. A task that recurs across four PD
+   * The specific days this task lands on its schedule, each naming the
+   * activity that happens then. A task that recurs across four workshop
    * days carries four dates. Empty means the task is not on the board at all;
    * its Gantt dates are not a stand-in.
    */

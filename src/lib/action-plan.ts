@@ -1,7 +1,7 @@
 /**
  * Action Plan types and parser.
  *
- * Claude embeds follow-up recommendations in an HTML comment block at the end
+ * The assistant embeds follow-up recommendations in an HTML comment block at the end
  * of its response. This module extracts, types, and manages those actions.
  */
 
@@ -35,7 +35,7 @@ const ACTION_PLAN_RE = /<!--\s*ACTION_PLAN\s*([\s\S]*?)-->/;
 let actionIdCounter = 0;
 
 /**
- * Extract an ACTION_PLAN from Claude's response text.
+ * Extract an ACTION_PLAN from the assistant's response text.
  * Returns the parsed actions and the cleaned text (with the comment removed).
  */
 export function parseActionPlan(text: string): {

@@ -23,7 +23,7 @@ import type {
   Whiteboard,
   WhiteboardSummary,
   CalendarEvent,
-  TclcActivity,
+  CalendarActivity,
   CalendarStream,
 } from "@/types/pm";
 
@@ -589,29 +589,29 @@ export async function deleteCalendarEvent(id: string): Promise<boolean> {
 }
 
 // ---------------------------------------------------------------------------
-// TCLC activities
+// Calendar activities
 // ---------------------------------------------------------------------------
 
-export async function listTclcActivities(): Promise<TclcActivity[]> {
-  return fetchGet<TclcActivity[]>("list_tclc_activities");
+export async function listCalendarActivities(): Promise<CalendarActivity[]> {
+  return fetchGet<CalendarActivity[]>("list_calendar_activities");
 }
 
-export async function createTclcActivity(data: {
+export async function createCalendarActivity(data: {
   name: string;
   notes?: string;
-}): Promise<TclcActivity> {
-  return fetchPost<TclcActivity>("create_tclc_activity", data);
+}): Promise<CalendarActivity> {
+  return fetchPost<CalendarActivity>("create_calendar_activity", data);
 }
 
-export async function updateTclcActivity(
+export async function updateCalendarActivity(
   id: string,
-  data: Partial<Pick<TclcActivity, "name" | "notes">>
-): Promise<TclcActivity | null> {
-  return fetchPost<TclcActivity | null>("update_tclc_activity", { id, ...data });
+  data: Partial<Pick<CalendarActivity, "name" | "notes">>
+): Promise<CalendarActivity | null> {
+  return fetchPost<CalendarActivity | null>("update_calendar_activity", { id, ...data });
 }
 
-export async function deleteTclcActivity(id: string): Promise<boolean> {
-  const res = await fetchPost<{ deleted: boolean }>("delete_tclc_activity", { id });
+export async function deleteCalendarActivity(id: string): Promise<boolean> {
+  const res = await fetchPost<{ deleted: boolean }>("delete_calendar_activity", { id });
   return res.deleted;
 }
 

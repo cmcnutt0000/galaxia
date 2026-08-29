@@ -20,7 +20,7 @@ import type {
   Whiteboard,
   WhiteboardSummary,
   CalendarEvent,
-  TclcActivity,
+  CalendarActivity,
   CalendarStream,
   TaskPriority,
   TaskStateGroup,
@@ -1148,7 +1148,7 @@ export async function getUserSettings(email: string): Promise<UserSettings | nul
 }
 
 // ---------------------------------------------------------------------------
-// TCLC calendar events (the date stream on the TCLC timeline)
+// Calendar events (the date stream on a project timeline)
 // ---------------------------------------------------------------------------
 
 function rowToCalendarEvent(r: Record<string, unknown>): CalendarEvent {
@@ -1241,10 +1241,10 @@ export async function deleteCalendarEvent(id: string): Promise<boolean> {
 }
 
 // ---------------------------------------------------------------------------
-// TCLC activities (the named things a task's effective dates point at)
+// Calendar activities (the named things a task's effective dates point at)
 // ---------------------------------------------------------------------------
 
-function rowToTclcActivity(r: Record<string, unknown>): TclcActivity {
+function rowToCalendarActivity(r: Record<string, unknown>): CalendarActivity {
   return {
     id: r.id as string,
     name: r.name as string,
@@ -1255,44 +1255,44 @@ function rowToTclcActivity(r: Record<string, unknown>): TclcActivity {
   };
 }
 
-export async function listTclcActivities(): Promise<TclcActivity[]> {
+export async function listCalendarActivities(): Promise<CalendarActivity[]> {
   await ensureInit();
   const db = getDb();
   const { rows } = await db.execute({
-    sql: "SELECT * FROM tclc_activities ORDER BY name COLLATE NOCASE ASC",
+    sql: "SELECT * FROM calendar_activities ORDER BY name COLLATE NOCASE ASC",
     args: [],
   });
-  return rows.map((r) => rowToTclcActivity(r as Record<string, unknown>));
+  return rows.map((r) => rowToCalendarActivity(r as Record<string, unknown>));
 }
 
-export async function getTclcActivity(id: string): Promise<TclcActivity | null> {
+export async function getCalendarActivity(id: string): Promise<CalendarActivity | null> {
   await ensureInit();
   const db = getDb();
-  const { rows } = await db.execute({ sql: "SELECT * FROM tclc_activities WHERE id = ?", args: [id] });
-  return rows.length > 0 ? rowToTclcActivity(rows[0] as Record<string, unknown>) : null;
+  const { rows } = await db.execute({ sql: "SELECT * FROM calendar_activities WHERE id = ?", args: [id] });
+  return rows.length > 0 ? rowToCalendarActivity(rows[0] as Record<string, unknown>) : null;
 }
 
 /**
  * Create an activity, or hand back the existing one when the name is already
- * taken. Two people typing "Student Survey" on the same afternoon should end
+ * taken. Two people typing the same activity on the same afternoon should end
  * up pointing at one row, not two that drift apart under renaming.
  */
-export async function createTclcActivity(
-  data: Pick<TclcActivity, "name"> & Partial<Pick<TclcActivity, "notes" | "createdBy">>
-): Promise<TclcActivity> {
+export async function createCalendarActivity(
+  data: Pick<CalendarActivity, "name"> & Partial<Pick<CalendarActivity, "notes" | "createdBy">>
+): Promise<CalendarActivity> {
   await ensureInit();
   const db = getDb();
   const name = data.name.trim();
   const { rows } = await db.execute({
-    sql: "SELECT * FROM tclc_activities WHERE name = ? COLLATE NOCASE",
+    sql: "SELECT * FROM calendar_activities WHERE name = ? COLLATE NOCASE",
     args: [name],
   });
-  if (rows.length > 0) return rowToTclcActivity(rows[0] as Record<string, unknown>);
+  if (rows.length > 0) return rowToCalendarActivity(rows[0] as Record<string, unknown>);
 
   const id = generateId();
   const ts = now();
   await db.execute({
-    sql: `INSERT INTO tclc_activities (id, name, notes, created_by, created_at, updated_at)
+    sql: `INSERT INTO calendar_activities (id, name, notes, created_by, created_at, updated_at)
           VALUES (?, ?, ?, ?, ?, ?)`,
     args: [id, name, data.notes ?? "", data.createdBy ?? "", ts, ts],
   });
@@ -1306,10 +1306,10 @@ export async function createTclcActivity(
   };
 }
 
-export async function updateTclcActivity(
+export async function updateCalendarActivity(
   id: string,
-  data: Partial<Pick<TclcActivity, "name" | "notes">>
-): Promise<TclcActivity | null> {
+  data: Partial<Pick<CalendarActivity, "name" | "notes">>
+): Promise<CalendarActivity | null> {
   await ensureInit();
   const db = getDb();
   const sets: string[] = [];
@@ -1318,12 +1318,12 @@ export async function updateTclcActivity(
     sets.push(`${safeCol(key)} = ?`);
     args.push(typeof value === "string" && key === "name" ? value.trim() : (value as InValue));
   }
-  if (!sets.length) return getTclcActivity(id);
+  if (!sets.length) return getCalendarActivity(id);
   sets.push("version = version + 1");
   sets.push("updated_at = ?");
   args.push(now(), id);
-  await db.execute({ sql: `UPDATE tclc_activities SET ${sets.join(", ")} WHERE id = ?`, args });
-  return getTclcActivity(id);
+  await db.execute({ sql: `UPDATE calendar_activities SET ${sets.join(", ")} WHERE id = ?`, args });
+  return getCalendarActivity(id);
 }
 
 /**
@@ -1331,7 +1331,7 @@ export async function updateTclcActivity(
  * The dates themselves survive as unnamed points - losing a name should never
  * quietly drop scheduled work off the board.
  */
-export async function deleteTclcActivity(id: string): Promise<boolean> {
+export async function deleteCalendarActivity(id: string): Promise<boolean> {
   await ensureInit();
   const db = getDb();
   const { rows } = await db.execute({
@@ -1348,7 +1348,7 @@ export async function deleteTclcActivity(id: string): Promise<boolean> {
       args: [JSON.stringify(cleared), now(), r.id as string],
     });
   }
-  await db.execute({ sql: "DELETE FROM tclc_activities WHERE id = ?", args: [id] });
+  await db.execute({ sql: "DELETE FROM calendar_activities WHERE id = ?", args: [id] });
   return true;
 }
 

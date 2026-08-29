@@ -4,7 +4,7 @@
  * POST /api/receipts/drive-scan  { year }
  *
  * Lists the receipts folder (the year-named subfolder when present, else the
- * whole folder) recursively, reads each file's vendor/amount/date with Claude
+ * whole folder) recursively, reads each file's vendor/amount/date with AI
  * vision - caching the result so unchanged files are never re-read - and
  * suggests a budget row for each. Already-linked files are skipped. Nothing is
  * uploaded or written until the user approves (see /api/receipts/approve).

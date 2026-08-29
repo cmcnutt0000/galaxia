@@ -28,7 +28,7 @@ export const mailTools: ToolDef[] = defineTools([
     name: "mail_search",
     description:
       "Search the signed-in user's Gmail and return matching messages as subject/from/date/snippet. Use this when a question turns on something that was agreed over email - what a funder replied, when a partner last wrote, whether a thread exists - rather than guessing or asking the user to look it up. Returns headers and a snippet only; call mail_read_message for the body.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         query: {
@@ -60,7 +60,7 @@ export const mailTools: ToolDef[] = defineTools([
     name: "mail_read_message",
     description:
       "Read the full body of one Gmail message by its ID, which comes from mail_search. Use it when the snippet isn't enough to answer - you need the actual terms, numbers, or commitments in the message.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         message_id: {

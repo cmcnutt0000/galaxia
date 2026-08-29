@@ -21,7 +21,7 @@ export interface StagingSite {
   contentDir: string;
   /** Astro pages root, with trailing slash, e.g. "src/pages/". */
   pagesDir: string;
-  /** URL prefix this area is served under: "" for root, or e.g. "/pd". */
+  /** URL prefix this area is served under: "" for root, or e.g. "/secondary". */
   urlBase: string;
 }
 

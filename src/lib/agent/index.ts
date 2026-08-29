@@ -60,7 +60,6 @@ export {
   requiresApproval,
   toolSurfaceFor,
   toolsFor,
-  TOOL_SEARCH_THRESHOLD,
   type AgentAccess,
   type ToolContext,
   type ToolDef,

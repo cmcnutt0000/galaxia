@@ -1,8 +1,8 @@
 /**
- * Funding sources from Google Sheets + Haiku enrichment.
+ * Funding sources from Google Sheets plus AI enrichment.
  *
  * GET  /api/budget/funding       - Read raw funding sources from spreadsheet
- * POST /api/budget/funding       - Enrich with Haiku (geocode, categorize, analyze)
+ * POST /api/budget/funding       - Enrich with AI (geocode, categorize, analyze)
  *
  * Looks for a sheet tab matching "funding" in the budget spreadsheet.
  * Columns: Name | Location | Amount | Description | Year(s)
@@ -13,7 +13,7 @@ import { requireView } from "@/lib/require-view";
 import { env } from "@/lib/env";
 import { getSheetValues, getSheetNames } from "@/lib/google-sheets";
 import { getOrgProfile } from "@/lib/financials/classify";
-import { MODELS } from "@/lib/model-config";
+import { generateText } from "@/lib/ai";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -133,7 +133,7 @@ export async function GET(req: NextRequest) {
 }
 
 // ---------------------------------------------------------------------------
-// POST - Haiku enrichment
+// POST - AI enrichment
 // ---------------------------------------------------------------------------
 
 export async function POST(req: NextRequest) {
@@ -202,30 +202,11 @@ Respond in this exact JSON format (no markdown fences, raw JSON only):
 }`;
 
   try {
-    const aiRes = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "x-api-key": env.ANTHROPIC_API_KEY,
-        "anthropic-version": "2023-06-01",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: MODELS.fast,
-        max_tokens: 4096,
-        messages: [{ role: "user", content: prompt }],
-      }),
+    const text = await generateText({
+      profile: "fast",
+      maxTokens: 4096,
+      messages: [{ role: "user", content: prompt }],
     });
-
-    if (!aiRes.ok) {
-      const err = await aiRes.text();
-      return NextResponse.json(
-        { error: `Claude API: ${err.slice(0, 200)}` },
-        { status: 500 }
-      );
-    }
-
-    const aiData = await aiRes.json();
-    const text = aiData.content?.[0]?.type === "text" ? aiData.content[0].text : "";
 
     const cleaned = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
     const analysis: FundingAnalysis = JSON.parse(cleaned);

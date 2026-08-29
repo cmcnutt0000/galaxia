@@ -27,7 +27,7 @@ export const noteTools: ToolDef[] = defineTools([
     name: "notes_list",
     description:
       "Browse the team's meeting notes: titles, dates, attendees, tags, projects, AI summaries, and each note's current version - but only the first 280 characters of the body. Start here whenever you need to find a note, since you rarely know its ID. Read the full body of the one you want with notes_get; there are hundreds of notes and their combined text is far too large to hold in context at once.",
-    input_schema: { type: "object", properties: {}, required: [] },
+    inputSchema: { type: "object", properties: {}, required: [] },
     view: "notes",
     risk: "read",
     // listNoteSummaries, not listNotes: the sidebar query that truncates
@@ -40,7 +40,7 @@ export const noteTools: ToolDef[] = defineTools([
     name: "notes_get",
     description:
       "Read one meeting note in full by ID, including the complete Markdown body that notes_list truncates. Also the only way to get the note's `version`, which notes_update requires - so call this immediately before editing, not from memory.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         note_id: { type: "string", description: "ID of the note to read" },
@@ -62,7 +62,7 @@ export const noteTools: ToolDef[] = defineTools([
     name: "notes_create",
     description:
       "Create a meeting note. Use this to capture minutes, agendas, call recaps, or a running log the team will look back at by date. Tag it with the projects it belongs to and the people who were there so it surfaces in their filters. For durable reference documentation that isn't tied to a meeting, write a wiki page instead.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         title: { type: "string", description: "Note title" },
@@ -133,7 +133,7 @@ export const noteTools: ToolDef[] = defineTools([
     name: "notes_update",
     description:
       "Edit a meeting note by ID - rewrite the body, retitle it, add attendees or tags, pin it. Only the fields you pass change. Requires the note's current `version` from notes_get: notes are edited live by the team, so the write is rejected rather than applied if someone changed the note since you read it.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         note_id: { type: "string", description: "ID of the note to update" },
@@ -238,7 +238,7 @@ export const noteTools: ToolDef[] = defineTools([
     name: "notes_delete",
     description:
       "Move a meeting note to the trash by ID. This is a soft delete: the note leaves the list but stays recoverable from the Notes tab's trash, so a human can undo it. Prefer notes_update when the note is merely out of date.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         note_id: { type: "string", description: "ID of the note to trash" },
@@ -258,7 +258,7 @@ export const noteTools: ToolDef[] = defineTools([
     name: "notes_list_templates",
     description:
       "List the note templates the team writes meetings against - each with its Markdown skeleton and default tags. Call this before notes_create when the note is a recurring meeting type, so the new note follows the same structure the team already uses instead of an invented one.",
-    input_schema: { type: "object", properties: {}, required: [] },
+    inputSchema: { type: "object", properties: {}, required: [] },
     view: "notes",
     risk: "read",
     handler: async () => store.listNoteTemplates(),

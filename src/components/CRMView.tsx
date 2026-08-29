@@ -505,7 +505,7 @@ export default function CRMView() {
             />
           );
         }
-        return <span className="text-foreground/70">{contact.lastContactDate || "\u2014"}</span>;
+        return <span className="text-foreground/70">{contact.lastContactDate || "Not set"}</span>;
       },
     },
     {
@@ -528,7 +528,7 @@ export default function CRMView() {
               className="rounded border border-border-light bg-surface px-1 py-1 text-xs"
               onClick={(e) => e.stopPropagation()}
             >
-              <option value="">{"\u2014"}</option>
+              <option value="">Not set</option>
               {members.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
             </select>
           );
@@ -540,7 +540,7 @@ export default function CRMView() {
             <img src={memberAvatar(contactByMember)} alt="" className="h-4 w-4 rounded-full" />
             <span className="text-foreground/70">{contactByMember.name.split(" ")[0]}</span>
           </div>
-        ) : <span className="text-muted/40">{"\u2014"}</span>;
+        ) : <span className="text-muted/40">Not set</span>;
       },
     },
     {
@@ -563,7 +563,7 @@ export default function CRMView() {
         }
         return contact.notes ? (
           <span className="max-w-[200px] whitespace-pre-wrap text-foreground/60">{contact.notes}</span>
-        ) : <span className="text-muted/40">{"\u2014"}</span>;
+        ) : <span className="text-muted/40">Not set</span>;
       },
     },
     {
@@ -848,7 +848,7 @@ function AddContactRow({
         <div>
           <label className={labelClass}>By</label>
           <select value={form.lastContactBy || ""} onChange={(e) => setForm({ ...form, lastContactBy: e.target.value || null })} className={inputClass}>
-            <option value="">{"\u2014"}</option>
+            <option value="">Not set</option>
             {members.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
           </select>
         </div>

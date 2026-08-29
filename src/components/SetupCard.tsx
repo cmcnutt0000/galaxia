@@ -43,7 +43,7 @@ export default function SetupCard({
 
         {missingLabels.length > 0 && (
           <div className="mt-4 rounded-lg border border-border-light bg-surface-alt/50 p-3 text-left">
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-muted/70">
+            <div className="text-[11px] font-semibold lowercase tracking-wide text-muted/70">
               Still needed
             </div>
             <ul className="mt-1.5 space-y-1">

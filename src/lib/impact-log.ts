@@ -2,19 +2,13 @@
  * Impact Log - auto-generates public-facing activity entries
  * when tasks are marked complete in the Gantt.
  *
- * Uses Claude Haiku to sanitize task names into neutral,
- * public-friendly summaries (no names, no internal jargon).
+ * Uses the configured fast model to sanitize task names into neutral,
+ * public-friendly summaries with no names or internal jargon.
  */
 
-import Anthropic from "@anthropic-ai/sdk";
 import { getDb } from "./db";
+import { generateText } from "./ai";
 import type { PMTask } from "@/types/pm";
-
-let _anthropic: Anthropic | null = null;
-function getAnthropic(): Anthropic {
-  if (!_anthropic) _anthropic = new Anthropic();
-  return _anthropic;
-}
 
 interface ImpactEntry {
   id: string;
@@ -25,7 +19,7 @@ interface ImpactEntry {
 }
 
 /**
- * Given a completed task + its project info, ask Haiku to produce
+ * Given a completed task and its project info, ask the fast model to produce
  * a clean, public-friendly one-line summary, then store it.
  */
 export async function logTaskCompletion(
@@ -68,9 +62,9 @@ async function sanitizeTaskName(
   projectName: string
 ): Promise<string | null> {
   try {
-    const response = await getAnthropic().messages.create({
-      model: "claude-haiku-4-5-20251001",
-      max_tokens: 100,
+    const text = await generateText({
+      profile: "fast",
+      maxTokens: 100,
       messages: [
         {
           role: "user",
@@ -80,19 +74,17 @@ Project: ${projectName}
 Task: ${taskName}
 
 Examples of good output:
-- "Completed professional development workshop materials"
-- "Published new educational research article"
+- "Completed training workshop materials"
+- "Published a new research article"
 - "Updated student engagement curriculum resources"
 - "Delivered cross-district student voice analysis"`,
         },
       ],
     });
 
-    const text =
-      response.content[0].type === "text" ? response.content[0].text.trim() : null;
     return text || null;
   } catch (err) {
-    console.error("[impact-log] Haiku sanitization failed:", err);
+    console.error("[impact-log] AI sanitization failed:", err);
     // Fall back to a generic summary
     return `Completed ${projectName.toLowerCase()} project milestone`;
   }

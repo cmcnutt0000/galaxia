@@ -32,7 +32,7 @@ export const financialsTools: ToolDef[] = defineTools([
     name: "financials_list_documents",
     description:
       "List the financial statements and schedules the Financials tab can produce, with what each one is for and which audience it serves (audit, Form 990, board, grant reporting). Read-only. Use it when someone asks what financial documents are available, what to send an accountant or auditor, or what Galaxia can print for year-end. It returns the catalog only - to actually generate a document, send the user to the Financials tab, where they pick the year and print or download it themselves.",
-    input_schema: { type: "object", properties: {}, required: [] },
+    inputSchema: { type: "object", properties: {}, required: [] },
     view: "financials",
     risk: "read",
     handler: async () => ({
@@ -50,7 +50,7 @@ export const financialsTools: ToolDef[] = defineTools([
     name: "financials_summary",
     description:
       "Report the headline figures for a year's financial statements: cash on hand, net assets, total revenue and expenses, and the program/management/fundraising split. Read-only. Use it to answer questions about totals, position, or functional ratios for a completed or in-progress year. Figures are cash basis and unaudited. If some expense categories still carry a derived functional split, that is reported too - say so rather than presenting the program percentage as final.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         year: { type: "number", description: "Four-digit calendar year, e.g. 2026" },
@@ -134,7 +134,7 @@ export const financialsTools: ToolDef[] = defineTools([
     name: "financials_check_readiness",
     description:
       "Check whether a year's books are ready to hand to an accountant: which expense categories still have an unreviewed functional split, whether the transaction detail agrees with the bank balance records, and how many expenses are missing receipts. Read-only. Use it when someone asks whether the books are ready for the audit or the 990, or what still needs cleaning up before year-end close.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         year: { type: "number", description: "Four-digit calendar year, e.g. 2026" },

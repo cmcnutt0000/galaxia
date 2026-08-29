@@ -13,8 +13,8 @@ export interface ChatMessage {
 
 export interface ChatAttachment {
   /**
-   * "image"   → rendered as <img>, sent to Claude as an image block.
-   * "document" → PDF; sent to Claude as a document block.
+   * "image"   → rendered as <img>, sent as a provider-neutral image part.
+   * "document" → PDF, sent when the selected provider supports document input.
    * "text"    → plain-text file inlined into the prompt as a code block.
    */
   kind: "image" | "document" | "text";

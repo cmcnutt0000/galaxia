@@ -1,10 +1,8 @@
 /**
- * Chat API route - streaming endpoint that calls Claude with tool_use.
+ * Provider-neutral chat API with a resumable tool loop.
  *
  * POST /api/chat
  * Body: { messages: ChatMessage[] }
- *
- * Uses direct fetch instead of the Anthropic SDK for compatibility.
  *
  * Returns a streaming response with server-sent events:
  *   - type: "text"       → assistant text chunk
@@ -16,7 +14,8 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { requireHudUser } from "@/lib/require-view";
-import { SYSTEM_PROMPT } from "@/lib/claude";
+import { SYSTEM_PROMPT } from "@/lib/agent-prompt";
+import type { AiContentPart } from "@/lib/ai";
 import { gatherContext } from "@/lib/context-collector";
 import {
   runAgentTurn,
@@ -27,7 +26,7 @@ import {
 } from "@/lib/agent";
 
 // Tool-heavy exploration turns (read many files, list many dirs) can run a
-// dozen+ sequential Claude rounds. 120s was too tight and Vercel would kill the
+// dozen or more sequential model rounds. 120s was too tight and Vercel would kill the
 // function mid-stream - the chat appeared to "just stop". 300s is the Vercel Pro
 // ceiling; pair it with the MAX_ITERATIONS cap + the exhaustion message below.
 export const maxDuration = 300;
@@ -41,27 +40,8 @@ interface IncomingAttachment {
 
 interface IncomingMessage {
   role: "user" | "assistant";
-  content: string;
+  content: string | AiContentPart[];
   attachments?: IncomingAttachment[];
-}
-
-interface AnthropicMessage {
-  role: "user" | "assistant";
-  content: string | ContentBlock[];
-}
-
-interface ContentBlock {
-  type: string;
-  text?: string;
-  id?: string;
-  name?: string;
-  input?: Record<string, unknown>;
-  tool_use_id?: string;
-  content?: string | ContentBlock[];
-  is_error?: boolean;
-  // For multimodal user input (images, PDFs)
-  source?: { type: "base64"; media_type: string; data: string };
-  title?: string;
 }
 
 
@@ -73,7 +53,7 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json();
   const incomingMessages: IncomingMessage[] = body.messages || [];
-  // tool_use ids the user confirmed / declined after an approval pause.
+  // Tool call ids the user confirmed or declined after an approval pause.
   const approved: string[] = body.approved || [];
   const declined: string[] = body.declined || [];
 
@@ -120,29 +100,28 @@ export async function POST(req: NextRequest) {
     // original filename isn't carried on the block, so synthesize one - only
     // the id is load-bearing for site_save_image / receipts_approve.
     if (Array.isArray(m.content)) {
-      for (const block of m.content as ContentBlock[]) {
-        if (block.type !== "image" || block.source?.type !== "base64") continue;
+      for (const block of m.content) {
+        if (block.type !== "image") continue;
         const id = `img${uploadedImages.length + 1}`;
         uploadedImages.push({
           id,
-          name: `${id}.${block.source.media_type.split("/")[1] || "png"}`,
-          mediaType: block.source.media_type,
-          data: block.source.data,
+          name: `${id}.${block.mediaType.split("/")[1] || "png"}`,
+          mediaType: block.mediaType,
+          data: block.data,
         });
       }
     }
   }
 
-  // Convert to Anthropic message format. If a user message has attachments,
-  // expand it into a multimodal content array: text + image/document blocks
-  // for binaries, plus inlined code blocks for text files.
-  const anthropicMessages: AnthropicMessage[] = incomingMessages.map((m) => {
+  // Expand attachments into the provider-neutral message format. Each adapter
+  // translates these parts to the selected provider's wire representation.
+  const aiMessages: AgentMessage[] = incomingMessages.map((m) => {
     if (m.role !== "user" || !m.attachments?.length) {
       return { role: m.role, content: m.content };
     }
 
-    const blocks: ContentBlock[] = [];
-    let textBody = m.content || "";
+    const blocks: AiContentPart[] = [];
+    let textBody = typeof m.content === "string" ? m.content : "";
 
     for (const att of m.attachments) {
       if (att.kind === "text") {
@@ -151,13 +130,15 @@ export async function POST(req: NextRequest) {
       } else if (att.kind === "image") {
         blocks.push({
           type: "image",
-          source: { type: "base64", media_type: att.mediaType, data: att.data },
+          mediaType: att.mediaType,
+          data: att.data,
         });
       } else if (att.kind === "document") {
         blocks.push({
           type: "document",
-          source: { type: "base64", media_type: att.mediaType, data: att.data },
-          title: att.name,
+          mediaType: att.mediaType,
+          data: att.data,
+          name: att.name,
         });
       }
     }
@@ -166,7 +147,7 @@ export async function POST(req: NextRequest) {
     return { role: m.role, content: blocks };
   });
 
-  // Stream response with tool_use loop
+  // Stream the provider-neutral tool loop.
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
@@ -177,7 +158,7 @@ export async function POST(req: NextRequest) {
       }
 
       try {
-        const messages: AgentMessage[] = [...anthropicMessages];
+        const messages: AgentMessage[] = [...aiMessages];
 
         // Inject current user identity and date into system prompt
         const userName = session.user.name || session.user.email;
@@ -187,11 +168,15 @@ export async function POST(req: NextRequest) {
         // Gather cross-system context based on the latest user message.
         //
         // Skip block-array content: on an approval resume the trailing user
-        // message is a set of tool_result blocks, not prose, and there's no
+        // message is a set of tool result blocks, not prose, and there's no
         // keyword in it worth pre-fetching against.
-        const lastUserText = incomingMessages
-          .filter((m) => m.role === "user" && typeof m.content === "string")
-          .at(-1)?.content;
+        const latestUserMessage = incomingMessages
+          .filter((m) => m.role === "user")
+          .at(-1);
+        const lastUserText =
+          typeof latestUserMessage?.content === "string"
+            ? latestUserMessage.content
+            : undefined;
         const contextBlock = lastUserText
           ? await gatherContext(lastUserText)
           : "";
@@ -208,8 +193,8 @@ export async function POST(req: NextRequest) {
 
         // The staging chat gets the caller's whole permitted surface - it's the
         // general-purpose agent, unlike the orchestrator's scoped personas. Well
-        // past the tool-search threshold, so schemas load on demand rather than
-        // all sixty-odd riding every request.
+        // user is permitted to call. Provider adapters translate the shared
+        // schemas into their native function-calling shape.
         const access: AgentAccess = {
           role: hudUser.role,
           allowedViews: hudUser.allowedViews,

@@ -45,7 +45,7 @@ ok("database value overrides environment variable");
 
 // 4. Clearing a setting falls back to the environment
 await setSetting("GITHUB_OWNER", "");
-assert.equal(await getSetting("GITHUB_OWNER"), null);
+assert.equal(await getSetting("GITHUB_OWNER"), "env-owner");
 assert.equal(env.GITHUB_OWNER, "env-owner");
 ok("clearing a setting falls back to the environment");
 

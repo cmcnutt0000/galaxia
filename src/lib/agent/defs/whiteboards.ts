@@ -24,7 +24,7 @@ export const whiteboardTools: ToolDef[] = defineTools([
     name: "whiteboard_list",
     description:
       "List the team's whiteboards - Excalidraw canvases used for diagramming and planning - with names, who made each one, and when it was last touched. Call this to find whether a board already exists for a topic before making another, and to get the board ID whiteboard_delete needs. Returns metadata only; the drawing itself is only viewable in the Whiteboard tab.",
-    input_schema: { type: "object", properties: {}, required: [] },
+    inputSchema: { type: "object", properties: {}, required: [] },
     view: "whiteboard",
     risk: "read",
     handler: async () => store.listWhiteboards(),
@@ -34,7 +34,7 @@ export const whiteboardTools: ToolDef[] = defineTools([
     name: "whiteboard_create",
     description:
       "Create a new, empty whiteboard with a given name, ready for someone to draw on in the Whiteboard tab. Use this when a person asks for a canvas to sketch on - a diagram, a planning space, a retro board. It cannot put any content on the board; the drawing is done by hand in the editor.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         name: {
@@ -59,7 +59,7 @@ export const whiteboardTools: ToolDef[] = defineTools([
     name: "whiteboard_delete",
     description:
       "Permanently delete a whiteboard by ID, along with everything drawn on it. Whiteboards have no trash and the scene cannot be reconstructed - there is no undo. Only do this when someone has clearly identified the board as disposable; renaming it in the Whiteboard tab is the safer move for a board that's merely stale.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         whiteboard_id: {

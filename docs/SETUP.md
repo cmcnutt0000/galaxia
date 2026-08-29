@@ -66,7 +66,7 @@ Sign-in is controlled by two things: an optional **allowed domain** and an
 
 - **First sign-in becomes admin.** On a fresh install the first person to sign
   in (via Google or the dev bypass) is made an admin automatically. Everyone
-  after that is added by an admin in **Admin → Users**.
+  after that is added by an admin in **Admin → Users & access**.
 - **Allowed domain** (optional): set `ALLOWED_DOMAIN=example.org` (or configure
   it in Admin) to restrict sign-in to one Google Workspace domain. Blank allows
   any Google account.
@@ -77,7 +77,7 @@ Sign-in is controlled by two things: an optional **allowed domain** and an
 
 ### Users and permissions
 
-Manage members in **Admin → Users**. Each member row has two per-tab sets:
+Manage members in **Admin → Users & access**. Each member row has two per-tab sets:
 
 - **`allowed_views`:** which tabs the member can open.
 - **`editable_views`:** the subset of those tabs they can also write to. A tab
@@ -105,7 +105,7 @@ connectable integration has a **Test** button that runs a live check.
 | Group | Powers | Keys |
 |-------|--------|------|
 | Appearance | Name/tagline/heading font, accent colour, and logo shown across the app | `ORG_NAME`, `ORG_TAGLINE`, `ORG_HEADING_FONT`, `ORG_ACCENT`, `ORG_LOGO` |
-| AI | Chat, summaries, transcription | `ANTHROPIC_API_KEY`, `DEEPGRAM_API_KEY` |
+| AI | Chat, tools, summaries, vision, PDF reading, transcription | `AI_PROVIDER`, `AI_API_KEY`, `DEEPGRAM_API_KEY` |
 | Analytics | Analytics tab | `POSTHOG_*` |
 | Google & Finance | Budget, Paperwork, Receipts, Backups | `GOOGLE_SERVICE_ACCOUNT_*`, `GOOGLE_SHEETS_BUDGET_ID`, `GOOGLE_DRIVE_*` |
 | Site & Staging | Review tab, Website/Staging | `GITHUB_*`, `PREVIEW_SERVER_*`, `STAGING_SITES` |
@@ -113,7 +113,25 @@ connectable integration has a **Test** button that runs a live check.
 | Access | Sign-in domain | `ALLOWED_DOMAIN` |
 
 Database-only tabs (Dashboard, Gantt, Notes, Wiki, Contacts, Whiteboard,
-Newsletter) work with no integrations at all.
+Newsletter Queue) work with no integrations at all.
+
+### AI providers
+
+Choose `anthropic` or `openai` as `AI_PROVIDER`, then add the matching API key
+as `AI_API_KEY`. The Setup Wizard calls the second option ChatGPT (OpenAI).
+Galaxia selects models that support chat, function tools, images, and PDFs, so
+you do not need to configure an API URL or model ID.
+
+For an environment-only setup, you can leave `AI_PROVIDER` and `AI_API_KEY`
+blank and set exactly one of `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`. Galaxia
+will detect the provider from that key name.
+
+Galaxia defines tools once with provider-neutral JSON Schema and translates
+them at the API boundary. Anthropic uses its Messages tool format and OpenAI
+uses Chat Completions function calling. Existing `ANTHROPIC_API_KEY` and
+`OPENAI_API_KEY` environment variables are recognized, although new
+installations should use `AI_API_KEY`.
+An OpenAI API key is separate from a ChatGPT subscription.
 
 > **The finance tabs (Budget, Paperwork, Receipts) have extra requirements and
 > assumptions:** they read a Google Sheet with a specific layout and were built
@@ -189,6 +207,7 @@ nothing written anywhere. Each guards one area:
 | `check-calendar` | Content Calendar geometry: year start, quarter tiling, positioning, stream style. |
 | `check-streams` | Content Calendar per-project streams. |
 | `check-settings` | Runtime settings store + env resolution (DB over env, clearing falls back to env, unknown keys rejected). |
+| `check-ai-provider` | Anthropic and OpenAI request formatting, tool calls, images, and PDFs. |
 | `check-avatar` | Member avatar rules (pick round-trips, sign-in doesn't clobber it, junk rejected, defaults). |
 | `check-backup` | Backups discover every table, carry indexes, round-trip wide values, and refuse a non-backup file. |
 | `check-gusto` | The Gusto payroll receipt matcher. |

@@ -29,8 +29,17 @@ function cfg(key: string, fallback = ""): string {
 
 export const env = {
   // --- AI ---
+  get AI_PROVIDER() {
+    return cfg("AI_PROVIDER");
+  },
+  get AI_API_KEY() {
+    return cfg("AI_API_KEY");
+  },
   get ANTHROPIC_API_KEY() {
     return cfg("ANTHROPIC_API_KEY");
+  },
+  get OPENAI_API_KEY() {
+    return process.env.OPENAI_API_KEY || "";
   },
   get DEEPGRAM_API_KEY() {
     return cfg("DEEPGRAM_API_KEY");

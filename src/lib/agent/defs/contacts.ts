@@ -46,7 +46,7 @@ export const contactTools: ToolDef[] = defineTools([
     name: "crm_list_contacts",
     description:
       "List CRM contacts - people and organizations you work with (partners, schools, speakers, donors, press, vendors). Call this to find a contact's ID before creating a deal or grant, or to answer questions like who we know at a district. Optionally filter by name/organization/email fragment or by contact type.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         query: {
@@ -85,7 +85,7 @@ export const contactTools: ToolDef[] = defineTools([
     name: "crm_get_contact",
     description:
       "Fetch one CRM contact by ID, including notes, aliases, linked projects, and last-contact history. Use after crm_list_contacts when you need the full record rather than the summary.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         contact_id: { type: "string", description: "ID of the contact" },
@@ -105,7 +105,7 @@ export const contactTools: ToolDef[] = defineTools([
     name: "crm_create_contact",
     description:
       "Add a new person or organization to the CRM. Use when someone new turns up in a conversation, a note, or a partnership and isn't in the directory yet. Search with crm_list_contacts first - duplicates are worse than a missing row, since deals and grants attach to a single contact id.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         name: { type: "string", description: "Person's full name" },
@@ -165,7 +165,7 @@ export const contactTools: ToolDef[] = defineTools([
     name: "crm_update_contact",
     description:
       "Update a CRM contact by ID. Only the fields you pass change. Use for corrections (new email, job change), for appending context to notes, or for logging that someone was contacted via last_contact_date.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         contact_id: { type: "string", description: "ID of the contact" },
@@ -249,7 +249,7 @@ export const contactTools: ToolDef[] = defineTools([
     name: "crm_delete_contact",
     description:
       "Permanently delete a CRM contact by ID. Contacts have no trash - this cannot be undone, and any deal or grant pointing at this contact is left with a dangling reference. Prefer editing the record or noting the relationship ended.",
-    input_schema: {
+    inputSchema: {
       type: "object",
       properties: {
         contact_id: {
